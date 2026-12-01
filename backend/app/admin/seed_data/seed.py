@@ -243,4 +243,176 @@ def seed_reference_data(db: Session) -> None:
         db.add(ComplaintRule(id=new_uuid(), category_id="cybercrime", authority_id=nccia.id, priority=1, rank_role="primary", rule_explanation="NCCIA is the designated PECA agency for cybercrime complaints."))
         db.add(ComplaintRule(id=new_uuid(), category_id="government_departments", authority_id=omb_punjab.id, jurisdiction_id="punjab", priority=1, rank_role="primary", rule_explanation="Provincial Punjab departments fall under Ombudsman Punjab, not Wafaqi Mohtasib."))
         db.add(ComplaintRule(id=new_uuid(), category_id="healthcare_hospitals", authority_id=drap.id, priority=5, rank_role="primary", rule_explanation="Medicine & counterfeit drug complaints route to DRAP."))
+
+    # Idempotently seed Natural Gas / OGRA / SSGC / SNGPL baseline sources & OGRA authority
+    if not db.get(LegalSource, "src-ogra-ordinance-2002"):
+        gas_records = [
+            (
+                "src-ogra-ordinance-2002",
+                "doc-ogra-ordinance-2002",
+                "sec-ogra-ordinance-2002",
+                "chunk-ogra-ordinance-2002",
+                "Oil and Gas Regulatory Authority Ordinance, 2002 (Ordinance XVII of 2002)",
+                "OGRA / Federal Government of Pakistan",
+                "ordinance",
+                "https://www.ogra.org.pk/",
+                "ogra.org.pk",
+                "federal",
+                86,
+                "Sections 6, 11, 12 & 42",
+                "OGRA regulates natural gas transmission, distribution, licencing, service standards, and consumer dispute resolution across Pakistan. Consumers have a statutory right to file complaints before OGRA against licensees for billing, metering, and service standard contraventions.",
+            ),
+            (
+                "src-ogra-regulations-contracts",
+                "doc-ogra-regulations-contracts",
+                "sec-ogra-regulations-contracts",
+                "chunk-ogra-regulations-contracts",
+                "OGRA Gas Utility Performance Standards, Complaint Resolution Regulations & Approved Supply Contracts",
+                "Oil and Gas Regulatory Authority (OGRA)",
+                "approved_standard_contract",
+                "https://www.ogra.org.pk/",
+                "ogra.org.pk",
+                "federal",
+                78,
+                "OGRA Regulations & Approved Gas Supply Contracts",
+                "Under OGRA-approved gas supply contracts and regulatory performance standards, the gas utility installs, tests, and maintains the gas meter and service line up to the meter, charges regulated meter rent/maintenance where applicable, and prohibits unauthorized consumer tampering or removal.",
+            ),
+            (
+                "src-ssgc-faq-consumer",
+                "doc-ssgc-faq-consumer",
+                "sec-ssgc-faq-consumer",
+                "chunk-ssgc-faq-consumer",
+                "SSGC Consumer FAQ — Gas Meter Ownership, Custody & Maintenance (Sindh & Balochistan)",
+                "Sui Southern Gas Company Limited (SSGC)",
+                "consumer_service_manual",
+                "https://www.ssgc.com.pk/web/?page_id=111824",
+                "www.ssgc.com.pk",
+                "sindh",
+                58,
+                "SSGC Consumer FAQ (Gas Meter Ownership)",
+                "Specific to Sui Southern Gas Company (SSGC) consumers in Sindh and Balochistan: SSGC states in its official Consumer FAQ that the gas meter and service line remain company property (property of SSGC). The consumer holds custody on premises for safe keeping and cannot sell, transfer independently, or tamper with the meter.",
+            ),
+            (
+                "src-sngpl-consumer-metering",
+                "doc-sngpl-consumer-metering",
+                "sec-sngpl-consumer-metering",
+                "chunk-sngpl-consumer-metering",
+                "SNGPL Consumer Metering & Connection Terms (Punjab, KP & ICT)",
+                "Sui Northern Gas Pipelines Limited (SNGPL)",
+                "consumer_service_manual",
+                "https://www.sngpl.com.pk/",
+                "www.sngpl.com.pk",
+                "punjab",
+                58,
+                "SNGPL Consumer Metering Terms",
+                "Applies to Sui Northern Gas Pipelines Limited (SNGPL) service areas (Punjab, KP, ICT): utility-supplied gas meters remain the licensee company asset under OGRA-approved contract terms while consumers bear safe-custody responsibility and must apply to SNGPL for disconnection, meter shifting, or succession transfer.",
+            ),
+        ]
+        for (
+            sid, did, secid, cid, title, org, dtype, url, domain, jur, rank, sec_ref, text_body
+        ) in gas_records:
+            db.add(
+                LegalSource(
+                    id=sid,
+                    source_title=title,
+                    official_organization=org,
+                    source_type=dtype,
+                    original_url=url,
+                    official_domain=domain,
+                    jurisdiction_id=jur,
+                    primary_domain="energy_utilities",
+                    subdomain="natural_gas",
+                    topic="gas_meter_ownership",
+                    secondary_domains=["consumer_protection", "contract_commercial"],
+                    source_authority_rank=rank,
+                    last_verified_date=date(2026, 12, 1),
+                    verification_status=SourceVerificationStatus.VERIFIED,
+                )
+            )
+            db.flush()
+            db.add(
+                LegalDocument(
+                    id=did,
+                    official_title=title,
+                    short_title=sec_ref,
+                    document_type=dtype,
+                    jurisdiction_id=jur,
+                    legal_category="gas_petroleum",
+                    primary_domain="energy_utilities",
+                    subdomain="natural_gas",
+                    topic="gas_meter_ownership",
+                    secondary_domains=["consumer_protection", "contract_commercial"],
+                    coverage_status="sources_verified",
+                    source_authority_rank=rank,
+                    issuing_authority=org,
+                    source_id=sid,
+                    official_source_url=url,
+                    current_status=DocumentStatus.PUBLISHED,
+                    verification_status=SourceVerificationStatus.VERIFIED,
+                )
+            )
+            db.flush()
+            db.add(
+                LegalSection(
+                    id=secid,
+                    document_id=did,
+                    section_number=sec_ref,
+                    heading=sec_ref,
+                    original_legal_text=text_body,
+                    simple_explanation=text_body,
+                    jurisdiction_id=jur,
+                    verification_status=SourceVerificationStatus.VERIFIED,
+                )
+            )
+            db.flush()
+            db.add(
+                LegalChunk(
+                    id=cid,
+                    legal_document_id=did,
+                    section_id=secid,
+                    chunk_content=text_body,
+                    original_language="en",
+                    section_reference=sec_ref,
+                    jurisdiction_id=jur,
+                    primary_domain="energy_utilities",
+                    subdomain="natural_gas",
+                    topic="gas_meter_ownership",
+                    secondary_domains=["consumer_protection", "contract_commercial"],
+                    document_type=dtype,
+                    verification_status=SourceVerificationStatus.VERIFIED,
+                    source_id=sid,
+                )
+            )
+
+    if not db.get(ComplaintAuthority, "ogra"):
+        ogra = ComplaintAuthority(
+            id="ogra",
+            slug="ogra",
+            official_name="Oil and Gas Regulatory Authority (OGRA)",
+            short_name="OGRA",
+            organization_type="Federal Regulatory Authority",
+            level="federal",
+            description="Statutory regulator for natural gas utilities (SSGC and SNGPL), metering standards, billing disputes, and gas consumer complaints.",
+            legal_mandate="OGRA Ordinance 2002 (Sections 6, 11 & 12)",
+            official_website="https://www.ogra.org.pk/",
+            official_complaint_portal="https://complaints.ogra.org.pk/",
+            verification_status=AuthorityVerificationStatus.VERIFIED,
+            last_verified_date=date(2026, 12, 1),
+        )
+        db.add(ogra)
+        db.flush()
+        for j in ["federal", "punjab", "sindh", "kp", "balochistan", "ict"]:
+            db.add(AuthorityJurisdiction(authority_id=ogra.id, jurisdiction_id=j))
+        db.add(AuthorityCategoryMap(authority_id=ogra.id, category_id="gas_petroleum", is_primary=True))
+        db.add(AuthorityCategoryMap(authority_id=ogra.id, category_id="consumer_complaints", is_primary=False))
+        db.add(
+            ComplaintRule(
+                id=new_uuid(),
+                category_id="gas_petroleum",
+                authority_id=ogra.id,
+                priority=1,
+                rank_role="primary",
+                rule_explanation="OGRA regulates SSGC and SNGPL gas meters, billing, disconnections, and consumer complaints.",
+            )
+        )
     db.commit()

@@ -62,6 +62,8 @@ export interface LegalSource {
   officialUrlPlaceholder: string | null;
   lastVerifiedDate: string;
   verificationStatus: VerificationStatus;
+  documentType?: LegalDocumentType;
+  authorityNotice?: string;
 }
 
 export interface RightsCategory {
@@ -94,6 +96,67 @@ export interface RightItem {
   lastUpdated: string;
 }
 
+export type LegalDocumentType =
+  | 'constitution'
+  | 'act'
+  | 'ordinance'
+  | 'rules'
+  | 'regulations'
+  | 'amendment'
+  | 'gazette_notification'
+  | 'government_notification'
+  | 'regulatory_standard'
+  | 'official_code'
+  | 'licence_condition'
+  | 'regulatory_decision'
+  | 'approved_standard_contract'
+  | 'consumer_service_manual'
+  | 'official_complaint_procedure'
+  | 'government_policy'
+  | 'judicial_decision'
+  | 'official_circular'
+  | 'rules_of_business'
+  | 'departmental_procedure';
+
+export type LegalDomainId =
+  | 'constitutional_public'
+  | 'criminal_law'
+  | 'civil_law'
+  | 'family_law'
+  | 'property_land'
+  | 'contract_commercial'
+  | 'energy_utilities'
+  | 'consumer_protection'
+  | 'banking_financial'
+  | 'labour_employment'
+  | 'cybercrime_digital'
+  | 'human_rights'
+  | 'womens_rights_protection'
+  | 'child_protection'
+  | 'healthcare_medical'
+  | 'education_law'
+  | 'taxation_revenue'
+  | 'corporate_company'
+  | 'immigration_nationality_identity'
+  | 'environmental_law'
+  | 'transport_traffic'
+  | 'intellectual_property'
+  | 'insurance_law'
+  | 'agricultural_food'
+  | 'religious_personal_inheritance'
+  | 'administrative_service_government'
+  | 'maritime_shipping'
+  | 'aviation_law'
+  | 'election_law'
+  | 'media_press'
+  | 'competition_law'
+  | 'bankruptcy_insolvency'
+  | 'foreign_investment'
+  | 'international_law'
+  | 'military_defence_service'
+  | 'local_government'
+  | 'public_infrastructure';
+
 export type LawCategoryId =
   | 'constitution'
   | 'criminal'
@@ -104,7 +167,36 @@ export type LawCategoryId =
   | 'family'
   | 'property'
   | 'human_rights'
-  | 'government_regulations';
+  | 'government_regulations'
+  | 'energy_utilities'
+  | 'banking_finance'
+  | 'healthcare_medical'
+  | 'education'
+  | 'taxation_revenue'
+  | 'corporate_company'
+  | 'immigration_identity'
+  | 'environmental'
+  | 'transport_traffic'
+  | 'intellectual_property'
+  | 'insurance'
+  | 'agricultural_food'
+  | 'religious_inheritance'
+  | 'administrative_service';
+
+export interface LegalClassificationResult {
+  primary_domain: LegalDomainId;
+  subdomain: string;
+  topic: string;
+  secondary_domains: LegalDomainId[];
+  jurisdiction: JurisdictionId | null;
+  respondent_type: string | null;
+  required_clarifications: string[];
+  classification_confidence: number | null;
+  issue_types: string[];
+  relevant_authorities: string[];
+  excluded_domains: LegalDomainId[];
+  cross_domain: boolean;
+}
 
 export interface LawSectionBreakdown {
   section: string;
@@ -133,6 +225,11 @@ export interface LawDocument {
   title: string;
   shortTitle: string;
   category: LawCategoryId;
+  primaryDomain?: LegalDomainId;
+  subdomain?: string;
+  topic?: string;
+  secondaryDomains?: LegalDomainId[];
+  documentType?: LegalDocumentType;
   jurisdiction: JurisdictionId;
   year: string;
   provisionReference: string;

@@ -29,6 +29,7 @@ export const API_CONFIG = {
     adminAuthSetup: '/admin/auth/setup',
     adminAuthLogin: '/admin/auth/login',
     adminDashboard: '/admin/dashboard',
+    adminCoverage: '/admin/coverage',
     adminSources: '/admin/sources',
     adminDocuments: '/admin/documents',
     adminAuditLogs: '/admin/audit-logs',

@@ -5,19 +5,52 @@ dotenv.config();
 
 const runtimeFallbackSecret = crypto.randomBytes(32).toString('hex');
 
+function normalizeAppUrl(): string {
+  const configured = (process.env.APP_URL || '').trim();
+  if (configured && configured !== 'MY_APP_URL') {
+    return configured;
+  }
+  const customDomain = (process.env.CUSTOM_DOMAIN || '').trim();
+  if (customDomain) {
+    return customDomain.startsWith('http') ? customDomain : `https://${customDomain}`;
+  }
+  const vercelProd = (process.env.VERCEL_PROJECT_PRODUCTION_URL || '').trim();
+  if (vercelProd) return `https://${vercelProd}`;
+  const vercelUrl = (process.env.VERCEL_URL || '').trim();
+  if (vercelUrl) return `https://${vercelUrl}`;
+  return `http://localhost:${Number(process.env.PORT || 3000)}`;
+}
+
+function buildCorsOrigins(): string[] {
+  const configured = (process.env.CORS_ORIGINS || 'http://localhost:3000')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const customDomain = (process.env.CUSTOM_DOMAIN || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  const bareCustom = customDomain.replace(/^www\./i, '');
+  const dynamicOrigins = [
+    process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL' ? process.env.APP_URL.trim() : '',
+    bareCustom ? `https://${bareCustom}` : '',
+    bareCustom ? `https://www.${bareCustom}` : '',
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL.trim()}` : '',
+    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL.trim()}` : '',
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
+      : '',
+  ].filter(Boolean);
+  return Array.from(new Set([...configured, ...dynamicOrigins]));
+}
+
 export const SERVER_CONFIG = {
   appEnv: process.env.APP_ENV || process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT || 3000),
-  appUrl: process.env.APP_URL || 'http://localhost:3000',
+  appUrl: normalizeAppUrl(),
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
   geminiChatModel: (process.env.GEMINI_CHAT_MODEL || 'gemini-4-hydrogen').trim(),
   geminiEmbeddingModel: (process.env.GEMINI_EMBEDDING_MODEL || 'gemini-embedding-2').trim(),
   embeddingDimensions: Number(process.env.EMBEDDING_DIMENSIONS || 768),
   aiEnabled: (process.env.AI_ENABLED || 'true').toLowerCase() !== 'false',
-  corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:3000')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean),
+  corsOrigins: buildCorsOrigins(),
   adminPasscode: (process.env.ADMIN_PASSCODE || '').trim(),
   tokenSecret: (process.env.JWT_SECRET_KEY || runtimeFallbackSecret).trim(),
   tokenTtlSeconds: Number(process.env.ACCESS_TOKEN_EXPIRE_MINUTES || 120) * 60,
@@ -66,6 +99,34 @@ export const SERVER_CONFIG = {
     'eobi.gov.pk',
     'zarra.gov.pk',
     'fia.gov.pk',
+    'ssgc.com.pk',
+    'sngpl.com.pk',
+    'ke.com.pk',
+    'lesco.gov.pk',
+    'iesco.com.pk',
+    'fesco.com.pk',
+    'mepco.com.pk',
+    'gepco.com.pk',
+    'pesco.gov.pk',
+    'hesco.gov.pk',
+    'sepco.com.pk',
+    'qesco.com.pk',
+    'secp.gov.pk',
+    'ipo.gov.pk',
+    'ecp.gov.pk',
+    'supremecourt.gov.pk',
+    'ppra.org.pk',
+    'cc.gov.pk',
+    'law.ajk.gov.pk',
+    'gilgitbaltistan.gov.pk',
+    'pemra.gov.pk',
+    'wafaqimohtasib.gov.pk',
+    'fto.gov.pk',
+    'fio.gov.pk',
+    'pfa.gop.pk',
+    'sfa.gos.pk',
+    'environment.gov.pk',
+    'epd.punjab.gov.pk',
   ],
   voice: {
     enabled: (process.env.VOICE_ENABLED || 'true').toLowerCase() !== 'false',

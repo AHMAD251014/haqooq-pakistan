@@ -62,6 +62,42 @@ interface AuditEntry {
   status: string;
 }
 
+interface CoverageReport {
+  summary: {
+    totalLegalDomains: number;
+    totalSources: number;
+    totalLaws: number;
+    totalSectionsAndProvisions: number;
+    totalRegulationsAndRules: number;
+    totalStandardContractsAndManuals: number;
+    totalComplaintProcedures: number;
+    verifiedDocuments: number;
+    pendingVerificationDocuments: number;
+    supersededOrArchivedDocuments: number;
+    incompleteJurisdictions: string[];
+    missingLegalCategories: Array<{ id: string; label: string }>;
+    failedIngestionJobs: number;
+    failedRetrievalCases: Array<{
+      query: string;
+      primaryDomain: string;
+      jurisdiction: string;
+      reason: string;
+      timestamp: string;
+    }>;
+  };
+  jurisdictions: string[];
+  coverageMatrix: Array<{
+    domainId: string;
+    code: string;
+    label: string;
+    isCore26: boolean;
+    verifiedDocuments: number;
+    totalSources: number;
+    jurisdictions: Record<string, string>;
+  }>;
+  generatedAt: string;
+}
+
 export function AdminPage() {
   // Session token held strictly in JS/React memory (never localStorage or sessionStorage)
   const [token, setToken] = useState<string | null>(null);
@@ -70,8 +106,9 @@ export function AdminPage() {
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [coverageReport, setCoverageReport] = useState<CoverageReport | null>(null);
   const [auditLogs, setAuditLogs] = useState<AuditEntry[]>([]);
-  const [activeTab, setActiveTab] = useState<'documents' | 'sources' | 'authorities' | 'audit'>('documents');
+  const [activeTab, setActiveTab] = useState<'documents' | 'sources' | 'authorities' | 'coverage' | 'audit'>('documents');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   // New source form state
@@ -88,11 +125,14 @@ export function AdminPage() {
   }, []);
 
   const loadDashboard = async (bearer: string) => {
-    const [dashRes, auditRes] = await Promise.all([
+    const [dashRes, auditRes, covRes] = await Promise.all([
       fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.adminDashboard}`, {
         headers: { Authorization: `Bearer ${bearer}` },
       }),
       fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.adminAuditLogs}`, {
+        headers: { Authorization: `Bearer ${bearer}` },
+      }),
+      fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.adminCoverage}`, {
         headers: { Authorization: `Bearer ${bearer}` },
       }),
     ]);
@@ -102,6 +142,9 @@ export function AdminPage() {
     if (auditRes.ok) {
       const a = await auditRes.json();
       setAuditLogs(a.items || []);
+    }
+    if (covRes.ok) {
+      setCoverageReport(await covRes.json());
     }
   };
 
@@ -338,7 +381,7 @@ export function AdminPage() {
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 border-b border-[var(--border-hairline)] pb-3">
-        {(['documents', 'sources', 'authorities', 'audit'] as const).map((tab) => (
+        {(['documents', 'sources', 'authorities', 'coverage', 'audit'] as const).map((tab) => (
           <button
             key={tab}
             type="button"
@@ -355,7 +398,9 @@ export function AdminPage() {
                 ? 'Source Registry'
                 : tab === 'authorities'
                   ? 'Complaint Authorities'
-                  : `Audit Logs (${auditLogs.length})`}
+                  : tab === 'coverage'
+                    ? 'Coverage Matrix (37×8)'
+                    : `Audit Logs (${auditLogs.length})`}
           </button>
         ))}
       </div>
@@ -494,6 +539,103 @@ export function AdminPage() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {activeTab === 'coverage' && coverageReport && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            {[
+              ['Total Legal Domains', coverageReport.summary.totalLegalDomains],
+              ['Total Tracked Sources', coverageReport.summary.totalSources],
+              ['Statutory Laws (Acts/Ord.)', coverageReport.summary.totalLaws],
+              ['Sections & Provisions', coverageReport.summary.totalSectionsAndProvisions],
+              ['Regulations & Rules', coverageReport.summary.totalRegulationsAndRules],
+              ['Standard Contracts & Manuals', coverageReport.summary.totalStandardContractsAndManuals],
+              ['Complaint Procedures', coverageReport.summary.totalComplaintProcedures],
+              ['Verified Documents', coverageReport.summary.verifiedDocuments],
+              ['Pending Verification', coverageReport.summary.pendingVerificationDocuments],
+              ['Superseded / Archived', coverageReport.summary.supersededOrArchivedDocuments],
+              ['Incomplete Jurisdictions', coverageReport.summary.incompleteJurisdictions.length],
+              ['Missing Legal Categories', coverageReport.summary.missingLegalCategories.length],
+              ['Failed Ingestion Jobs', coverageReport.summary.failedIngestionJobs],
+              ['Failed Retrieval Cases', coverageReport.summary.failedRetrievalCases.length],
+            ].map(([label, val]) => (
+              <div
+                key={String(label)}
+                className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5"
+              >
+                <p className="text-[11px] text-[var(--text-secondary)]">{label}</p>
+                <p className="mt-1 font-display text-lg font-bold text-[var(--text-main)] font-mono-tabular">
+                  {val}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {coverageReport.summary.incompleteJurisdictions.length > 0 && (
+            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-[var(--text-main)] space-y-1">
+              <p className="font-semibold">
+                Provincial / Territorial Coverage Gaps (Direct Verified Docs &lt; 2):{' '}
+                {coverageReport.summary.incompleteJurisdictions.map((j) => j.toUpperCase()).join(', ')}
+              </p>
+              {coverageReport.summary.missingLegalCategories.length > 0 && (
+                <p className="text-[var(--text-secondary)]">
+                  Unpopulated / Not-Yet-Researched Categories:{' '}
+                  {coverageReport.summary.missingLegalCategories.map((c) => c.label).join(', ')}
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)]">
+                <tr>
+                  <th className="px-3 py-2.5 font-semibold">Domain (37)</th>
+                  <th className="px-2 py-2.5 font-semibold">Docs</th>
+                  {coverageReport.jurisdictions.map((j) => (
+                    <th key={j} className="px-2 py-2.5 font-semibold uppercase">
+                      {j}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-hairline)]">
+                {coverageReport.coverageMatrix.map((row) => (
+                  <tr key={row.domainId}>
+                    <td className="px-3 py-2 font-medium text-[var(--text-main)]">
+                      <span className="mr-1.5 font-mono-tabular text-[var(--text-secondary)]">{row.code}.</span>
+                      {row.label}
+                    </td>
+                    <td className="px-2 py-2 font-mono-tabular text-[var(--text-secondary)]">
+                      {row.verifiedDocuments}
+                    </td>
+                    {coverageReport.jurisdictions.map((j) => {
+                      const status = row.jurisdictions[j] || 'not_yet_researched';
+                      const badgeCls =
+                        status === 'sources_verified'
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          : status === 'domain_supported'
+                            ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                            : status === 'coverage_incomplete'
+                              ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                              : status === 'sources_collected'
+                                ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                                : 'bg-zinc-500/15 text-[var(--text-secondary)]';
+                      return (
+                        <td key={j} className="px-2 py-2">
+                          <span className={`inline-block rounded px-1.5 py-0.5 text-[10px] font-medium ${badgeCls}`}>
+                            {status.replace(/_/g, ' ')}
+                          </span>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

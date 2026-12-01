@@ -3,9 +3,18 @@ import type {
   JurisdictionId,
   LawCategoryId,
   LawDocument,
+  LegalClassificationResult,
+  LegalDocumentType,
+  LegalDomainId,
   LegalSource,
   VerificationStatus,
 } from '../src/types/legal';
+import {
+  DOCUMENT_TYPE_BY_ID,
+  PAKISTAN_LEGAL_TAXONOMY,
+  mapCategoryToPrimaryDomain,
+  normalizeDocumentType,
+} from '../src/lib/legal/taxonomy';
 import { PAKISTAN_LAW_CATALOG } from '../src/lib/mock-data/pakistanLawCatalog';
 import type { RetrievedEvidenceChunk } from './aiProvider';
 import { isAllowlistedOfficialDomain, recordAuditLog, type AdminRole } from './security';
@@ -24,6 +33,8 @@ export interface StoredLegalSource {
   title: string;
   officialOrganization: string;
   sourceType: 'constitution' | 'act' | 'ordinance' | 'rules' | 'gazette' | 'notification';
+  documentType: LegalDocumentType;
+  primaryDomain: LegalDomainId;
   originalUrl: string | null;
   officialDomain: string | null;
   jurisdiction: JurisdictionId;
@@ -49,6 +60,11 @@ export interface StoredLegalSection {
   relatedProvisions?: string[];
   jurisdiction: JurisdictionId;
   category: LawCategoryId;
+  primaryDomain: LegalDomainId;
+  subdomain: string;
+  topic: string;
+  secondaryDomains: LegalDomainId[];
+  documentType: LegalDocumentType;
   pageNumber: string;
   effectiveDate: string;
   workflowStatus: DocumentWorkflowStatus;
@@ -64,23 +80,41 @@ export interface StoredFeedbackItem {
   createdAt: string;
 }
 
+export type CoverageMatrixStatus =
+  | 'domain_supported'
+  | 'sources_collected'
+  | 'sources_verified'
+  | 'coverage_incomplete'
+  | 'not_yet_researched';
+
+export interface FailedRetrievalCase {
+  query: string;
+  detectedDomain: LegalDomainId;
+  reason: string;
+  recordedAt: string;
+}
+
 const CATALOG_SOURCES: StoredLegalSource[] = Array.from(
   PAKISTAN_LAW_CATALOG.reduce<Map<string, StoredLegalSource>>((map, entry) => {
     if (!map.has(entry.sourceId)) {
+      const primaryDomain = entry.primaryDomain || mapCategoryToPrimaryDomain(entry.category);
+      const docType: LegalDocumentType = normalizeDocumentType(entry.documentType || entry.sourceType);
       map.set(entry.sourceId, {
         id: entry.sourceId,
         title: entry.sourceTitle,
         officialOrganization: entry.officialOrganization,
         sourceType: entry.sourceType,
+        documentType: docType,
+        primaryDomain,
         originalUrl: entry.officialUrl,
         officialDomain: entry.officialDomain,
         jurisdiction: entry.jurisdiction,
         publicationDate: entry.publicationDate,
-        retrievedDate: '2026-11-30',
-        lastVerifiedDate: '2026-11-30',
+        retrievedDate: '2026-12-01',
+        lastVerifiedDate: '2026-12-01',
         verificationStatus: 'verified',
         reviewer: 'Haqooq Legal Reference Baseline',
-        notes: 'Audited Pakistani statutory module. Always verify latest amendments on Pakistan Code or provincial law portals.',
+        notes: 'Audited Pakistani legal/regulatory source. Always verify latest official gazette updates.',
       });
     }
     return map;
@@ -94,12 +128,14 @@ const SOURCES: StoredLegalSource[] = [
     title: 'Balochistan Tenancy & Provincial Labour Amendments Consolidation',
     officialOrganization: 'Law & Parliamentary Affairs Department, Government of Balochistan',
     sourceType: 'gazette',
+    documentType: 'gazette_notification',
+    primaryDomain: 'labour_employment',
     originalUrl: null,
     officialDomain: 'balochistan.gov.pk',
     jurisdiction: 'balochistan',
     publicationDate: 'Pending Gazette Upload',
-    retrievedDate: '2026-11-30',
-    lastVerifiedDate: '2026-11-30',
+    retrievedDate: '2026-12-01',
+    lastVerifiedDate: '2026-12-01',
     verificationStatus: 'under_review',
     reviewer: null,
     notes: 'Awaiting consolidated provincial gazette copy and Legal Reviewer sign-off before public publication.',
@@ -121,6 +157,11 @@ const SECTIONS: StoredLegalSection[] = [
     relatedProvisions: entry.relatedProvisions,
     jurisdiction: entry.jurisdiction,
     category: entry.category,
+    primaryDomain: entry.primaryDomain || mapCategoryToPrimaryDomain(entry.category),
+    subdomain: entry.subdomain || 'general',
+    topic: entry.topic || entry.shortTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+    secondaryDomains: entry.secondaryDomains || [],
+    documentType: normalizeDocumentType(entry.documentType || entry.sourceType),
     pageNumber: entry.provisionReference,
     effectiveDate: entry.year,
     workflowStatus: 'published',
@@ -153,6 +194,11 @@ const SECTIONS: StoredLegalSection[] = [
     },
     jurisdiction: 'balochistan',
     category: 'labour',
+    primaryDomain: 'labour_employment',
+    subdomain: 'provincial_wage_notifications',
+    topic: 'balochistan_labour_amendments',
+    secondaryDomains: ['property_land'],
+    documentType: 'gazette_notification',
     pageNumber: 'Pending Review',
     effectiveDate: 'Pending',
     workflowStatus: 'needs_review',
@@ -162,8 +208,24 @@ const SECTIONS: StoredLegalSection[] = [
 ];
 
 const FEEDBACK_ITEMS: StoredFeedbackItem[] = [];
+const FAILED_RETRIEVAL_CASES: FailedRetrievalCase[] = [];
+let FAILED_INGESTION_JOBS_COUNT = 0;
 
-// ── HYBRID SEARCH (Keyword BM25-style + optional vector cosine similarity) ─
+export function recordFailedRetrievalCase(entry: Omit<FailedRetrievalCase, 'recordedAt'>): void {
+  FAILED_RETRIEVAL_CASES.unshift({
+    ...entry,
+    recordedAt: new Date().toISOString(),
+  });
+  if (FAILED_RETRIEVAL_CASES.length > 50) {
+    FAILED_RETRIEVAL_CASES.length = 50;
+  }
+}
+
+export function incrementFailedIngestionJobs(): void {
+  FAILED_INGESTION_JOBS_COUNT += 1;
+}
+
+// ── HYBRID SEARCH (Domain-Gated + Boundary-Aware Lexical + Authority + Bounded Semantic) ─
 const chunkEmbeddings = new Map<string, number[]>();
 
 function cosineSimilarity(a: number[], b: number[]): number {
@@ -188,6 +250,7 @@ const RETRIEVAL_STOPWORDS = new Set([
   'my', 'your', 'our', 'his', 'her', 'their', 'this', 'that', 'these', 'those',
   'can', 'could', 'should', 'would', 'will', 'shall', 'do', 'does', 'did',
   'has', 'have', 'had', 'under', 'also', 'please', 'tell', 'explain', 'give',
+  'installed', 'house', 'home', 'own', 'owns', 'owner', 'company',
 ]);
 
 function escapeRegex(value: string): string {
@@ -205,6 +268,8 @@ export function retrieveLegalEvidence(params: {
   query: string;
   jurisdiction: JurisdictionId;
   queryVector?: number[] | null;
+  classification?: LegalClassificationResult;
+  strictDomainOnly?: boolean;
   includePendingFallback?: boolean;
 }): RetrievedEvidenceChunk[] {
   const qLower = params.query.toLowerCase();
@@ -217,19 +282,48 @@ export function retrieveLegalEvidence(params: {
       return t.length >= 2;
     });
 
-  const ranked = SECTIONS.filter((sec) => {
-    // Only published/verified sources enter normal authoritative answers;
-    // optionally include needs_review when specifically requested for preview transparency
+  const cls = params.classification;
+  const allowedDomains = cls
+    ? new Set<LegalDomainId>([cls.primary_domain, ...cls.secondary_domains])
+    : null;
+  const excludedDomains = cls ? new Set<LegalDomainId>(cls.excluded_domains) : new Set<LegalDomainId>();
+
+  const candidates = SECTIONS.filter((sec) => {
     const isPublished = sec.workflowStatus === 'published';
     if (!isPublished && !params.includePendingFallback) return false;
-    // Jurisdiction filter: federal applies nationwide, otherwise match selected province
+    if (sec.workflowStatus === 'superseded' || sec.workflowStatus === 'archived') return false;
+
+    const src = SOURCES.find((s) => s.id === sec.sourceId);
+    if (src && (src.verificationStatus === 'rejected' || src.verificationStatus === 'archived')) {
+      return false;
+    }
+
+    // Jurisdiction filtering: federal applies everywhere; provincial laws match the active province
     if ((params.jurisdiction as string) !== 'all') {
       if (sec.jurisdiction !== 'federal' && sec.jurisdiction !== params.jurisdiction) {
         return false;
       }
     }
+
+    // Domain exclusion check: strictly block excluded domains (e.g. family_law on gas meter questions)
+    if (excludedDomains.has(sec.primaryDomain) && (!allowedDomains || !allowedDomains.has(sec.primaryDomain))) {
+      return false;
+    }
+
+    // Strict domain gate when retrying or when primary domain is identified cleanly
+    if (params.strictDomainOnly && cls) {
+      if (
+        sec.primaryDomain !== cls.primary_domain &&
+        !cls.secondary_domains.includes(sec.primaryDomain)
+      ) {
+        return false;
+      }
+    }
+
     return true;
-  })
+  });
+
+  const scored = candidates
     .map((sec) => {
       const source = SOURCES.find((s) => s.id === sec.sourceId);
       const exp = sec.lawyerExplanation;
@@ -252,50 +346,93 @@ export function retrieveLegalEvidence(params: {
       const haystack = hayParts.join(' ').toLowerCase();
       const titleAndProvision = `${sec.heading} ${sec.shortTitle || ''} ${sec.articleOrSection}`.toLowerCase();
 
-      let lexicalScore = 0;
-      for (const tok of tokens) {
-        const titleHit =
-          tok.length >= 4 ? titleAndProvision.includes(tok) : hasWholeToken(titleAndProvision, tok);
-        const keywordHit = sec.keywords.some((k) => {
-          const kl = k.toLowerCase();
-          if (tok.length >= 4 && kl.length >= 4) {
-            return kl.includes(tok) || tok.includes(kl);
-          }
-          return hasWholeToken(kl, tok);
-        });
-        const haystackHit =
-          tok.length >= 4 ? haystack.includes(tok) : hasWholeToken(haystack, tok);
-
-        if (titleHit) {
-          lexicalScore += 20;
-        } else if (keywordHit) {
-          lexicalScore += 18;
-        } else if (haystackHit) {
-          lexicalScore += 8;
+      // 1. Domain / Subdomain / Topic Alignment Score
+      let domainScore = 0;
+      let domainMatched = false;
+      if (cls) {
+        if (sec.primaryDomain === cls.primary_domain) {
+          domainScore += 45;
+          domainMatched = true;
+          if (sec.subdomain === cls.subdomain) domainScore += 25;
+          if (sec.topic === cls.topic) domainScore += 20;
+        } else if (cls.secondary_domains.includes(sec.primaryDomain)) {
+          domainScore += 18;
+          domainMatched = true;
+        } else if (sec.secondaryDomains.some((sd) => sd === cls.primary_domain)) {
+          domainScore += 15;
+          domainMatched = true;
+        } else {
+          // Cross-domain penalty prevents random house/company/contract hits from unrelated statutes
+          domainScore -= 45;
         }
       }
-      // Multilingual script & statutory phrase hits from keywords
+
+      // 2. Boundary-aware Lexical + Metadata Keyword Score
+      let lexicalScore = 0;
+      let lexicalHits = 0;
+      for (const tok of tokens) {
+        const titleHit = hasWholeToken(titleAndProvision, tok);
+        const keywordHit = sec.keywords.some((k) => hasWholeToken(k.toLowerCase(), tok));
+        const haystackHit = hasWholeToken(haystack, tok);
+
+        if (titleHit) {
+          lexicalScore += 18;
+          lexicalHits += 1;
+        } else if (keywordHit) {
+          lexicalScore += 16;
+          lexicalHits += 1;
+        } else if (haystackHit) {
+          lexicalScore += 6;
+          lexicalHits += 1;
+        }
+      }
+
       for (const kw of sec.keywords) {
         const kwLower = kw.toLowerCase();
         const kwHit =
-          kwLower.length >= 5 || !/^[a-z0-9-]+$/i.test(kwLower)
+          !/^[a-z0-9\s-]+$/i.test(kwLower)
             ? qLower.includes(kwLower)
             : hasWholeToken(qLower, kwLower);
         if (kwHit) {
-          lexicalScore += 16;
+          lexicalScore += 18;
+          lexicalHits += 1;
         }
       }
 
+      // 3. Document-Type Authority Weighting (Statute / Regulations / Contracts vs FAQ)
+      const docMeta = DOCUMENT_TYPE_BY_ID.get(sec.documentType);
+      const authorityBoost = docMeta ? Math.round((docMeta.authorityRank / 100) * 10) : 5;
+
+      // 4. Semantic Vector Similarity — STRICTLY bounded & gated so cosine alone CANNOT override wrong domain
       let semanticScore = 0;
       const vec = chunkEmbeddings.get(sec.id);
-      if (params.queryVector && vec) {
-        semanticScore = Math.max(0, cosineSimilarity(params.queryVector, vec)) * 45;
+      if (params.queryVector && vec && (domainMatched || lexicalHits > 0)) {
+        semanticScore = Math.max(0, cosineSimilarity(params.queryVector, vec)) * 28;
       }
 
-      const jurisdictionBonus = sec.jurisdiction === params.jurisdiction ? 10 : sec.jurisdiction === 'federal' ? 5 : 0;
-      const totalScore = lexicalScore + semanticScore + (lexicalScore > 0 || semanticScore >= 18 ? jurisdictionBonus : 0);
+      // 5. Regional Utility / Jurisdiction Specificity Bonus
+      const jurToCompare = cls?.jurisdiction || params.jurisdiction;
+      let jurisdictionBonus =
+        sec.jurisdiction === jurToCompare ? 10 : sec.jurisdiction === 'federal' ? 4 : 0;
+
+      // Gas utility company specificity boost (SSGC vs SNGPL)
+      if (sec.subdomain === 'natural_gas') {
+        const mentionsSsgc = /\bssgc\b/i.test(qLower) || jurToCompare === 'sindh' || jurToCompare === 'balochistan';
+        const mentionsSngpl =
+          /\bsngpl\b/i.test(qLower) ||
+          jurToCompare === 'punjab' ||
+          jurToCompare === 'kp' ||
+          jurToCompare === 'ict';
+        if (sec.sourceId === 'src-ssgc-faq-consumer' && mentionsSsgc) jurisdictionBonus += 14;
+        if (sec.sourceId === 'src-sngpl-consumer-terms' && mentionsSngpl) jurisdictionBonus += 14;
+        if (sec.sourceId === 'src-ogra-regulations-contracts') domainScore += 10;
+      }
+
+      const rawScore = domainScore + lexicalScore + semanticScore + authorityBoost + jurisdictionBonus;
+      const totalScore = lexicalHits > 0 || domainMatched ? rawScore : 0;
 
       const excerptSections = [
+        `[DocumentType: ${sec.documentType} | PrimaryDomain: ${sec.primaryDomain} | Subdomain: ${sec.subdomain}]`,
         sec.originalText,
         `Simple summary: ${sec.simpleExplanation.en}`,
         `Advanced analysis: ${sec.advancedAnalysis.en}`,
@@ -314,23 +451,40 @@ export function retrieveLegalEvidence(params: {
         .join('\n');
 
       return {
-        sourceId: sec.sourceId,
-        documentId: sec.documentId,
-        title: source?.title || sec.heading,
-        provisionLabel: sec.articleOrSection,
-        jurisdiction: sec.jurisdiction,
-        sourceName: source?.officialOrganization || 'Official Legal Reference',
-        officialUrl: source?.originalUrl || null,
-        lastVerifiedDate: source?.lastVerifiedDate || '2026-12-01',
-        verificationStatus: sec.verificationStatus,
-        excerpt: excerptSections,
-        score: totalScore,
-      } satisfies RetrievedEvidenceChunk;
+        chunk: {
+          sourceId: sec.sourceId,
+          documentId: sec.documentId,
+          title: source?.title || sec.heading,
+          provisionLabel: sec.articleOrSection,
+          jurisdiction: sec.jurisdiction,
+          primaryDomain: sec.primaryDomain,
+          subdomain: sec.subdomain,
+          topic: sec.topic,
+          secondaryDomains: sec.secondaryDomains,
+          documentType: sec.documentType,
+          sourceName: source?.officialOrganization || 'Official Legal Reference',
+          officialUrl: source?.originalUrl || null,
+          lastVerifiedDate: source?.lastVerifiedDate || '2026-12-01',
+          verificationStatus: sec.verificationStatus,
+          excerpt: excerptSections,
+          score: totalScore,
+        } satisfies RetrievedEvidenceChunk,
+        domainMatched,
+        lexicalHits,
+      };
     })
-    .filter((item) => item.score >= 12)
+    .filter((entry) => {
+      if (entry.chunk.score < 20) return false;
+      if (cls && cls.topic !== 'unclassified_requires_clarification') {
+        // Must match classified domain (primary or secondary) OR have high lexical agreement without cross-domain penalty
+        return entry.domainMatched || (entry.lexicalHits >= 3 && entry.chunk.score >= 45);
+      }
+      return entry.lexicalHits >= 2;
+    })
+    .map((entry) => entry.chunk)
     .sort((a, b) => b.score - a.score);
 
-  return ranked.slice(0, 4);
+  return scored.slice(0, 5);
 }
 
 export function setChunkEmbedding(sectionId: string, vector: number[]): void {
@@ -348,6 +502,8 @@ export function warmKnowledgeEmbeddings(embedFn: (text: string) => Promise<numbe
     for (const sec of SECTIONS) {
       if (sec.workflowStatus !== 'published' || chunkEmbeddings.has(sec.id)) continue;
       const summaryText = [
+        sec.primaryDomain,
+        sec.subdomain,
         sec.heading,
         sec.shortTitle || '',
         sec.articleOrSection,
@@ -412,6 +568,8 @@ export function registerLegalSource(
     title: string;
     officialOrganization: string;
     sourceType: StoredLegalSource['sourceType'];
+    documentType?: LegalDocumentType;
+    primaryDomain?: LegalDomainId;
     originalUrl?: string | null;
     jurisdiction: JurisdictionId;
     publicationDate?: string;
@@ -427,6 +585,8 @@ export function registerLegalSource(
     title: input.title,
     officialOrganization: input.officialOrganization,
     sourceType: input.sourceType,
+    documentType: normalizeDocumentType(input.documentType || input.sourceType),
+    primaryDomain: input.primaryDomain || 'constitutional_public',
     originalUrl: input.originalUrl || null,
     officialDomain: domain,
     jurisdiction: input.jurisdiction,
@@ -497,6 +657,11 @@ export function listLawDocumentsForApi(params: {
       title: sec.heading,
       shortTitle: sec.shortTitle || sec.heading,
       category: sec.category,
+      primaryDomain: sec.primaryDomain,
+      subdomain: sec.subdomain,
+      topic: sec.topic,
+      secondaryDomains: sec.secondaryDomains,
+      documentType: sec.documentType,
       jurisdiction: sec.jurisdiction,
       year: sec.effectiveDate,
       provisionReference: sec.articleOrSection,
@@ -513,7 +678,7 @@ export function listLawDocumentsForApi(params: {
       relatedProvisions: sec.relatedProvisions || [sec.articleOrSection],
       sourceName: src?.officialOrganization || 'Official Legal Reference',
       officialUrlPlaceholder: src?.originalUrl || null,
-      lastVerifiedDate: src?.lastVerifiedDate || '2026-11-30',
+      lastVerifiedDate: src?.lastVerifiedDate || '2026-12-01',
       verificationStatus: sec.verificationStatus,
       workflowStatus: sec.workflowStatus,
       sourceId: sec.sourceId,
@@ -536,6 +701,9 @@ export function createDraftLegalDocument(
     simpleEnglish: string;
     jurisdiction: JurisdictionId;
     category: LawCategoryId;
+    primaryDomain?: LegalDomainId;
+    subdomain?: string;
+    documentType?: LegalDocumentType;
     keywords?: string[];
   }
 ): StoredLegalSection {
@@ -565,6 +733,11 @@ export function createDraftLegalDocument(
     },
     jurisdiction: input.jurisdiction,
     category: input.category,
+    primaryDomain: input.primaryDomain || mapCategoryToPrimaryDomain(input.category),
+    subdomain: input.subdomain || 'general',
+    topic: input.heading.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+    secondaryDomains: [],
+    documentType: input.documentType || src.documentType || 'act',
     pageNumber: 'Uploaded Extract',
     effectiveDate: 'Pending Review',
     workflowStatus: 'needs_review',
@@ -590,7 +763,6 @@ export function reviewLegalDocument(
   decision: 'approved' | 'rejected' | 'published' | 'archived',
   notes?: string
 ): StoredLegalSection {
-  // Content editors cannot approve or publish without reviewer/super_admin role
   if (actor.role === 'content_editor' && (decision === 'approved' || decision === 'published')) {
     throw new Error('Content Editors cannot approve or publish legal content without Legal Reviewer permission.');
   }
@@ -648,5 +820,110 @@ export function getDashboardStats() {
     publishedSections: SECTIONS.filter((s) => s.workflowStatus === 'published').length,
     needsReviewSections: SECTIONS.filter((s) => s.workflowStatus === 'needs_review').length,
     feedbackCount: FEEDBACK_ITEMS.length,
+  };
+}
+
+const MATRIX_JURISDICTIONS: JurisdictionId[] = [
+  'federal',
+  'sindh',
+  'punjab',
+  'kp',
+  'balochistan',
+  'ict',
+  'gb',
+  'ajk',
+];
+
+export function getLegalCoverageReport() {
+  const verifiedPublished = SECTIONS.filter(
+    (s) => s.workflowStatus === 'published' && s.verificationStatus === 'verified_reference'
+  );
+  const statutoryLaws = SECTIONS.filter((s) =>
+    ['constitution', 'act', 'ordinance', 'amendment'].includes(s.documentType)
+  );
+  const regulationsAndRules = SECTIONS.filter((s) =>
+    ['rules', 'regulations', 'gazette_notification', 'government_notification', 'regulatory_standard', 'official_code', 'licence_condition', 'regulatory_decision', 'government_policy', 'official_circular'].includes(
+      s.documentType
+    )
+  );
+  const contractsAndManuals = SECTIONS.filter((s) =>
+    ['approved_standard_contract', 'consumer_service_manual'].includes(s.documentType)
+  );
+  const procedures = SECTIONS.filter((s) =>
+    ['official_complaint_procedure', 'departmental_procedure', 'rules_of_business'].includes(s.documentType)
+  );
+  const supersededCount = SECTIONS.filter(
+    (s) => s.workflowStatus === 'superseded' || s.workflowStatus === 'archived'
+  ).length;
+
+  const matrix = PAKISTAN_LEGAL_TAXONOMY.map((domain) => {
+    const domainSections = verifiedPublished.filter(
+      (s) => s.primaryDomain === domain.id || s.secondaryDomains.includes(domain.id)
+    );
+    const domainSources = SOURCES.filter((s) => s.primaryDomain === domain.id);
+    const jurisdictions: Record<string, CoverageMatrixStatus> = {};
+
+    for (const jur of MATRIX_JURISDICTIONS) {
+      const exactJurSecs = domainSections.filter((s) => s.jurisdiction === jur);
+      const fedSecs = domainSections.filter((s) => s.jurisdiction === 'federal');
+      const exactPendingOrCollected = SOURCES.filter(
+        (s) => s.primaryDomain === domain.id && (s.jurisdiction === jur || s.jurisdiction === 'federal')
+      );
+
+      if (exactJurSecs.length > 0 || (jur === 'federal' && fedSecs.length > 0)) {
+        jurisdictions[jur] = 'sources_verified';
+      } else if (fedSecs.length > 0) {
+        // Federal law applies nationwide (or province inherits federal baseline until provincial statutes collected)
+        jurisdictions[jur] = jur === 'gb' || jur === 'ajk' ? 'coverage_incomplete' : 'domain_supported';
+      } else if (exactPendingOrCollected.length > 0) {
+        jurisdictions[jur] = 'sources_collected';
+      } else {
+        jurisdictions[jur] = 'not_yet_researched';
+      }
+    }
+
+    return {
+      domainId: domain.id,
+      code: domain.code,
+      label: domain.label,
+      isCore26: domain.isCore26,
+      verifiedDocuments: domainSections.length,
+      totalSources: domainSources.length,
+      jurisdictions,
+    };
+  });
+
+  const missingCategories = PAKISTAN_LEGAL_TAXONOMY.filter(
+    (d) => !verifiedPublished.some((s) => s.primaryDomain === d.id || s.secondaryDomains.includes(d.id))
+  ).map((d) => ({ id: d.id, label: d.label }));
+
+  const incompleteJurisdictions = MATRIX_JURISDICTIONS.filter((jur) => {
+    if (jur === 'federal') return false;
+    const directProvincialVerified = verifiedPublished.filter((s) => s.jurisdiction === jur).length;
+    return directProvincialVerified < 2;
+  });
+
+  return {
+    summary: {
+      totalLegalDomains: PAKISTAN_LEGAL_TAXONOMY.length,
+      totalSources: SOURCES.length,
+      totalLaws: statutoryLaws.length,
+      totalSectionsAndProvisions: SECTIONS.length,
+      totalRegulationsAndRules: regulationsAndRules.length,
+      totalStandardContractsAndManuals: contractsAndManuals.length,
+      totalComplaintProcedures: procedures.length,
+      verifiedDocuments: verifiedPublished.length,
+      pendingVerificationDocuments: SECTIONS.filter(
+        (s) => s.workflowStatus === 'needs_review' || s.verificationStatus === 'pending_verification'
+      ).length,
+      supersededOrArchivedDocuments: supersededCount,
+      incompleteJurisdictions,
+      missingLegalCategories: missingCategories,
+      failedIngestionJobs: FAILED_INGESTION_JOBS_COUNT,
+      failedRetrievalCases: FAILED_RETRIEVAL_CASES.slice(0, 15),
+    },
+    jurisdictions: MATRIX_JURISDICTIONS,
+    coverageMatrix: matrix,
+    generatedAt: new Date().toISOString(),
   };
 }

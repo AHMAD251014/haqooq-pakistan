@@ -22,6 +22,11 @@ class Settings(BaseSettings):
         alias="DATABASE_URL",
     )
     cors_origins: str = Field(default="http://localhost:3000", alias="CORS_ORIGINS")
+    app_url: str = Field(default="", alias="APP_URL")
+    custom_domain: str = Field(default="", alias="CUSTOM_DOMAIN")
+    vercel_url: str = Field(default="", alias="VERCEL_URL")
+    vercel_branch_url: str = Field(default="", alias="VERCEL_BRANCH_URL")
+    vercel_project_production_url: str = Field(default="", alias="VERCEL_PROJECT_PRODUCTION_URL")
 
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
     gemini_chat_model: str = Field(default="gemini-4-hydrogen", alias="GEMINI_CHAT_MODEL")
@@ -37,7 +42,19 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> List[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        origins = [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        if self.app_url and self.app_url.strip() != "MY_APP_URL":
+            origins.append(self.app_url.strip())
+        clean_custom = self.custom_domain.strip().removeprefix("https://").removeprefix("http://").split("/")[0]
+        bare_custom = clean_custom.removeprefix("www.")
+        if bare_custom:
+            origins.append(f"https://{bare_custom}")
+            origins.append(f"https://www.{bare_custom}")
+        for host in (self.vercel_url, self.vercel_branch_url, self.vercel_project_production_url):
+            clean = host.strip()
+            if clean:
+                origins.append(clean if clean.startswith("http") else f"https://{clean}")
+        return list(dict.fromkeys(origins))
 
     @property
     def is_ai_configured(self) -> bool:

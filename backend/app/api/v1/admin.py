@@ -63,6 +63,79 @@ def admin_dashboard(user: AdminUser = Depends(get_current_admin), db: Session = 
     }
 
 
+@router.get("/coverage")
+def admin_coverage(_user: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)):
+    from datetime import datetime, timezone
+    from app.legal.taxonomy import LEGAL_DOMAINS
+
+    jurisdictions = ["federal", "sindh", "punjab", "kp", "balochistan", "ict", "gb", "ajk"]
+    all_docs = list(db.scalars(select(LegalDocument)).all())
+    all_sources = list(db.scalars(select(LegalSource)).all())
+    verified_docs = [
+        d for d in all_docs
+        if d.current_status == DocumentStatus.PUBLISHED and d.verification_status == SourceVerificationStatus.VERIFIED
+    ]
+
+    matrix = []
+    missing_categories = []
+    for idx, dom in enumerate(LEGAL_DOMAINS):
+        did = dom["id"]
+        dom_docs = [d for d in verified_docs if (d.primary_domain == did or did in (d.secondary_domains or []))]
+        dom_srcs = [s for s in all_sources if s.primary_domain == did]
+        if not dom_docs:
+            missing_categories.append({"id": did, "label": dom["label"]})
+        jur_map = {}
+        fed_docs = [d for d in dom_docs if d.jurisdiction_id == "federal"]
+        for jur in jurisdictions:
+            exact = [d for d in dom_docs if d.jurisdiction_id == jur]
+            if exact:
+                jur_map[jur] = "sources_verified"
+            elif fed_docs:
+                jur_map[jur] = "coverage_incomplete" if jur in ("gb", "ajk") else "domain_supported"
+            elif any(s.jurisdiction_id in (jur, "federal") for s in dom_srcs):
+                jur_map[jur] = "sources_collected"
+            else:
+                jur_map[jur] = "not_yet_researched"
+        matrix.append({
+            "domainId": did,
+            "code": dom["code"],
+            "label": dom["label"],
+            "isCore26": idx < 26,
+            "verifiedDocuments": len(dom_docs),
+            "totalSources": len(dom_srcs),
+            "jurisdictions": jur_map,
+        })
+
+    incomplete_jurs = [
+        jur for jur in jurisdictions
+        if jur != "federal" and sum(1 for d in verified_docs if d.jurisdiction_id == jur) < 2
+    ]
+    return {
+        "summary": {
+            "totalLegalDomains": len(LEGAL_DOMAINS),
+            "totalSources": len(all_sources),
+            "totalLaws": sum(1 for d in all_docs if d.document_type in ("constitution", "act", "ordinance", "amendment")),
+            "totalSectionsAndProvisions": db.query(LegalSection).count(),
+            "totalRegulationsAndRules": sum(
+                1 for d in all_docs
+                if d.document_type in ("rules", "regulations", "gazette_notification", "government_notification", "regulatory_standard", "official_code", "licence_condition", "regulatory_decision", "government_policy", "official_circular")
+            ),
+            "totalStandardContractsAndManuals": sum(1 for d in all_docs if d.document_type in ("approved_standard_contract", "consumer_service_manual")),
+            "totalComplaintProcedures": sum(1 for d in all_docs if d.document_type in ("official_complaint_procedure", "departmental_procedure", "rules_of_business")),
+            "verifiedDocuments": len(verified_docs),
+            "pendingVerificationDocuments": sum(1 for d in all_docs if d.current_status == DocumentStatus.NEEDS_REVIEW),
+            "supersededOrArchivedDocuments": sum(1 for d in all_docs if d.current_status in (DocumentStatus.SUPERSEDED, DocumentStatus.ARCHIVED)),
+            "incompleteJurisdictions": incomplete_jurs,
+            "missingLegalCategories": missing_categories,
+            "failedIngestionJobs": 0,
+            "failedRetrievalCases": [],
+        },
+        "jurisdictions": jurisdictions,
+        "coverageMatrix": matrix,
+        "generatedAt": datetime.now(timezone.utc).isoformat(),
+    }
+
+
 @router.post("/sources")
 def create_source(
     payload: RegisterSourceRequest,

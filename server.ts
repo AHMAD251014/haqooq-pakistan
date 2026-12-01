@@ -22,8 +22,14 @@ import {
 import { aiProvider, type RetrievedEvidenceChunk } from './server/aiProvider';
 import { processAssistantQuery } from './server/assistantEngine';
 import {
+  getBackendServiceUrl,
+  probeBackendHealth,
+  queryBackendRagIfAvailable,
+} from './server/backendBridge';
+import {
   createDraftLegalDocument,
   getDashboardStats,
+  getLegalCoverageReport,
   getPublishedLawById,
   listAllSources,
   listLawDocumentsForApi,
@@ -85,7 +91,13 @@ export function createApp() {
   // Strict CORS without wildcard+credentials
   app.use((req: Request, res: Response, next: NextFunction) => {
     const origin = req.headers.origin;
-    if (origin && SERVER_CONFIG.corsOrigins.includes(origin)) {
+    const reqHost = req.get('host');
+    const isSameOrigin = Boolean(
+      origin &&
+        reqHost &&
+        (origin === `https://${reqHost}` || origin === `http://${reqHost}`)
+    );
+    if (origin && (isSameOrigin || SERVER_CONFIG.corsOrigins.includes(origin))) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Vary', 'Origin');
       res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,OPTIONS');
@@ -131,16 +143,19 @@ export function createApp() {
       status: 'ok',
       service: 'haqooq-pakistan-api',
       environment: SERVER_CONFIG.appEnv,
+      backendServiceBound: Boolean(getBackendServiceUrl()),
       timestamp: new Date().toISOString(),
     });
   });
 
-  api.get('/db-health', (_req, res) => {
+  api.get('/db-health', async (_req, res) => {
     const stats = getDashboardStats();
+    const backendService = await probeBackendHealth();
     res.json({
       status: 'ok',
       storageMode: 'in_memory_verified_store',
       pgvectorTargetConfigured: Boolean(process.env.DATABASE_URL),
+      backendService,
       totalSources: stats.totalSources,
       publishedSections: stats.publishedSections,
     });
@@ -180,6 +195,15 @@ export function createApp() {
         cityOrDistrict: body.cityOrDistrict ? sanitizeUserText(body.cityOrDistrict, 80) : undefined,
         mode: body.mode === 'advanced' ? 'advanced' : 'simple',
       };
+
+      const backendResult = await queryBackendRagIfAvailable(query);
+      if (backendResult) {
+        res.json({
+          ...backendResult.response,
+          meta: backendResult.meta,
+        });
+        return;
+      }
 
       const result = await processAssistantQuery(query);
       res.json({
@@ -1168,6 +1192,10 @@ export function createApp() {
     });
   });
 
+  api.get('/admin/coverage', requireAdmin(), (_req: AuthenticatedRequest, res) => {
+    res.json(getLegalCoverageReport());
+  });
+
   api.post(
     '/admin/sources',
     requireAdmin(['super_admin', 'legal_reviewer', 'source_verifier']),
@@ -1283,8 +1311,9 @@ export function createApp() {
   return app;
 }
 
+const app = createApp();
+
 async function startServer() {
-  const app = createApp();
   const isProd = process.env.NODE_ENV === 'production';
 
   if (!isProd) {
@@ -1312,7 +1341,7 @@ async function startServer() {
   });
 }
 
-// Only start HTTP server when executed directly (allows unit-testing createApp cleanly)
+// Only start HTTP server when executed directly (allows unit-testing and Vercel Express entrypoint import)
 const isDirectRun =
   process.argv[1] &&
   (process.argv[1].endsWith('server.ts') || process.argv[1].endsWith('server.js'));
@@ -1323,3 +1352,5 @@ if (isDirectRun) {
     process.exit(1);
   });
 }
+
+export default app;

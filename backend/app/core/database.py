@@ -1,3 +1,4 @@
+import os
 from collections.abc import Generator
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
@@ -7,7 +8,10 @@ settings = get_settings()
 
 engine_kwargs = {"pool_pre_ping": True}
 if not settings.database_url.startswith("sqlite"):
-    engine_kwargs.update({"pool_size": 10, "max_overflow": 20})
+    if os.environ.get("VERCEL"):
+        engine_kwargs.update({"pool_size": 2, "max_overflow": 3})
+    else:
+        engine_kwargs.update({"pool_size": 10, "max_overflow": 20})
 
 engine = create_engine(settings.database_url, **engine_kwargs)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)

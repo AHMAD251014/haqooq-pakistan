@@ -1,8 +1,9 @@
 from datetime import date
-from typing import Optional
+from typing import List, Optional
 from sqlalchemy.orm import Session
 from app.ai.provider import EmbeddingProvider
 from app.legal.source_registry import is_allowlisted_official_domain
+from app.legal.taxonomy import DOCUMENT_TYPES
 from app.models.base import DocumentStatus, SourceVerificationStatus, new_uuid
 from app.models.legal_chunk import LegalChunk
 from app.models.legal_document import LegalDocument
@@ -25,6 +26,10 @@ def ingest_legal_file(
     short_title: str,
     legal_category: str,
     embedding_provider: EmbeddingProvider,
+    primary_domain: Optional[str] = None,
+    subdomain: Optional[str] = None,
+    topic: Optional[str] = None,
+    secondary_domains: Optional[List[str]] = None,
 ) -> LegalDocument:
     """
     Full ingestion pipeline: validate allowlisted domain -> extract pages -> chunk -> embed -> store with needs_review.
@@ -33,6 +38,7 @@ def ingest_legal_file(
     if official_url and not is_allowlisted_official_domain(official_url):
         raise ValueError("Source URL domain is not in the approved official domains allowlist.")
 
+    authority_rank = DOCUMENT_TYPES.get(source_type, {}).get("authority_rank", 70)
     src = LegalSource(
         id=new_uuid(),
         source_title=source_title,
@@ -40,6 +46,11 @@ def ingest_legal_file(
         source_type=source_type,
         original_url=official_url,
         jurisdiction_id=jurisdiction_id,
+        primary_domain=primary_domain or legal_category,
+        subdomain=subdomain,
+        topic=topic,
+        secondary_domains=secondary_domains or [],
+        source_authority_rank=authority_rank,
         retrieved_date=date.today(),
         verification_status=SourceVerificationStatus.UNDER_REVIEW,
     )
@@ -53,6 +64,12 @@ def ingest_legal_file(
         document_type=source_type,
         jurisdiction_id=jurisdiction_id,
         legal_category=legal_category,
+        primary_domain=primary_domain or legal_category,
+        subdomain=subdomain,
+        topic=topic,
+        secondary_domains=secondary_domains or [],
+        coverage_status="sources_collected",
+        source_authority_rank=authority_rank,
         issuing_authority=official_organization,
         source_id=src.id,
         official_source_url=official_url,
@@ -90,6 +107,11 @@ def ingest_legal_file(
                     page_reference=ch.page_reference,
                     section_reference=ch.section_reference,
                     jurisdiction_id=jurisdiction_id,
+                    primary_domain=primary_domain or legal_category,
+                    subdomain=subdomain,
+                    topic=topic,
+                    secondary_domains=secondary_domains or [],
+                    document_type=source_type,
                     verification_status=SourceVerificationStatus.UNDER_REVIEW,
                     source_id=src.id,
                     embedding_model=model_name,

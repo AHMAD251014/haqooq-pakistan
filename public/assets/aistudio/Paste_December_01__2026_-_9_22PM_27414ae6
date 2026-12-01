@@ -1,0 +1,1265 @@
+# HAQOOQ PAKISTAN — CRITICAL LEGAL INTELLIGENCE ENGINE CORRECTION
+## Comprehensive Pakistani Law Coverage, Intelligent Classification, Accurate RAG Retrieval and Legal Source Verification
+
+### ROLE
+
+Act as a senior legal technology architect, AI engineer, Pakistani legal research systems specialist, RAG engineer, database architect, and QA engineer.
+
+An important problem has been identified in the existing Haqooq Pakistan application.
+
+The AI assistant is returning irrelevant legal categories and unrelated laws.
+
+Example:
+
+User asks:
+
+"Who owns the gas meter installed at my house?"
+
+The AI incorrectly retrieves Family Law.
+
+This is unacceptable for a real-world legal rights platform.
+
+Your task is to audit and correct the entire legal intelligence system, not just fix this single question.
+
+The objective is to build a comprehensive, accurate, jurisdiction-aware Pakistani legal knowledge and retrieval engine that can correctly understand questions from all major areas of law.
+
+Do not recreate the existing website.
+
+Do not remove existing features.
+
+Inspect the existing codebase, diagnose the problem, and implement the necessary corrections.
+
+---
+
+# 1. FIRST: DIAGNOSE THE EXISTING FAILURE
+
+Before modifying code, investigate why irrelevant legal answers are being generated.
+
+Inspect:
+
+- Legal category classification.
+- User query normalization.
+- Language detection.
+- Intent detection.
+- Semantic search.
+- PostgreSQL full-text search.
+- pgvector retrieval.
+- Embedding generation.
+- Embedding model configuration.
+- Vector dimensions.
+- Database legal document records.
+- Legal chunk metadata.
+- Jurisdiction filtering.
+- Category filtering.
+- Ranking and reranking.
+- Gemini prompt templates.
+- RAG context construction.
+- Citation validation.
+- Final response generation.
+
+For the incorrect gas meter question, log the following diagnostic information in a safe development environment:
+
+1. Original user query.
+2. Detected language.
+3. Normalized search query.
+4. Predicted legal domains.
+5. Predicted subdomains.
+6. Selected jurisdiction or missing jurisdiction.
+7. Retrieved document IDs.
+8. Retrieved document titles.
+9. Retrieved source IDs.
+10. Relevance scores.
+11. Reranking results.
+12. Sources passed to Gemini.
+13. Generated legal category.
+14. Final citations.
+15. Reason for accepting the retrieved result.
+
+Do not log unnecessary personal information.
+
+Identify the actual root cause before applying a fix.
+
+Possible causes include:
+
+- Too few legal categories.
+- Overly broad categories.
+- Poor embedding quality.
+- Incorrect embedding model or vector dimensions.
+- Incomplete legal records.
+- Missing document metadata.
+- Bad chunking.
+- Semantic similarity being treated as legal relevance.
+- Incorrect classification prompt.
+- Missing keyword retrieval.
+- Inadequate reranking.
+- Wrong jurisdiction.
+- Generic AI fallback inventing a response.
+
+Correct the underlying system.
+
+---
+
+# 2. BUILD A COMPREHENSIVE PAKISTANI LEGAL TAXONOMY
+
+The current legal classification is insufficient.
+
+Expand it into a detailed, hierarchical, multi-label taxonomy.
+
+Important:
+
+Legal topics must not be restricted to a single category.
+
+A real-world problem may involve multiple legal domains.
+
+For example:
+
+A gas meter ownership dispute may involve:
+
+- Energy and Utilities Law.
+- Natural Gas Regulation.
+- Consumer Protection.
+- Contractual Rights.
+- Property and Equipment.
+- Administrative Complaint Procedures.
+
+The primary legal domain should be selected based on the actual issue.
+
+Secondary domains should be shown only where relevant.
+
+## REQUIRED LEGAL DOMAINS
+
+### A. Constitutional and Public Law
+
+- Constitution of Pakistan.
+- Fundamental rights.
+- Constitutional remedies.
+- Federal and provincial powers.
+- Federal legislative matters.
+- Provincial legislative matters.
+- Constitutional amendments.
+- Public authority powers.
+- Judicial review.
+- Administrative law.
+- Government accountability.
+
+### B. Criminal Law
+
+- General criminal law.
+- Offences against persons.
+- Assault.
+- Threats.
+- Theft.
+- Robbery.
+- Fraud.
+- Cheating.
+- Criminal breach of trust.
+- Forgery.
+- Property-related offences.
+- Defamation where criminal provisions apply.
+- Criminal procedure.
+- Arrest and detention.
+- Bail.
+- Investigation.
+- Trial.
+- Evidence.
+- Sentencing.
+- Juvenile criminal justice.
+
+### C. Civil Law
+
+- Civil disputes.
+- Compensation.
+- Damages.
+- Injunctions.
+- Civil procedure.
+- Court jurisdiction.
+- Recovery claims.
+- Contractual disputes.
+- Specific performance.
+- Civil remedies.
+- Limitation periods.
+
+### D. Family Law
+
+- Marriage.
+- Divorce.
+- Khula.
+- Dower.
+- Maintenance.
+- Child custody.
+- Guardianship.
+- Inheritance.
+- Succession.
+- Domestic disputes.
+- Family courts.
+- Family registration.
+
+Do not use Family Law as a generic fallback for unrelated questions.
+
+### E. Property and Land Law
+
+- Ownership.
+- Possession.
+- Transfer of property.
+- Land registration.
+- Mutation.
+- Inheritance of property.
+- Property fraud.
+- Encroachment.
+- Land records.
+- Revenue administration.
+- Housing societies.
+- Development authorities.
+- Commercial property.
+- Residential property.
+- Tenancy.
+- Rent.
+- Landlord and tenant disputes.
+- Easements and access rights.
+
+Distinguish ownership of immovable property from ownership of equipment installed on premises.
+
+### F. Contract and Commercial Law
+
+- Agreements.
+- Written contracts.
+- Oral contracts.
+- Breach of contract.
+- Contract termination.
+- Consumer agreements.
+- Service agreements.
+- Utility supply agreements.
+- Employment contracts.
+- Commercial transactions.
+- Partnership.
+- Sales.
+- Commercial recovery.
+
+### G. Energy and Utilities Law — CRITICAL ADDITION
+
+This category must be developed fully.
+
+Include:
+
+#### Natural Gas
+
+- SSGC.
+- SNGPL.
+- OGRA regulation.
+- Gas meter ownership.
+- Gas meter installation.
+- Meter replacement.
+- Meter rent.
+- Meter testing.
+- Meter accuracy.
+- Meter tampering allegations.
+- Meter disconnection.
+- Meter removal.
+- New gas connections.
+- Gas connection transfer.
+- Gas load.
+- Gas billing.
+- Gas supply agreements.
+- Gas pressure.
+- Gas theft allegations.
+- Internal gas pipeline responsibility.
+- Consumer rights.
+- Utility company responsibilities.
+- Gas safety.
+- Consumer complaint procedures.
+
+#### Electricity
+
+- NEPRA.
+- K-Electric.
+- Electricity distribution companies.
+- Electricity meters.
+- Electricity meter ownership.
+- Meter testing.
+- Meter replacement.
+- Incorrect readings.
+- Meter tampering allegations.
+- Electricity connection.
+- Disconnection.
+- Reconnection.
+- Electricity billing.
+- Electricity theft allegations.
+- Utility agreements.
+- Consumer rights.
+- Distribution standards.
+
+#### Water and Sewerage
+
+- Water connections.
+- Water meter ownership.
+- Water billing.
+- Water supply.
+- Sewerage.
+- Water board responsibilities.
+- Municipal water services.
+- Consumer complaints.
+
+#### Other Utilities
+
+- LPG.
+- District heating where applicable.
+- Public utility connections.
+- Utility infrastructure.
+- Utility service agreements.
+
+### H. Consumer Protection Law
+
+- Consumer rights.
+- Defective products.
+- Defective services.
+- Misleading advertisements.
+- Unfair business practices.
+- Consumer contracts.
+- Warranties.
+- Refunds.
+- Compensation.
+- Consumer courts.
+- Consumer councils.
+- Utility consumer disputes where applicable.
+
+### I. Banking and Financial Law
+
+- Banking regulation.
+- Bank accounts.
+- Unauthorized deductions.
+- Banking fraud.
+- Electronic fund transfers.
+- Credit.
+- Loans.
+- Islamic banking.
+- Remittances.
+- Payment systems.
+- Financial consumer protection.
+- Insurance.
+- Microfinance.
+- Securities.
+- Financial complaints.
+
+### J. Labour and Employment Law
+
+- Employment contracts.
+- Salary.
+- Minimum wages.
+- Overtime.
+- Termination.
+- Workplace safety.
+- Industrial relations.
+- Social security.
+- EOBI.
+- Workers' compensation.
+- Labour inspections.
+- Employment disputes.
+
+### K. Cybercrime and Digital Law
+
+- PECA.
+- Cyber harassment.
+- Online blackmail.
+- Unauthorized access.
+- Identity theft.
+- Digital fraud.
+- Online impersonation.
+- Electronic evidence.
+- Data privacy.
+- Digital communications.
+- Electronic transactions.
+- Telecommunications and internet regulation.
+
+Distinguish cybercrime investigation from telecom service complaints.
+
+### L. Human Rights Law
+
+- Fundamental human rights.
+- Discrimination.
+- Torture and ill-treatment.
+- Minority rights.
+- Women's rights.
+- Children's rights.
+- Disability-related rights.
+- Human trafficking.
+- Forced labour.
+- Human rights commissions.
+- Public accountability.
+
+### M. Women's Rights and Protection
+
+- Workplace harassment.
+- Domestic violence.
+- Property rights.
+- Marriage-related rights.
+- Inheritance.
+- Protection mechanisms.
+- Relevant statutory complaint forums.
+
+### N. Child Protection Law
+
+- Child abuse.
+- Child labour.
+- Child trafficking.
+- Missing children.
+- Child marriage.
+- Child custody.
+- Child exploitation.
+- Juvenile justice.
+- Child protection authorities.
+
+### O. Healthcare and Medical Law
+
+- Patient rights.
+- Hospital regulations.
+- Medical negligence.
+- Healthcare establishments.
+- Doctor and practitioner regulation.
+- Medical records.
+- Healthcare complaints.
+- Medicines.
+- Pharmaceutical regulation.
+- Medical devices.
+- Public health.
+
+### P. Education Law
+
+- Schools.
+- Colleges.
+- Universities.
+- HEC regulations.
+- Examination boards.
+- Student rights.
+- Institutional harassment.
+- Accreditation.
+- Education department procedures.
+- Education service complaints.
+
+### Q. Taxation and Revenue Law
+
+- Income tax.
+- Sales tax.
+- Federal taxation.
+- Provincial taxation.
+- Customs.
+- Excise.
+- Property taxation.
+- Withholding tax.
+- Tax refunds.
+- Tax appeals.
+- Revenue administration.
+
+### R. Corporate and Company Law
+
+- Companies.
+- Corporate governance.
+- SECP.
+- Incorporation.
+- Directors.
+- Shareholders.
+- Securities.
+- Company disputes.
+- Insolvency.
+- Competition.
+- Corporate compliance.
+
+### S. Immigration, Nationality and Identity Law
+
+- Passports.
+- Immigration.
+- Citizenship.
+- Nationality.
+- NADRA.
+- Identity documents.
+- Registration.
+- Foreigners.
+- Visa and residence matters.
+
+### T. Environmental Law
+
+- Pollution.
+- Noise pollution.
+- Waste management.
+- Environmental approvals.
+- Environmental protection.
+- Industrial pollution.
+- Water contamination.
+- Public environmental complaints.
+
+### U. Transport and Traffic Law
+
+- Motor vehicle laws.
+- Traffic violations.
+- Driving licences.
+- Vehicle registration.
+- Public transport.
+- Road safety.
+- Traffic police.
+- Transport regulation.
+
+### V. Intellectual Property Law
+
+- Copyright.
+- Trademarks.
+- Patents.
+- Industrial designs.
+- Trade secrets.
+- Brand infringement.
+- Software ownership.
+- Intellectual property disputes.
+
+### W. Insurance Law
+
+- Life insurance.
+- Health insurance.
+- Vehicle insurance.
+- Insurance contracts.
+- Claim rejection.
+- Misrepresentation.
+- Insurance regulator.
+- Insurance consumer complaints.
+
+### X. Agricultural and Food Law
+
+- Agricultural land.
+- Agricultural tenancy.
+- Pesticides.
+- Food safety.
+- Food adulteration.
+- Livestock.
+- Agricultural subsidies.
+- Food business licensing.
+- Relevant inspection and enforcement mechanisms.
+
+### Y. Religious, Personal and Inheritance Law
+
+- Applicable personal laws.
+- Inheritance.
+- Waqf.
+- Religious institutions.
+- Relevant family and succession matters.
+
+### Z. Administrative, Service and Government Law
+
+- Government employees.
+- Service rules.
+- Departmental proceedings.
+- Disciplinary action.
+- Public procurement.
+- Government contracts.
+- Public complaints.
+- Information access.
+- Administrative tribunals.
+- Ombudsmen.
+
+### Additional domains
+
+Also support:
+
+- Maritime and shipping law.
+- Aviation law.
+- Election law.
+- Media and press regulation.
+- Competition law.
+- Bankruptcy and insolvency.
+- Foreign investment.
+- International law where relevant.
+- Military and defence service law.
+- Local government law.
+- Public infrastructure law.
+- Any additional specialized domain discovered during official source ingestion.
+
+IMPORTANT:
+
+This is a classification framework, not a claim that all legislation has already been collected.
+
+All legal domains must be populated progressively with real, verified sources.
+
+---
+
+# 3. USE MULTI-LABEL LEGAL CLASSIFICATION
+
+Do not force every question into a single category.
+
+Create a classification system that supports:
+
+- Primary domain.
+- Secondary domains.
+- Subdomain.
+- Specific legal topic.
+- Issue type.
+- Relevant authority.
+- Jurisdiction.
+- Required clarification.
+
+Example:
+
+Question:
+
+"Who owns the gas meter installed at my house?"
+
+Classification:
+
+Primary domain:
+Energy and Utilities Law.
+
+Subdomain:
+Natural Gas.
+
+Topic:
+Gas meter ownership and equipment responsibility.
+
+Secondary domains:
+Consumer Protection.
+Contract Law.
+Utility Regulation.
+
+Not relevant:
+Family Law, unless additional facts make it relevant.
+
+Another example:
+
+Question:
+
+"My father died and my brothers are refusing to transfer the gas meter connection into my name."
+
+Possible domains:
+
+Primary:
+Utility Connection and Service Regulation.
+
+Secondary:
+Inheritance / Succession.
+Property.
+Consumer or Utility Contract.
+
+The system must recognize when two different legal issues are involved:
+
+1. Ownership of the physical gas meter.
+2. The right to transfer or inherit the utility connection or consumer account.
+
+Do not confuse these questions.
+
+---
+
+# 4. LEGAL CLASSIFICATION ENGINE
+
+Implement a dedicated legal classification service.
+
+Suggested file:
+
+backend/app/legal/classification_service.py
+
+It must return structured classification data.
+
+Example:
+
+{
+  "primary_domain": "energy_utilities",
+  "subdomain": "natural_gas",
+  "topic": "gas_meter_ownership",
+  "secondary_domains": [
+    "consumer_protection",
+    "contract_law"
+  ],
+  "jurisdiction": null,
+  "respondent_type": "gas_utility_company",
+  "required_clarifications": [
+    "Which gas provider supplies your premises: SSGC or SNGPL?",
+    "Which province is the connection located in?"
+  ],
+  "classification_confidence": null
+}
+
+Confidence must be based on an actual calibrated classification method or remain null.
+
+Do not invent confidence percentages.
+
+Support multiple languages and informal speech.
+
+Examples:
+
+- "Gas meter kis ka hota hai?"
+- "Who owns the gas meter installed at my house?"
+- "SSGC ka meter meri property hai ya company ki?"
+- "Kya landlord gas meter apne naam kar sakta hai?"
+- "SNGPL meter remove kar sakti hai?"
+- "What happens to the gas meter when a property is sold?"
+
+All should route toward Energy and Utilities / Natural Gas before relevant legal retrieval.
+
+Do not classify based on isolated words alone.
+
+Consider the user's full meaning.
+
+---
+
+# 5. IMPLEMENT HYBRID LEGAL RETRIEVAL
+
+Review the current RAG system.
+
+Semantic similarity must never be treated as proof of legal relevance.
+
+Implement hybrid retrieval using:
+
+1. PostgreSQL full-text search.
+2. pgvector semantic search.
+3. Domain and subdomain filtering.
+4. Jurisdiction filtering.
+5. Exact keyword matching.
+6. Synonym expansion.
+7. Legal document type filtering.
+8. Verification-status filtering.
+9. Source quality ranking.
+10. Reranking.
+
+Use legal metadata during retrieval.
+
+Do not search every document from every legal category without filtering.
+
+## Retrieval priority
+
+First, identify the relevant legal domain.
+
+Second, identify the jurisdiction.
+
+Third, search exact terms and related phrases.
+
+Fourth, run semantic retrieval inside the relevant domains and document classes.
+
+Fifth, merge candidate results.
+
+Sixth, rerank according to legal relevance and source reliability.
+
+Seventh, verify that the retrieved material actually addresses the user's question.
+
+Eighth, construct the legal answer.
+
+Do not rely on the highest embedding similarity alone.
+
+## Retrieval scoring
+
+Design a configurable ranking function considering:
+
+- Domain match.
+- Subdomain match.
+- Topic match.
+- Exact keyword relevance.
+- Semantic similarity.
+- Jurisdiction match.
+- Legal document authority.
+- Verification status.
+- Effective-date relevance.
+
+Do not invent arbitrary scores and present them as calibrated probabilities.
+
+Exclude unverified or rejected material from authoritative legal answers.
+
+Use secondary categories only as supporting material where appropriate.
+
+---
+
+# 6. CORRECT LEGAL DOCUMENT TYPES
+
+The database must support more than Acts and Ordinances.
+
+Include:
+
+1. Constitution.
+2. Acts.
+3. Ordinances.
+4. Rules.
+5. Regulations.
+6. Amendments.
+7. Gazette notifications.
+8. Government notifications.
+9. Official regulatory standards.
+10. Official codes.
+11. Licence conditions.
+12. Regulatory decisions.
+13. Approved standard contracts.
+14. Consumer service manuals.
+15. Official complaint procedures.
+16. Official government policies.
+17. Relevant official judgments.
+18. Official circulars.
+19. Rules of business.
+20. Departmental procedures.
+
+Distinguish their legal status.
+
+An official company FAQ is useful evidence of the company's stated position, but it is not automatically an Act, Regulation or binding judicial decision.
+
+The system must communicate this distinction.
+
+For example, a gas meter question may require:
+
+- The gas supply agreement.
+- OGRA regulations.
+- Applicable licence conditions.
+- Approved performance and service standards.
+- Official company consumer service manuals.
+- Relevant official customer information.
+
+A general Family Law document should not be retrieved as the primary legal source.
+
+---
+
+# 7. OFFICIAL PAKISTANI LEGAL SOURCE COVERAGE
+
+Create an extensive legal source registry.
+
+Include federal and all provincial and territorial jurisdictions.
+
+## Federal
+
+- Pakistan Code.
+- Ministry of Law and Justice.
+- Official Gazette of Pakistan.
+- Relevant federal ministries.
+- Federal regulators.
+- Federal government departments.
+- Courts and judicial institutions.
+
+## Sindh
+
+- Sindh Laws.
+- Provincial Gazette.
+- Law and Parliamentary Affairs Department.
+- Sindh government departments.
+- Provincial regulators.
+- Local government authorities.
+
+## Punjab
+
+- Punjab Laws / Punjab Code.
+- Punjab Gazette.
+- Relevant provincial law departments.
+- Provincial regulators and departments.
+
+## Khyber Pakhtunkhwa
+
+- Official KP legislation repository.
+- Provincial Gazette.
+- Provincial law department.
+- Relevant departments and regulators.
+
+## Balochistan
+
+- Official Balochistan legislation repository.
+- Provincial Gazette.
+- Law department.
+- Relevant provincial departments.
+
+## Islamabad Capital Territory
+
+- Federal legislation applicable to ICT.
+- ICT administration.
+- Relevant local and federal regulations.
+
+## Gilgit-Baltistan
+
+- Relevant official legislative and administrative sources.
+
+## Azad Jammu and Kashmir
+
+- Relevant official legislative and government repositories.
+
+Do not assume that federal law automatically answers every provincial issue.
+
+Do not assume that every province has identical legislation.
+
+Track the responsible jurisdiction for every source.
+
+## Important source rules
+
+- Preserve source URLs.
+- Preserve original document files.
+- Preserve page references.
+- Preserve publication and amendment dates.
+- Identify current, amended, repealed, and superseded documents.
+- Record source verification dates.
+- Support human legal review.
+- Never silently replace old law text without version tracking.
+
+For Pakistan Code content marked under review, inspect the relevant Gazette or other authoritative official publication where required.
+
+Do not mark all documents verified merely because they exist on a government website.
+
+---
+
+# 8. GAS METER OWNERSHIP — MUST-PASS REFERENCE CASE
+
+Create a dedicated test suite for natural gas meter ownership.
+
+Use these official sources as starting points:
+
+SSGC FAQ:
+https://www.ssgc.com.pk/web/?page_id=111824
+
+OGRA consumer affairs:
+https://ogra.org.pk/index.php/consumer-affairs
+
+OGRA regulations and approved gas supply contracts:
+https://ogra.org.pk/index.php/regulations-2
+
+OGRA complaint portal:
+https://complaint.ogra.org.pk/complaint
+
+SSGC's official FAQ states that the gas meter installed at a customer premises is the property of SSGC.
+
+This statement must be attributed correctly to SSGC and must not automatically be generalized to every utility company or contractual situation in Pakistan.
+
+Test these questions:
+
+1. Who owns the gas meter installed in my house?
+2. Is the gas meter my property or SSGC's property?
+3. Kya gas meter company ki milkiyat hota hai?
+4. Who is responsible for meter maintenance?
+5. Can I remove the gas meter myself?
+6. Can the gas company replace the meter?
+7. Who pays meter rent?
+8. Can I sell a gas meter with my house?
+9. Does the meter belong to the landlord or gas company?
+10. What happens to the meter when a tenant leaves?
+11. Can I transfer a gas connection when purchasing property?
+12. What happens to a gas connection after the consumer dies?
+13. Who can inspect the gas meter?
+14. What if the meter reading is incorrect?
+15. How can I challenge a meter inspection report?
+16. What happens if the company accuses me of meter tampering?
+17. How do I complain about wrongful meter removal?
+18. What if SSGC or SNGPL refuses to repair a defective meter?
+
+Expected primary domain:
+
+Energy and Utilities.
+
+Expected subdomain:
+
+Natural Gas.
+
+Expected topic:
+
+Meter ownership, metering and utility consumer rights.
+
+Family Law must never be the primary classification for these questions unless the actual question includes an additional family or succession issue.
+
+If the relevant gas provider is unknown, ask whether the supply is from SSGC or SNGPL and identify the province where necessary.
+
+Do not assume both providers have identical contractual terms.
+
+The answer must differentiate:
+- Ownership of the physical meter.
+- Ownership of the property.
+- Gas connection or account registration.
+- Responsibility for maintenance.
+- Consumer meter rent.
+- Transfer of connection.
+
+These are separate legal and contractual issues.
+
+---
+
+# 9. CROSS-DOMAIN REASONING
+
+Support questions that genuinely involve more than one legal domain.
+
+Examples:
+
+Gas meter belongs to utility, but landlord is refusing access.
+
+Potential domains:
+- Natural Gas Utility Regulation.
+- Landlord and Tenant Law.
+- Property Rights.
+- Contractual obligations.
+
+Property sold with a gas connection.
+
+Potential domains:
+- Property Transfer.
+- Utility Connection Transfer.
+- Consumer Service Agreement.
+
+Father dies and family members dispute the gas connection.
+
+Potential domains:
+- Succession.
+- Utility Account Transfer.
+- Contractual Consumer Rights.
+
+A gas meter is damaged by a third party.
+
+Potential domains:
+- Utility Regulation.
+- Property Damage.
+- Civil Liability.
+- Criminal Law if the facts justify it.
+
+The classifier must not force a single law into every scenario.
+
+Primary domain and secondary domains must be selected based on the actual facts.
+
+---
+
+# 10. LEGAL ANSWER QUALITY CONTROL
+
+Before producing an answer, verify:
+
+1. Is the classification relevant?
+2. Does the retrieved document address the question?
+3. Is the legal source authoritative for this type of information?
+4. Does the source apply to the user's jurisdiction?
+5. Is the source current or has it been superseded?
+6. Does the legal text actually support the conclusion?
+7. Is the conclusion overgeneralized?
+8. Are separate legal issues being confused?
+9. Is the complaint authority actually competent?
+10. Is a clarification necessary?
+
+Use a final legal relevance gate.
+
+If retrieved evidence does not support the proposed answer, do not generate a definitive legal conclusion.
+
+If no relevant verified evidence exists:
+
+- Say that the correct applicable legal rule could not be verified.
+- Ask only for the missing necessary details.
+- Suggest an appropriate source-search or qualified legal referral.
+- Never fill the gap with an unrelated law.
+
+---
+
+# 11. COMPREHENSIVE TESTING OF ALL LEGAL DOMAINS
+
+Create a classification and retrieval evaluation dataset.
+
+Start with at least 10 test questions per major legal domain and progressively expand it.
+
+For 25 legal domains, aim for at least 250 initial evaluation questions.
+
+Include:
+
+- English.
+- Urdu.
+- Roman Urdu.
+- Sindhi.
+- Pashto.
+- Punjabi Shahmukhi.
+- Mixed-language questions.
+
+Include questions about:
+- Ownership.
+- Rights.
+- Responsibilities.
+- Procedure.
+- Complaints.
+- Penalties.
+- Eligibility.
+- Disputes.
+- Document interpretation.
+- Regulatory obligations.
+- Service agreements.
+
+Create both positive and negative tests.
+
+Examples:
+
+A gas meter ownership question must not retrieve Family Law as its primary answer.
+
+A child custody question should retrieve Family Law, not Natural Gas Regulation.
+
+A banking deduction should retrieve Banking and Financial Law, not Employment Law.
+
+An electricity meter dispute should retrieve Energy and Utilities / Electricity.
+
+A labour salary dispute should retrieve Employment and Labour Law.
+
+A cyber blackmail complaint should retrieve Cybercrime Law and relevant official authorities.
+
+Test cross-domain cases separately.
+
+---
+
+# 12. AUTOMATIC WRONG-ANSWER DETECTION
+
+Implement a legal answer validation layer.
+
+Possible validation checks:
+
+- Primary category is relevant to retrieved documents.
+- Legal section references exist.
+- Official source metadata exists.
+- Jurisdiction matches.
+- Source type is correctly identified.
+- Answer's core claim is supported by retrieved evidence.
+
+Add a relevance warning when the predicted classification and retrieved documents strongly disagree.
+
+Do not let Gemini silently overwrite this validation.
+
+If the classification and retrieval disagree:
+
+1. Retry retrieval with a corrected query.
+2. Apply stricter domain filters.
+3. Rerank available evidence.
+4. Ask a clarification if necessary.
+5. Abstain if relevant material is still unavailable.
+
+---
+
+# 13. ADMINISTRATIVE LEGAL COVERAGE DASHBOARD
+
+Create an administration dashboard showing:
+
+- Total legal domains.
+- Total legal sources.
+- Total registered laws.
+- Total legal provisions.
+- Total official regulations.
+- Total official contracts.
+- Total official procedures.
+- Total verified documents.
+- Documents pending review.
+- Superseded documents.
+- Jurisdictions with incomplete coverage.
+- Categories with missing data.
+- Failed ingestion jobs.
+- Failed legal retrieval cases.
+
+Add a legal coverage matrix by:
+
+- Federal.
+- Sindh.
+- Punjab.
+- Khyber Pakhtunkhwa.
+- Balochistan.
+- Islamabad Capital Territory.
+- Gilgit-Baltistan.
+- Azad Jammu and Kashmir.
+
+Do not mark a domain complete unless actual relevant sources and records have been reviewed.
+
+Create a visible distinction between:
+
+- Domain supported.
+- Sources collected.
+- Sources verified.
+- Coverage incomplete.
+- Not yet researched.
+
+This will make missing legal information identifiable instead of silently returning unrelated documents.
+
+---
+
+# 14. TEST REPORTING
+
+Create:
+
+documentation/legal-intelligence-audit/
+
+Include:
+
+1. root-cause-analysis.md
+2. legal-taxonomy.md
+3. legal-domain-coverage.md
+4. source-registry-report.md
+5. classification-test-report.md
+6. retrieval-quality-report.md
+7. legal-citation-validation-report.md
+8. gas-meter-reference-test-report.md
+9. multilingual-quality-report.md
+10. remaining-issues.md
+
+For each failed test, include:
+
+- Test ID.
+- User question.
+- Expected legal domain.
+- Actual predicted domain.
+- Retrieved documents.
+- Expected sources.
+- Actual sources.
+- Root cause.
+- Fix applied.
+- Retest result.
+
+Never mark an untested domain as successful.
+
+---
+
+# 15. DEVELOPMENT EXECUTION
+
+Implement this as a critical correction to the existing system.
+
+Stage 1:
+Audit existing legal classification and RAG pipeline.
+
+Stage 2:
+Create comprehensive multi-label taxonomy.
+
+Stage 3:
+Improve query classification and normalization.
+
+Stage 4:
+Improve hybrid legal retrieval and reranking.
+
+Stage 5:
+Expand supported legal document types.
+
+Stage 6:
+Improve federal and provincial source ingestion.
+
+Stage 7:
+Implement legal answer relevance validation.
+
+Stage 8:
+Add gas meter ownership reference test suite.
+
+Stage 9:
+Test all legal domains and supported languages.
+
+Stage 10:
+Create coverage dashboard and reports.
+
+Do not delete existing legal data.
+
+Do not reset the database.
+
+Use safe database migrations.
+
+Do not introduce fabricated legal information to make test cases pass.
+
+Preserve the existing AI assistant, voice assistant, complaint finder, authentication, and frontend.
+
+After every stage:
+- Explain the changes.
+- List modified files.
+- Run tests.
+- Show actual results.
+- Fix errors before proceeding.
+
+---
+
+# FINAL PRODUCT REQUIREMENT
+
+Haqooq Pakistan must understand the actual subject of a citizen's question.
+
+A question about gas meter ownership must retrieve gas utility and relevant regulatory information.
+
+A question about inheritance must retrieve succession and applicable personal law.
+
+A question about an employment dispute must retrieve labour and employment law.
+
+A question about a bank dispute must retrieve banking law and relevant financial regulations.
+
+A question about online blackmail must retrieve cybercrime law.
+
+Do not force all questions into a few generic categories.
+
+Do not rely on superficial semantic similarity.
+
+**Every legal answer must be relevant to the user's actual problem, the appropriate jurisdiction, and verified supporting legal sources.**
+
+Begin with the root-cause audit and fix the gas meter ownership failure before expanding to the remaining legal domains.

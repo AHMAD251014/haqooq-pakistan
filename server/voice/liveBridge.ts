@@ -83,7 +83,9 @@ export function attachVoiceLiveWebSocket(httpServer: HttpServer): void {
       return;
     }
 
-    const urlObj = new URL(request.url || '/api/v1/voice/live', 'http://localhost');
+    const baseProto = request.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
+    const baseHost = request.headers.host || 'localhost';
+    const urlObj = new URL(request.url || '/api/v1/voice/live', `${baseProto}://${baseHost}`);
     const rawLang = (urlObj.searchParams.get('answerLanguage') || 'en') as AnswerLanguage;
     const rawJur = (urlObj.searchParams.get('jurisdiction') || 'federal') as JurisdictionId;
     const rawVoice = (urlObj.searchParams.get('voiceName') || SERVER_CONFIG.voice.defaultVoice) as VoiceName;
