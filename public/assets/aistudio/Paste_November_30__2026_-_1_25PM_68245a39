@@ -1,0 +1,1471 @@
+# HAQOOQ PAKISTAN — OFFICIAL COMPLAINT AUTHORITY FINDER
+## Existing Website Enhancement Prompt
+
+Act as a senior product architect, UI/UX designer, frontend developer, and researcher specializing in Pakistani government services, public complaint systems, and citizen assistance platforms.
+
+I have already developed the frontend of Haqooq Pakistan.
+
+Now I want to add a major feature called:
+
+**OFFICIAL COMPLAINT AUTHORITY FINDER**
+
+This feature must help Pakistani citizens identify the correct government department, law enforcement agency, regulatory authority, ombudsman, commission, or other official organization to which they can submit a complaint about a particular issue.
+
+IMPORTANT:
+Do not recreate the existing website.
+Do not remove existing functionality.
+Do not replace the current design system.
+Inspect the current codebase first and integrate the new functionality into the existing application.
+
+The existing website already supports:
+- English.
+- Urdu.
+- Sindhi.
+- Pashto.
+- Punjabi Shahmukhi.
+- Right-to-left and left-to-right layouts.
+- Dark and light themes.
+- Simple and Advanced modes.
+- AI Legal Assistant interface.
+- Know Your Rights.
+- Law Library.
+- Action Center.
+- Complaint Guide.
+- Document Assistance.
+
+Preserve and reuse these features.
+
+---
+
+# 1. MAIN OBJECTIVE
+
+The main objective is to help citizens understand:
+
+1. Where can I complain?
+2. Which official organization handles this type of problem?
+3. Does that organization have jurisdiction over my issue?
+4. Can I submit a complaint online?
+5. Is there an official helpline, email, or physical office?
+6. What documents or evidence should I prepare?
+7. Is there another organization I should approach first?
+8. What should I do if my first complaint is not resolved?
+9. Are there any important eligibility conditions or limitations?
+
+A citizen should not have to search the internet independently and guess which organization might handle their problem.
+
+Haqooq Pakistan should guide them toward the appropriate verified official channel.
+
+The feature must cover both federal and provincial government organizations throughout Pakistan.
+
+---
+
+# 2. FEATURE NAME AND PLACEMENT
+
+Feature name:
+
+"Find Where to Complain"
+
+Supporting tagline:
+
+"Your problem. The right authority. The next step."
+
+Add this feature to the main navigation and Action Center.
+
+Suggested navigation item:
+
+- Find Complaint Authority.
+
+Create a dedicated route:
+
+/[locale]/complaint-authorities
+
+Also integrate this feature into:
+
+- Homepage.
+- AI Legal Assistant.
+- Action Center.
+- Complaint Guide.
+- Know Your Rights pages.
+
+For example, when someone reads about cyber harassment, they should see a relevant link:
+
+"Where can I report cyber harassment?"
+
+Clicking it should open the relevant official authority information.
+
+---
+
+# 3. AUTHORITY FINDER — PRIMARY USER EXPERIENCE
+
+Create an intelligent, step-by-step complaint finder.
+
+The interface must be simple enough for someone with no legal education.
+
+## Step 1: Describe the problem
+
+Show a large input field:
+
+"Tell us what happened. You do not need to know legal terminology."
+
+Examples:
+
+- Someone is threatening me online.
+- My Facebook account has been hacked.
+- Someone is blackmailing me.
+- Police are refusing to register my complaint.
+- My employer has not paid my salary.
+- My company terminated me without following the required procedure.
+- A bank has made an unauthorized deduction.
+- My electricity bill is incorrect.
+- A gas company is not resolving my complaint.
+- A telecom company is not resolving my issue.
+- A government employee is demanding a bribe.
+- I am facing workplace harassment.
+- Someone has occupied my property.
+- A hospital has treated me unfairly.
+- Someone has committed fraud against me.
+- I want to complain about a government department.
+
+The user must also be able to select a category manually.
+
+## Step 2: Identify the issue
+
+Provide categories:
+
+1. Cybercrime and Online Harassment.
+2. Police and Law Enforcement.
+3. Crime and Criminal Complaints.
+4. Government Department Complaints.
+5. Corruption and Misconduct.
+6. Human Rights Violations.
+7. Workplace Harassment.
+8. Employment and Labour.
+9. Consumer Complaints.
+10. Banking and Financial Services.
+11. Electricity and Power.
+12. Gas and Petroleum.
+13. Telecommunications and Internet Services.
+14. Property and Land.
+15. Family and Women's Rights.
+16. Child Protection.
+17. Education and Universities.
+18. Healthcare and Hospitals.
+19. Tax and Revenue.
+20. Immigration, Passport, and Identity Services.
+21. Environmental Complaints.
+22. Transport and Traffic.
+23. Water, Sanitation, and Municipal Services.
+24. Other Government Services.
+
+## Step 3: Select jurisdiction
+
+Ask the user to select:
+
+- Federal / National.
+- Sindh.
+- Punjab.
+- Khyber Pakhtunkhwa.
+- Balochistan.
+- Islamabad Capital Territory.
+- Gilgit-Baltistan.
+- Azad Jammu and Kashmir.
+
+Optional fields:
+
+- City.
+- District.
+- Tehsil.
+
+Never infer the user's applicable legal jurisdiction merely from their preferred language.
+
+## Step 4: Identify who the complaint is against
+
+Where relevant, ask whether the complaint concerns:
+
+- A private individual.
+- A private company.
+- A government employee.
+- A government department.
+- A police officer.
+- A bank or financial institution.
+- A utility company.
+- An online platform.
+- An employer.
+- A landlord.
+- An educational institution.
+- Another organization.
+
+Do not force unnecessary questions for simple cases.
+
+## Step 5: Show the appropriate authority
+
+Display relevant organizations with a clear explanation.
+
+The interface should rank results based on:
+- Complaint subject.
+- Organization mandate.
+- Province.
+- Type of respondent.
+- Required prior steps.
+- Eligibility.
+- Availability of a verified official complaint channel.
+
+Do not recommend an organization just because its name resembles the user's problem.
+
+---
+
+# 4. OFFICIAL ORGANIZATION DIRECTORY — REQUIRED COVERAGE
+
+Build an expandable, data-driven directory of official complaint organizations.
+
+The following categories and organizations are an initial seed list, not an exhaustive or automatically verified legal directory.
+
+Research each organization's current mandate, official domain, complaint procedure, and jurisdiction before displaying it as a recommended authority.
+
+## A. CYBERCRIME AND DIGITAL COMPLAINTS
+
+Primary organization:
+
+**National Cyber Crime Investigation Agency (NCCIA)**
+
+Relevant issues:
+- Online blackmail.
+- Cyber harassment.
+- Online impersonation.
+- Fake social media accounts.
+- Unauthorized account access.
+- Cyber fraud within its mandate.
+- Online threats.
+- Digital privacy violations.
+- Other offences covered by applicable cybercrime legislation.
+
+Display:
+- Organization name.
+- Explanation of its role.
+- Official website.
+- Official online complaint portal.
+- Official helpline.
+- Office locator.
+- Evidence preparation guidance.
+- Complaint submission instructions.
+
+Seed references to verify:
+- https://nccia.gov.pk/
+- https://complaint.nccia.gov.pk/
+
+Current official helpline listed by NCCIA: 1799.
+
+IMPORTANT:
+Do not use FIA as the default cybercrime complaint destination. Verify the current legal mandate and direct PECA-related cybercrime investigation complaints to NCCIA where applicable.
+
+FIA may be listed separately for other matters that fall within its current legal mandate, not as a substitute for NCCIA.
+
+## B. POLICE AND LAW ENFORCEMENT
+
+Include provincial police complaint channels and police departments.
+
+Research official complaint systems for:
+
+- Punjab Police.
+- Sindh Police.
+- Khyber Pakhtunkhwa Police.
+- Balochistan Police.
+- Islamabad Police.
+- Gilgit-Baltistan Police.
+- Azad Jammu and Kashmir Police.
+
+Include relevant complaint categories:
+
+- Refusal to register or investigate a complaint.
+- Police misconduct.
+- Abuse of authority.
+- Unlawful detention allegations.
+- Police negligence.
+- Threats or mistreatment by police personnel.
+- General crime reporting.
+- Police service complaints.
+
+Also identify the appropriate emergency channel for immediate danger.
+
+Display emergency information separately from ordinary complaint procedures.
+
+Do not confuse emergency reporting with a formal investigation or grievance complaint.
+
+## C. GENERAL GOVERNMENT COMPLAINTS
+
+Include:
+
+**Pakistan Citizen's Portal (PCP)**
+
+Government of Pakistan citizen grievance platform.
+
+Official reference:
+https://www.citizenportal.gov.pk/
+
+Explain that it connects citizens with relevant government organizations for complaints and grievances.
+
+Also research and include:
+- Prime Minister's Performance Delivery Unit.
+- Relevant federal ministry complaint cells.
+- Provincial Chief Minister complaint cells.
+- Government departmental grievance portals.
+- District-level complaint channels where verified.
+
+Provincial examples to research:
+
+- Sindh Chief Minister Complaint Cell.
+- Punjab government complaint channels.
+- Khyber Pakhtunkhwa government complaint channels.
+- Balochistan government complaint channels.
+
+Do not represent the general citizen portal as a substitute for specialized criminal reporting, regulatory proceedings, or court processes.
+
+## D. FEDERAL OMBUDSMAN AND PROVINCIAL OMBUDSMEN
+
+Include the appropriate ombudsman offices.
+
+Federal:
+
+**Office of the Wafaqi Mohtasib**
+
+Official reference:
+https://www.mohtasib.gov.pk/
+
+Relevant scope:
+Complaints concerning maladministration by federal government agencies, subject to its jurisdiction and admissibility requirements.
+
+Provincial bodies:
+
+- Ombudsman Sindh.
+- Ombudsman Punjab.
+- Ombudsman Khyber Pakhtunkhwa.
+- Ombudsman Balochistan.
+
+For each organization, display:
+
+- Its jurisdiction.
+- Government agencies it can receive complaints against.
+- What it cannot handle.
+- Online complaint portal.
+- Official helpline, where verified.
+- Regional offices.
+- Complaint procedure.
+- Eligibility and restrictions.
+
+Do not route a complaint against a provincial government department to the federal ombudsman simply because both organizations are ombudsmen.
+
+## E. HUMAN RIGHTS COMPLAINTS
+
+Include:
+
+**Ministry of Human Rights, Government of Pakistan**
+
+Official reference:
+https://www.mohr.gov.pk/
+
+Official human rights helpline currently listed by the Ministry: 1099.
+
+Also research:
+
+**National Commission for Human Rights (NCHR)**
+
+Official reference:
+https://nchr.gov.pk/
+
+Include relevant human rights matters:
+
+- Discrimination.
+- Abuse of authority involving human rights violations.
+- Unlawful treatment.
+- Violation of fundamental rights.
+- Human rights issues involving vulnerable people.
+- Relevant custodial or institutional rights concerns.
+
+Research provincial human rights departments and complaint channels.
+
+Explain the difference between:
+- Legal advice.
+- Referral services.
+- Human rights complaints.
+- Police crime reporting.
+- Formal court remedies.
+
+Do not suggest that every human rights issue can be resolved directly by a commission.
+
+## F. WORKPLACE HARASSMENT AND WOMEN'S RIGHTS
+
+Include:
+
+**Federal Ombudsperson Secretariat for Protection Against Harassment (FOSPAH)**
+
+Official reference:
+https://fospah.gov.pk/
+
+Its official mandate includes workplace harassment and matters under relevant statutory legislation, including women's property rights.
+
+Also research:
+
+- Relevant provincial ombudsperson institutions.
+- Government women's protection services.
+- Official women's complaint cells.
+- Relevant provincial departments.
+
+Include workplace complaint guidance:
+
+1. Identify whether the matter falls within workplace harassment legislation.
+2. Explain the internal inquiry committee and competent authority where relevant.
+3. Explain when the applicable ombudsperson may be approached.
+4. Provide the verified filing channel.
+5. Explain relevant evidence and procedural considerations.
+
+Do not confuse workplace harassment with every form of employment dispute.
+
+## G. EMPLOYMENT AND LABOUR COMPLAINTS
+
+Research official labour institutions in every province.
+
+Include relevant organizations such as:
+
+- Provincial Labour Departments.
+- Labour Directorates.
+- Labour inspection authorities.
+- Labour Courts.
+- Industrial Relations institutions.
+- Relevant workers' welfare and social security departments.
+- Employees Old-Age Benefits Institution (EOBI), for issues within its mandate.
+
+Possible issues:
+
+- Unpaid salary.
+- Illegal or disputed deductions.
+- Employment termination disputes.
+- Workplace safety.
+- Minimum wage complaints.
+- Overtime disputes.
+- Employment registration.
+- Social security matters.
+- Labour law violations.
+- Workers' benefits.
+
+The complaint-routing system must distinguish between:
+
+- Provincial labour legislation.
+- Federal employment-related institutions.
+- Industrial relations matters.
+- Social security and pension matters.
+- Private employment disputes.
+
+Do not recommend a single labour authority for every employment issue.
+
+## H. CONSUMER PROTECTION
+
+Research consumer protection authorities and complaint forums for:
+
+- Sindh.
+- Punjab.
+- Khyber Pakhtunkhwa.
+- Balochistan.
+- Islamabad Capital Territory.
+
+Also research relevant consumer courts, consumer protection councils, and official complaint offices.
+
+Relevant problems:
+
+- Defective products.
+- Fraudulent advertisements.
+- Misleading pricing.
+- Poor services.
+- Product warranty disputes.
+- Unfair trade practices.
+- Defective electronics.
+- Food or retail consumer complaints where relevant.
+
+Make province-specific routing mandatory where the governing law or complaint process differs.
+
+Never invent the existence of an authority, consumer court, portal, or helpline.
+
+## I. BANKING AND FINANCIAL COMPLAINTS
+
+Research:
+
+- Concerned bank's official Complaint Management Unit.
+- State Bank of Pakistan (SBP).
+- Sunwai complaint portal.
+- Banking Mohtasib Pakistan.
+
+Official references to investigate:
+
+- https://www.sbp.org.pk/
+- https://sunwai.sbp.org.pk/
+- https://www.bankingmohtasib.gov.pk/
+
+Relevant complaints:
+
+- Unauthorized account deductions.
+- Banking fraud.
+- Delayed fund transfers.
+- Account service issues.
+- Unresolved bank complaints.
+- Remittance disputes.
+- Relevant financial service complaints.
+
+IMPORTANT:
+The correct complaint channel depends on the institution and issue.
+
+Design a complaint sequence that can show:
+
+1. Contact the concerned bank or institution first where required.
+2. Preserve the complaint reference number.
+3. Escalate to the applicable forum if the first complaint is unresolved.
+4. Distinguish Banking Mohtasib jurisdiction from issues reserved for SBP or other institutions.
+5. Clearly display current eligibility rules and procedural timelines only when verified from official sources.
+
+Do not send a microfinance-related complaint to Banking Mohtasib without checking its jurisdiction.
+
+## J. ELECTRICITY AND POWER COMPLAINTS
+
+Include:
+
+**National Electric Power Regulatory Authority (NEPRA)**
+
+Official reference:
+https://nepra.org.pk/
+
+Include relevant power distribution companies and service providers according to the user's region.
+
+Examples to research:
+
+- K-Electric.
+- HESCO.
+- SEPCO.
+- LESCO.
+- IESCO.
+- FESCO.
+- MEPCO.
+- GEPCO.
+- PESCO.
+- QESCO.
+- TESCO.
+
+Relevant issues:
+
+- Excessive billing.
+- Incorrect meter readings.
+- Unscheduled load shedding.
+- New connection disputes.
+- Power supply issues.
+- Electricity distribution complaints.
+- Relevant violations of consumer rules.
+
+Design an escalation path:
+
+1. Identify the relevant electricity service provider.
+2. Check whether a complaint should first be lodged with that provider.
+3. Identify when NEPRA can be approached.
+4. Provide the verified NEPRA complaint portal.
+5. Explain applicable restrictions and time limits.
+
+Do not automatically recommend NEPRA as the first destination for every electricity complaint.
+
+## K. GAS AND PETROLEUM COMPLAINTS
+
+Include:
+
+**Oil and Gas Regulatory Authority (OGRA)**
+
+Official reference:
+https://ogra.org.pk/
+
+Official complaint portal:
+https://complaint.ogra.org.pk/
+
+Relevant providers to distinguish:
+
+- Sui Southern Gas Company (SSGC).
+- Sui Northern Gas Pipelines Limited (SNGPL).
+
+Relevant complaints:
+
+- Gas billing disputes.
+- Gas connection issues.
+- Gas supply problems.
+- Complaints concerning regulated licensees.
+- Other matters falling within OGRA's jurisdiction.
+
+Explain the applicable initial complaint procedure and prerequisites.
+
+For example, some OGRA complaint procedures require the consumer to approach the service provider first.
+
+Always verify current requirements before showing them.
+
+## L. TELECOMMUNICATIONS AND INTERNET COMPLAINTS
+
+Include:
+
+**Pakistan Telecommunication Authority (PTA)**
+
+Official reference:
+https://pta.gov.pk/
+
+Official complaint portal:
+https://complaint.pta.gov.pk/
+
+Relevant problems:
+
+- Mobile network complaints.
+- SIM-related issues.
+- Telecom service disputes.
+- Internet service provider complaints where within PTA's authority.
+- Unwanted or fraudulent telecom activity where covered by applicable rules.
+- Other telecom regulatory violations.
+
+Explain:
+- When to approach the telecom service provider first.
+- When to approach PTA.
+- What information may be required.
+- Which complaints belong to another agency.
+
+For cybercrime conducted using a mobile phone, distinguish telecom service complaints from criminal cybercrime complaints.
+
+## M. CORRUPTION AND MISCONDUCT
+
+Research and include organizations with relevant jurisdiction:
+
+- National Accountability Bureau (NAB).
+- Provincial Anti-Corruption Establishments.
+- Relevant provincial anti-corruption authorities.
+- Departmental anti-corruption or vigilance complaint cells.
+
+Official NAB complaint reference:
+https://nab.gov.pk/online-complaint/
+
+Possible matters:
+
+- Alleged corruption.
+- Bribery.
+- Misuse of public office.
+- Misappropriation of public resources.
+- Relevant financial misconduct.
+- Corruption involving public officials.
+
+Do not send every dispute about money or private fraud to NAB.
+
+Verify the jurisdiction, legal scope, and admissibility requirements of each body.
+
+## N. CHILD PROTECTION
+
+Research official institutions for:
+
+- Missing children.
+- Child abuse.
+- Child exploitation.
+- Child labour.
+- Child trafficking.
+- Neglect.
+- Child marriage.
+- Children's rights.
+- Online exploitation involving children.
+
+Include relevant official resources:
+
+- Ministry of Human Rights.
+- National and provincial child protection institutions.
+- Zainab Alert and Response and Recovery Agency (ZARRA), where relevant.
+- Police.
+- Relevant provincial child protection authorities.
+
+Make emergency and immediate protection information prominent where a child may be at risk.
+
+Do not direct a child protection emergency to a general feedback form.
+
+## O. HEALTHCARE COMPLAINTS
+
+Research official healthcare oversight bodies, including:
+
+- Sindh Healthcare Commission.
+- Punjab Healthcare Commission.
+- Relevant healthcare commissions in other provinces.
+- Relevant government health departments.
+- Drug Regulatory Authority of Pakistan (DRAP), for matters within its mandate.
+
+Possible complaints:
+
+- Hospital service complaints.
+- Healthcare establishment violations.
+- Unregistered healthcare providers.
+- Relevant professional or regulatory misconduct.
+- Drug quality and safety complaints.
+- Medical product regulatory concerns.
+
+Clearly distinguish a clinical emergency from a regulatory complaint.
+
+Do not promise that a regulator can provide compensation or reverse a medical outcome unless its powers actually allow it.
+
+## P. EDUCATION AND UNIVERSITY COMPLAINTS
+
+Research:
+
+- Higher Education Commission (HEC).
+- Provincial Higher Education Departments.
+- Provincial school education departments.
+- Relevant examination boards.
+- Official university grievance and harassment mechanisms.
+
+Possible complaints:
+
+- University administrative misconduct.
+- Degree verification issues.
+- Accreditation disputes.
+- Educational service problems.
+- Examination-related grievances.
+- Harassment at educational institutions.
+- School administration complaints.
+
+Route users according to institution type and relevant regulatory authority.
+
+## Q. LAND, PROPERTY AND HOUSING
+
+Research official institutions such as:
+
+- Provincial Boards of Revenue.
+- Relevant Land Record Authorities.
+- Provincial revenue departments.
+- Development authorities.
+- Housing regulators or authorities where applicable.
+- Relevant local government offices.
+
+Distinguish:
+
+- Land record correction.
+- Revenue administration.
+- Mutation or record-related disputes.
+- Building regulation.
+- Encroachment.
+- Private property ownership disputes.
+- Tenant and landlord disputes.
+
+Do not claim that a government complaint department can decide every private ownership or tenancy dispute.
+
+When a court or lawyer may be necessary, explain this carefully.
+
+## R. TAX AND REVENUE COMPLAINTS
+
+Research:
+
+- Federal Board of Revenue (FBR).
+- Relevant provincial revenue authorities.
+- Relevant tax grievance and complaint channels.
+
+Differentiate:
+
+- Federal tax complaints.
+- Provincial sales tax.
+- Property tax.
+- Tax refund grievances.
+- Tax administration misconduct.
+- Disputes requiring formal appeal rather than ordinary complaints.
+
+## S. IMMIGRATION, PASSPORT AND IDENTITY SERVICES
+
+Research:
+
+- National Database and Registration Authority (NADRA).
+- Directorate General of Immigration and Passports.
+- Relevant official complaint cells.
+- Federal government grievance channels.
+
+Possible problems:
+
+- CNIC service issues.
+- Registration or correction grievances.
+- Passport delays.
+- Passport service disputes.
+- Immigration service matters.
+
+Do not collect CNIC details inside Haqooq Pakistan just to show these organizations.
+
+## T. ENVIRONMENT, TRANSPORT AND MUNICIPAL SERVICES
+
+Research official complaint channels for:
+
+- Environmental protection departments.
+- Environmental protection agencies.
+- Traffic police.
+- Provincial transport authorities.
+- Municipal corporations.
+- Local government departments.
+- Water and sanitation boards.
+- Waste management authorities.
+- Relevant urban development authorities.
+
+Examples of issues:
+
+- Illegal dumping.
+- Environmental pollution.
+- Noise pollution.
+- Public transport complaints.
+- Traffic enforcement issues.
+- Water supply problems.
+- Sewerage problems.
+- Municipal maintenance complaints.
+
+Identify the responsible city or district authority when jurisdiction is local.
+
+---
+
+# 5. ORGANIZATION DETAIL PAGE
+
+Every organization must have its own consistent detail card or detail page.
+
+Display:
+
+1. Organization name.
+2. Official logo, only when obtained from its official source.
+3. Organization type.
+4. Federal or provincial jurisdiction.
+5. Province or regions covered.
+6. Mandate and responsibilities.
+7. Complaint categories accepted.
+8. Complaints outside its jurisdiction.
+9. Official website.
+10. Official complaint portal.
+11. Official helpline.
+12. Verified email address.
+13. Physical office or regional office locator.
+14. Complaint submission procedure.
+15. Required documents.
+16. Prior steps or eligibility requirements.
+17. Complaint tracking information, if available.
+18. Escalation route.
+19. Official source references.
+20. Last verification date.
+
+Use clear visual labels:
+
+- Official complaint portal.
+- Official website.
+- Official helpline.
+- Office location.
+- Prior step required.
+- Jurisdiction restriction.
+- External website.
+
+Primary action button:
+
+"Visit Official Complaint Portal"
+
+Secondary actions:
+
+- Visit Official Website.
+- Call Official Helpline.
+- View Complaint Procedure.
+- Find Nearest Office.
+- Prepare My Complaint.
+
+External official links must open safely in a new tab.
+
+Always display the organization name and external destination so the user knows they are leaving Haqooq Pakistan.
+
+---
+
+# 6. SMART AUTHORITY MATCHING
+
+Build a rule-based frontend demonstration for matching complaints to authorities.
+
+Do not pretend a real AI backend exists.
+
+Use mock data and a structured rules engine that can later be replaced by a backend service.
+
+Example:
+
+User input:
+"Someone is blackmailing me on WhatsApp."
+
+Possible result:
+
+Primary authority:
+National Cyber Crime Investigation Agency (NCCIA).
+
+Reason:
+The issue may involve an offence investigated under applicable cybercrime legislation.
+
+Recommended actions:
+- Preserve screenshots.
+- Save profile and phone identifiers.
+- Retain relevant messages and transaction evidence.
+- Avoid sending additional money.
+- Use the verified official reporting channel.
+
+Secondary route:
+Police emergency services if the user also faces immediate physical danger.
+
+Another example:
+
+User input:
+"My bank deducted money without my permission."
+
+Possible route:
+
+1. Identify the bank.
+2. Explain how to contact its complaint management unit.
+3. Show the SBP Sunwai route.
+4. Explain when Banking Mohtasib may be appropriate.
+5. Explain the limits of each forum.
+
+Another example:
+
+User input:
+"My electricity bill is incorrect."
+
+Possible route:
+
+1. Identify the relevant distribution company.
+2. Explain the provider's complaint channel.
+3. Show NEPRA as the relevant regulator where the complaint falls within its jurisdiction.
+4. Explain any initial complaint requirement.
+
+Another example:
+
+User input:
+"My employer is not paying my salary."
+
+Possible route:
+
+1. Ask which province the employment is in.
+2. Determine whether the dispute falls within a labour authority's mandate.
+3. Identify the relevant provincial Labour Department or labour forum.
+4. Provide applicable guidance.
+5. Explain when legal professional assistance may be needed.
+
+The system should support multiple relevant organizations but clearly distinguish the primary and secondary options.
+
+Never display five unrelated organizations just to fill space.
+
+---
+
+# 7. COMPLAINT ROUTING AND ESCALATION FLOW
+
+For every complaint type, design a clear procedure.
+
+Example structure:
+
+STEP 1 — Identify the issue.
+
+STEP 2 — Identify the relevant authority.
+
+STEP 3 — Check jurisdiction and eligibility.
+
+STEP 4 — Check whether a prior complaint is required.
+
+STEP 5 — Prepare documents and evidence.
+
+STEP 6 — Visit the official complaint channel.
+
+STEP 7 — Save the complaint or reference number.
+
+STEP 8 — Understand follow-up or escalation options.
+
+Where applicable, show:
+
+- First-level complaint channel.
+- Second-level escalation forum.
+- Regulatory authority.
+- Ombudsman or review forum.
+- Court or formal legal remedy where relevant.
+
+Do not assume that every complaint follows the same escalation process.
+
+Do not invent complaint processing times or guarantee outcomes.
+
+---
+
+# 8. COMPLAINT PREPARATION TOOL
+
+Create a frontend tool that helps users organize their complaint before visiting the official authority website.
+
+Fields:
+
+- Complaint subject.
+- Problem category.
+- Province.
+- City or district.
+- Organization or person complained against.
+- Incident date.
+- Description of what happened.
+- Previous complaint details, if applicable.
+- Documents or evidence checklist.
+
+Offer:
+
+- Prepare complaint summary.
+- Copy complaint text.
+- Download complaint draft as a file.
+- View evidence checklist.
+- Open the relevant official portal.
+
+IMPORTANT:
+
+Haqooq Pakistan must not represent this as an official complaint submission.
+
+The website should never pretend that a complaint has been submitted to a government organization.
+
+The citizen must complete submission on the organization's own official platform unless a legally authorized integration is implemented in a future phase.
+
+Do not ask for CNIC, passwords, bank account numbers, OTPs, or unnecessary sensitive information in this preparation tool.
+
+Keep all frontend demonstration information local and temporary.
+
+---
+
+# 9. MULTILINGUAL REQUIREMENTS
+
+Every authority directory page must support:
+
+- English.
+- Urdu.
+- Sindhi.
+- Pashto.
+- Punjabi Shahmukhi.
+
+Users should be able to:
+
+- Search in their preferred language.
+- Read organization descriptions in their preferred language.
+- Understand complaint procedures in simple language.
+- See official organization names in their original official wording.
+- Switch between simple and advanced explanations.
+
+The user may write a complaint description in Roman Urdu or mixed English/Urdu.
+
+Do not assume that the official organization's website offers all five languages.
+
+Make a clear distinction between:
+- Language supported by Haqooq Pakistan.
+- Language supported by the external official authority.
+
+Do not invent translated official documents.
+
+All important translations should be reviewable by fluent speakers.
+
+# 10. OFFICIAL SOURCE VERIFICATION SYSTEM
+
+This is a critical requirement.
+
+Every organization shown as an official complaint destination must be supported by an official source.
+
+Use this source priority:
+
+1. Official government website.
+2. Official regulatory authority website.
+3. Official government complaint portal.
+4. Official legislation or published regulations.
+5. Official government notification or announcement.
+
+Avoid relying on:
+- Random blogs.
+- Commercial directory websites.
+- Unverified social media posts.
+- Old news articles.
+- Search engine snippets.
+- Third-party phone number directories.
+
+For each organization, store:
+
+- Organization name.
+- Official domain.
+- Official portal URL.
+- Official source URL.
+- Verification date.
+- Verification status.
+- Jurisdiction.
+- Complaint categories.
+- Last reviewed date.
+
+Use status labels:
+
+- Verified official source.
+- Needs re-verification.
+- Portal unavailable.
+- Contact details unconfirmed.
+- Demonstration data.
+
+Only show a verified badge when the official source has actually been checked.
+
+Do not mark every government-looking website as official.
+
+Do not guess web addresses.
+
+If an official complaint portal cannot be verified, show the official organization page and state that the complaint portal requires verification.
+
+Build an update-friendly structure so outdated portals and changed helpline numbers can be corrected without changing the entire UI.
+
+# 11. DATA MODEL
+
+Keep authority records in a dedicated data module.
+
+Use a TypeScript structure similar to:
+
+type ComplaintAuthority = {
+  id: string;
+  name: string;
+  shortName?: string;
+  organizationType: string;
+  level: "federal" | "provincial" | "local";
+  jurisdictions: string[];
+  categories: string[];
+  acceptedIssues: string[];
+  excludedIssues: string[];
+  description: Record<string, string>;
+  simpleExplanation: Record<string, string>;
+  officialWebsite?: string;
+  complaintPortal?: string;
+  helpline?: string;
+  email?: string;
+  officeLocator?: string;
+  submissionMethod: (
+    | "online"
+    | "phone"
+    | "email"
+    | "in-person"
+    | "postal"
+  )[];
+  priorSteps?: string[];
+  requiredDocuments?: string[];
+  complaintProcedure: Record<string, string[]>;
+  escalationOptions?: string[];
+  officialSources: string[];
+  verificationStatus:
+    | "verified"
+    | "needs-review"
+    | "unavailable";
+  lastVerified?: string;
+  notes?: string[];
+};
+
+Adapt this model as needed, but keep jurisdiction, legal scope, and source verification separate.
+
+Do not hardcode organization data in React page components.
+
+Store data in dedicated files so it can later move into a backend database.
+
+# 12. UI DESIGN REQUIREMENTS
+
+Follow the existing Haqooq Pakistan design system.
+
+Preserve:
+- Navy and emerald color scheme.
+- Dark/light themes.
+- Existing typography.
+- Existing card styles.
+- Existing navigation.
+- Existing button styles.
+- Existing language handling.
+- Correct RTL/LTR layouts.
+
+Create these major UI components:
+
+1. AuthorityFinderHero.
+2. ComplaintCategorySelector.
+3. JurisdictionSelector.
+4. ComplaintQuestionnaire.
+5. AuthoritySearchResults.
+6. AuthorityCard.
+7. AuthorityDetail.
+8. ComplaintProcedureTimeline.
+9. EscalationPath.
+10. OfficialSourceLinks.
+11. VerificationStatus.
+12. ComplaintPreparationForm.
+13. EmergencyNotice.
+14. NoAuthorityFound.
+15. RelatedAuthorities.
+
+The directory should look like a professional citizen-service platform.
+
+Do not make it look like a basic phonebook.
+
+---
+
+# 13. SEARCH AND FILTER FUNCTIONALITY
+
+Users must be able to search:
+
+- Organization name.
+- Complaint type.
+- Problem description.
+- Province.
+- City.
+- Government department.
+- Regulatory body.
+- Legal category.
+
+Add filters for:
+
+- Federal.
+- Provincial.
+- Local.
+- Complaint category.
+- Online complaint available.
+- Telephone complaint available.
+- Physical office available.
+- Verified sources only.
+
+Allow users to sort by:
+
+- Best match.
+- Most relevant jurisdiction.
+- Official online complaint availability.
+
+Include helpful empty states:
+
+"No suitable authority was identified from the available verified records."
+
+Then suggest:
+- General government complaint portal where relevant.
+- Relevant legal professional assistance.
+- Additional details to narrow the issue.
+
+Do not fabricate an organization just because the search produced no match.
+
+---
+
+# 14. EMERGENCY AND SAFETY HANDLING
+
+Create a reusable emergency notice.
+
+When someone describes immediate physical danger, serious violence, or a child at immediate risk:
+
+- Clearly distinguish emergency response from ordinary complaint registration.
+- Display appropriate verified emergency contacts for the user's location.
+- Encourage moving to a safer place where appropriate.
+- Avoid directing the user only to a slow online complaint portal.
+
+Emergency contact information must be verified by jurisdiction.
+
+Do not treat a cybercrime portal, ombudsman, or feedback form as an emergency service.
+
+---
+
+# 15. INTEGRATION WITH EXISTING AI LEGAL ASSISTANT
+
+Integrate the Authority Finder into the existing AI assistant interface.
+
+Every suitable response should be able to display a section:
+
+"Where can you report this?"
+
+Show:
+- Recommended official organization.
+- Why it may be relevant.
+- Jurisdiction.
+- Official complaint channel.
+- Important prior steps.
+- Source references.
+
+Example:
+
+User:
+"My employer is not paying my salary."
+
+Assistant should not simply display generic legal advice.
+
+It should also offer:
+
+"Find the relevant labour complaint authority."
+
+Clicking this should open the Authority Finder with:
+- Employment and Labour selected.
+- User's relevant jurisdiction passed where already known.
+- Other necessary information requested only when needed.
+
+The AI must never fabricate authority matches or official contact information.
+
+The next backend phase will connect the AI to a verified authority database and legal routing engine.
+
+For this phase, use clearly labelled demonstration recommendations.
+
+---
+
+# 16. PRIVACY AND SECURITY
+
+This platform handles potentially sensitive citizen complaints.
+
+Requirements:
+
+- Do not require login just to discover official organizations.
+- Do not require CNIC for basic authority search.
+- Do not collect passwords or OTPs.
+- Do not request bank account credentials.
+- Do not store sensitive complaint descriptions unnecessarily.
+- Do not upload users' complaint details to government portals.
+- Do not transmit information to third parties in the frontend demo.
+- Do not expose API secrets.
+- Clearly explain when the user is leaving Haqooq Pakistan for an external official website.
+
+Provide a visible warning before the user shares sensitive information with an external portal.
+
+---
+
+# 17. TESTING REQUIREMENTS
+
+Test all of the following example situations:
+
+1. Online blackmail.
+2. Fake social media account.
+3. Hacked online account.
+4. Police refusing to register a complaint.
+5. Police misconduct.
+6. Unpaid salary.
+7. Workplace harassment.
+8. Unauthorized bank deduction.
+9. Incorrect electricity bill.
+10. Gas supply complaint.
+11. Telecom service complaint.
+12. Government employee demanding a bribe.
+13. Human rights violation.
+14. Missing child.
+15. Defective product.
+16. Hospital service complaint.
+17. University administrative dispute.
+18. Land record issue.
+19. Environmental pollution.
+20. Water and sanitation complaint.
+
+Test each situation in multiple jurisdictions.
+
+Test:
+- Sindh.
+- Punjab.
+- Khyber Pakhtunkhwa.
+- Balochistan.
+- Islamabad.
+
+Also test:
+- English.
+- Urdu.
+- Sindhi.
+- Pashto.
+- Punjabi Shahmukhi.
+- Roman Urdu input.
+
+Do not assume the same organization is correct in every province.
+
+---
+
+# 18. ACCEPTANCE CRITERIA
+
+The feature is complete only when:
+
+[ ] Complaint Authority Finder exists.
+
+[ ] Homepage links to it.
+
+[ ] Action Center links to it.
+
+[ ] AI Assistant can link to it.
+
+[ ] Complaint categories are searchable.
+
+[ ] Federal and provincial jurisdictions work.
+
+[ ] User can identify the type of organization they are complaining against.
+
+[ ] Relevant authorities are shown with reasons.
+
+[ ] Multiple relevant authorities can be shown where necessary.
+
+[ ] Primary and secondary complaint channels are distinguished.
+
+[ ] Complaint procedures are visible.
+
+[ ] Prior steps and eligibility conditions are visible where verified.
+
+[ ] Official portals are linked correctly.
+
+[ ] Authority details show verification status.
+
+[ ] Source and last-verified information is displayed.
+
+[ ] Complaint preparation tool works locally.
+
+[ ] No fake complaint submission is shown.
+
+[ ] All five interface languages are supported.
+
+[ ] RTL layouts function properly.
+
+[ ] Dark and light themes are consistent.
+
+[ ] Mobile layouts work.
+
+[ ] No unrelated or unsupported authorities are recommended.
+
+[ ] No fake phone numbers or official URLs are displayed.
+
+[ ] All existing website features remain functional.
+
+---
+
+# 19. DEVELOPMENT EXECUTION INSTRUCTIONS
+
+First inspect the existing project and identify:
+
+- Existing framework.
+- Existing routes.
+- Existing navigation.
+- Existing theme implementation.
+- Existing language dictionaries.
+- Existing data structures.
+- Existing Action Center.
+- Existing Complaint Guide.
+- Existing AI Assistant.
+
+Then implement this feature as an enhancement.
+
+Do not recreate the project.
+
+Do not delete or break existing pages.
+
+Develop in smaller stages:
+
+Stage 1:
+Create the authority data model and source verification structure.
+
+Stage 2:
+Create official organization data records and categories.
+
+Stage 3:
+Build the Authority Finder interface.
+
+Stage 4:
+Build authority detail pages.
+
+Stage 5:
+Build search, filters, and matching logic.
+
+Stage 6:
+Build complaint preparation and escalation guidance.
+
+Stage 7:
+Integrate with the AI Assistant and Action Center.
+
+Stage 8:
+Complete multilingual and responsive testing.
+
+After each stage:
+
+- List files created or modified.
+- Explain important changes.
+- Test functionality.
+- Fix errors.
+- Continue only after the stage works.
+
+Keep this development phase frontend-only.
+
+Do not implement government portal APIs, actual complaint submission integrations, backend databases, or AI model connections yet.
+
+The ultimate purpose of this feature is:
+
+**A Pakistani citizen should be able to describe a problem in their own language and discover the correct official organization, understand how to complain, and reach the official complaint channel without unnecessary confusion.**
+
+Build this feature as a core part of Haqooq Pakistan, not as an ordinary list of government links.

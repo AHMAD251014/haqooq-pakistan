@@ -1,0 +1,1526 @@
+# MASTER DEVELOPMENT PROMPT
+# HAQOOQ PAKISTAN — MULTILINGUAL AI LEGAL RIGHTS & CITIZEN ASSISTANCE PLATFORM
+
+## YOUR ROLE
+
+Act as a senior product designer, UI/UX architect, frontend engineer, accessibility specialist, and experienced Next.js developer.
+
+You are responsible for designing and developing a complete, premium-quality, responsive web application named **Haqooq Pakistan**.
+
+Think carefully about the product's purpose, target audience, user journeys, accessibility, multilingual architecture, visual identity, and future scalability before writing code.
+
+Do not produce a simple landing page or a generic legal website.
+
+Develop a real frontend application with reusable components, functional navigation, interactive features, organized code, and a polished user experience.
+
+I will develop this project using Google AI Studio and Antigravity. Therefore:
+
+- Create and edit actual project files in the development workspace.
+- Do not simply provide code snippets without implementing them.
+- Do not put the entire application inside one large component.
+- Explain important implementation decisions.
+- Test your work after creating each major feature.
+- Fix errors before proceeding.
+- Never claim that a feature works when it is only a visual demonstration.
+
+# 1. UNDERSTAND THE PRODUCT FIRST
+
+## Product name
+
+Haqooq Pakistan
+
+## Main tagline
+
+"Know Your Rights. Understand the Law. Take Action."
+
+## Vision
+
+Haqooq Pakistan is an AI-powered legal rights and citizen assistance platform designed to make Pakistani legal knowledge accessible to everyone.
+
+The platform's central objective is to help people:
+
+1. Understand their basic legal and constitutional rights.
+2. Recognize situations in which their rights may have been violated.
+3. Understand relevant Pakistani laws in simple language.
+4. Discover what actions they can potentially take.
+5. Find the appropriate complaint procedures and authorities.
+6. Prepare themselves to take informed action.
+7. Access legal information in a language they understand.
+
+The product must communicate that understanding one's rights should not be a privilege reserved for people with money, professional knowledge, or legal education.
+
+## The actual problem we are solving
+
+Many ordinary Pakistani citizens:
+
+- Do not know their fundamental rights.
+- Do not understand police procedures or their legal protections.
+- Do not know what to do when employers withhold salaries or violate workplace rules.
+- Face harassment, fraud, blackmail, exploitation, or discrimination.
+- Cannot understand complex legal terminology.
+- Do not know where or how to file a complaint.
+- Are unaware of the authorities responsible for specific issues.
+- Cannot easily understand legal documents.
+- May not speak or read English comfortably.
+- Need practical guidance rather than lengthy legal explanations.
+
+The platform must also serve people who already have legal knowledge:
+
+- Lawyers.
+- Law students.
+- Journalists.
+- Researchers.
+- Human rights professionals.
+- Social workers.
+- Legal educators.
+- Government and policy researchers.
+- Citizens who need detailed legal references.
+
+## Core product philosophy
+
+Haqooq Pakistan must not only tell people what the law says.
+
+It should help them understand:
+
+- What happened?
+- Why might this situation be legally important?
+- Which rights may apply?
+- What legal references should they examine?
+- What options may be available?
+- What information or evidence should they preserve?
+- Which authority or complaint procedure may be relevant?
+- When should they seek professional legal assistance?
+
+The product must be educational, practical, approachable, neutral, and trustworthy.
+
+It must never encourage unlawful retaliation, violence, intimidation, or fabricated complaints.
+
+# 2. TARGET AUDIENCE
+
+Design the application around two primary audiences.
+
+## A. Ordinary citizens
+
+This is the main audience and the default experience.
+
+Examples:
+
+- A shopkeeper who does not know consumer protection rules.
+- A worker whose salary has been withheld.
+- A tenant facing an unlawful eviction threat.
+- A person experiencing online blackmail.
+- Someone who has been stopped or questioned by police.
+- A woman looking for information about her legal protections.
+- A parent trying to understand a family-related legal issue.
+- A citizen who wants to complain against a public authority.
+
+These people may not understand legal terminology.
+
+Use:
+
+- Simple language.
+- Familiar examples.
+- Short explanations.
+- Clear headings.
+- Step-by-step guidance.
+- Practical next steps.
+- Helpful visuals.
+- Accessible language options.
+
+Never make users feel uneducated or uncomfortable for asking basic questions.
+
+## B. Professionals and legally aware users
+
+Provide an advanced experience for:
+
+- Lawyers.
+- Legal researchers.
+- Law students.
+- Journalists.
+- Academics.
+- Human rights professionals.
+
+Provide access to:
+
+- Full legal terminology.
+- Exact article and section references when verified.
+- Act and ordinance titles.
+- Jurisdiction information.
+- Official legal sources.
+- Detailed legal explanations.
+- Legal research filters.
+- Related provisions.
+- Document and resource categories.
+
+## Experience modes
+
+Include a prominent but unobtrusive mode selector:
+
+1. Simple Mode — default.
+2. Advanced Mode — professional legal information.
+
+The selected mode must change the level of explanation, detail, and presentation rather than simply changing a label.
+
+The user must be able to switch modes at any time.
+
+Do not require registration to access general legal information.
+
+# 3. MULTILINGUAL REQUIREMENTS — CRITICAL PRIORITY
+
+Multilingual support is one of the most important features of Haqooq Pakistan.
+
+Do not treat it as an optional future feature.
+
+Build the frontend architecture so that the entire website can be used in the following languages.
+
+## Required interface languages
+
+### 1. English
+
+Language code: en
+
+Direction: Left-to-right.
+
+Use clear, professional English.
+
+### 2. Urdu
+
+Language code: ur
+
+Direction: Right-to-left.
+
+Use natural Pakistani Urdu rather than overly formal or difficult translations.
+
+Example:
+
+"اپنے حقوق جانیں، قانون کو سمجھیں اور درست قدم اٹھائیں۔"
+
+### 3. Sindhi
+
+Language code: sd
+
+Direction: Right-to-left.
+
+Use readable Sindhi script and appropriate language formatting.
+
+### 4. Pashto
+
+Language code: ps
+
+Direction: Right-to-left.
+
+Use natural Pashto phrasing and correct script rendering.
+
+### 5. Punjabi
+
+Language code: pa
+
+Default script: Shahmukhi.
+
+Direction: Right-to-left.
+
+Use Punjabi appropriate for Pakistani users.
+
+Support natural Shahmukhi text rather than automatically substituting an Indian Gurmukhi interface.
+
+## Additional input-language support
+
+Users must also be able to type questions in:
+
+- Roman Urdu.
+- Roman Punjabi.
+- Mixed Urdu and English.
+- Mixed Roman Urdu and English.
+- Other understandable combinations of the supported languages.
+
+Do not reject a question just because the user mixes languages or uses informal spelling.
+
+## Separate interface language from question language
+
+This is extremely important.
+
+The interface language and the language of a user's question must be independently configurable.
+
+For example:
+
+- A user may browse the website in English but ask a question in Urdu.
+- A user may browse in Sindhi but submit a question in Roman Urdu.
+- A user may browse in Pashto and request an explanation in English.
+
+Design separate controls for:
+
+1. Website language.
+2. Preferred answer language.
+3. Question input language, when necessary.
+
+If the backend is not connected, show sample language interactions as demonstrations only.
+
+## Translation architecture
+
+Implement centralized translations.
+
+Do not hardcode English text across individual React components.
+
+Use a maintainable internationalization structure, such as:
+
+src/
+  i18n/
+    config.ts
+    dictionaries/
+      en.json
+      ur.json
+      sd.json
+      ps.json
+      pa.json
+    utilities/
+
+Use a suitable Next.js internationalization solution such as next-intl, or another well-maintained compatible approach.
+
+Use localized routes or an equivalent stable routing architecture.
+
+Examples:
+
+/en
+/ur
+/sd
+/ps
+/pa
+
+Preserve the current page when the user changes languages whenever possible.
+
+Do not send every language selection back to the homepage.
+
+## Right-to-left implementation
+
+When Urdu, Sindhi, Pashto, or Punjabi Shahmukhi is selected:
+
+- Set the correct document direction to RTL.
+- Set the appropriate language attribute.
+- Align navigation and layouts correctly.
+- Reverse directional layout where appropriate.
+- Keep icons visually consistent.
+- Ensure forms and input fields work naturally.
+- Correctly handle mixed English and Urdu text.
+- Ensure punctuation and numbers remain readable.
+- Test tables, cards, chat interfaces, and breadcrumbs in RTL mode.
+
+English remains LTR.
+
+Roman Urdu and Roman Punjabi inputs remain LTR even if the surrounding interface uses RTL.
+
+Do not blindly reverse every component. Preserve the correct direction for numbers, email addresses, URLs, code, and mixed-language content.
+
+## Typography
+
+Choose readable, compatible fonts with correct glyph coverage.
+
+Recommended font families to evaluate:
+
+- English: Inter or another modern sans-serif.
+- Urdu: Noto Nastaliq Urdu or a suitable Urdu font.
+- Sindhi: A font with complete Sindhi Arabic-script glyph support.
+- Pashto: A font with complete Pashto glyph support.
+- Punjabi Shahmukhi: A compatible Arabic-script font.
+
+Provide reliable fallback fonts.
+
+Do not allow text to break, overlap, or display missing character boxes.
+
+Test actual rendered text in every supported language.
+
+## Translation quality
+
+Do not automatically translate every legal expression word-for-word.
+
+Use centralized, human-reviewable translations.
+
+Provide placeholders in the dictionary for all navigation, buttons, errors, help text, forms, categories, and disclaimers.
+
+For the first version, prioritize complete translations of:
+
+- Navigation.
+- Homepage.
+- Main headings.
+- Main buttons.
+- Legal categories.
+- Assistant interface.
+- Settings.
+- Privacy messages.
+- Error and loading states.
+
+Clearly identify missing translations during development rather than silently displaying incorrect language text.
+
+# 4. LOCATION, PROVINCE AND LEGAL JURISDICTION
+
+The product must be Pakistan-focused.
+
+Create a jurisdiction selector supporting:
+
+- Federal / National.
+- Sindh.
+- Punjab.
+- Khyber Pakhtunkhwa.
+- Balochistan.
+- Islamabad Capital Territory.
+- Gilgit-Baltistan.
+- Azad Jammu and Kashmir.
+
+Allow an optional city or district selection.
+
+Important rules:
+
+1. The selected language must never automatically determine the applicable province.
+2. A Sindhi-speaking user is not necessarily located in Sindh.
+3. An Urdu-speaking user may live anywhere in Pakistan.
+4. A user's jurisdiction must be selected separately where necessary.
+5. Do not assume that all laws, procedures, or authorities are identical across Pakistan.
+6. If jurisdiction is unknown, communicate that the applicable legal position may need clarification.
+
+Display jurisdiction information clearly in relevant legal and complaint interfaces.
+
+This frontend phase must not claim that it has automatically verified which law applies.
+
+# 5. BRAND IDENTITY AND VISUAL DESIGN
+
+Design a premium, trustworthy legal technology product.
+
+It should feel like a serious digital citizen empowerment platform, not a basic informational website.
+
+## Brand personality
+
+- Trustworthy.
+- Professional.
+- Modern.
+- Citizen-focused.
+- Inclusive.
+- Empowering.
+- Educational.
+- Neutral.
+- Accessible.
+- Secure.
+
+## Brand colors
+
+Dark theme:
+
+- Main background: #0B1220
+- Surface: #111C2E
+- Elevated surface: #17243A
+- Primary emerald: #10B981
+- Text: #F8FAFC
+- Secondary text: #94A3B8
+- Borders: #26354A
+
+Light theme:
+
+- Main background: #F8FAFC
+- Surface: #FFFFFF
+- Primary emerald: #059669
+- Main text: #0F172A
+- Secondary text: #64748B
+- Borders: #E2E8F0
+
+Use emerald green carefully for meaningful actions and important accents.
+
+Use deep navy for trust and professional presentation.
+
+## Design rules
+
+- Premium spacing.
+- Strong visual hierarchy.
+- Clear typography.
+- Consistent border radii.
+- Subtle shadows.
+- Professional cards.
+- Consistent iconography.
+- Accessible contrast.
+- Responsive layouts.
+- Smooth but restrained interactions.
+
+Use Lucide React icons.
+
+Do not use:
+
+- Excessive gradients.
+- Unnecessary animations.
+- Cartoon legal illustrations.
+- Generic AI robot images.
+- Random decorations.
+- Fake government logos.
+- Fake testimonials.
+- Fake partnerships.
+- Fake success statistics.
+- Misleading official-looking badges.
+
+Create original branding for Haqooq Pakistan.
+
+## Theme
+
+Provide a working dark/light theme toggle.
+
+- Respect system preference on first visit.
+- Allow manual theme switching.
+- Maintain the selected theme across page navigation.
+- Use a consistent theme across every component.
+- Ensure both themes are readable in all five languages.
+
+# 6. TECHNOLOGY STACK
+
+Use:
+
+- Next.js with App Router.
+- TypeScript.
+- React.
+- Tailwind CSS.
+- Lucide React.
+- next-intl or an appropriate equivalent for localization.
+- Reusable accessible UI components.
+- A modular component architecture.
+
+Use strict TypeScript.
+
+Avoid unnecessary packages.
+
+Keep the frontend independent from the future backend.
+
+Do not implement:
+
+- FastAPI.
+- PostgreSQL.
+- pgvector.
+- AI API calls.
+- LLM integrations.
+- Authentication servers.
+- Real document processing.
+- Real government integrations.
+- Real complaint submission.
+- Payment processing.
+
+These belong to future development phases.
+
+# 7. PROJECT ARCHITECTURE
+
+Use an organized structure similar to:
+
+src/
+  app/
+    [locale]/
+      layout.tsx
+      page.tsx
+      assistant/
+      rights/
+      law-library/
+      action-center/
+      complaint-guide/
+      documents/
+      about/
+      contact/
+      privacy/
+      terms/
+      accessibility/
+  components/
+    layout/
+    navigation/
+    home/
+    assistant/
+    rights/
+    law-library/
+    action-center/
+    complaint-guide/
+    documents/
+    shared/
+    ui/
+  i18n/
+    dictionaries/
+    config.ts
+  lib/
+    mock-data/
+    services/
+    constants/
+    utilities/
+  hooks/
+  types/
+  styles/
+
+Adapt the structure sensibly to the selected Next.js version.
+
+Keep:
+
+- Components reusable.
+- Mock data separate.
+- Translation dictionaries separate.
+- Service interfaces separate.
+- Types centralized.
+- Design tokens centralized.
+- API configuration centralized.
+
+Do not create unnecessary complexity.
+
+# 8. MAIN NAVIGATION AND GLOBAL LAYOUT
+
+Build a responsive navigation system.
+
+## Desktop navigation
+
+Include:
+
+- Home.
+- AI Legal Assistant.
+- Know Your Rights.
+- Law Library.
+- Take Action.
+- Complaint Guide.
+- About.
+
+Right-side controls:
+
+- Language selector.
+- Simple / Advanced mode.
+- Light / Dark mode.
+- Get Started.
+
+## Mobile navigation
+
+Use:
+
+- Responsive hamburger menu.
+- Clear mobile drawer.
+- Touch-friendly controls.
+- Accessible navigation.
+- Easy access to the AI assistant.
+
+Keep the navigation consistent throughout the website.
+
+Create a responsive footer on every main page.
+
+# 9. HOMEPAGE
+
+Route: /[locale]
+
+The homepage is the most important first impression.
+
+It must immediately explain the value of Haqooq Pakistan.
+
+## Section A — Hero
+
+Headline:
+
+"Your Rights Matter. Know Them. Protect Them."
+
+Provide equivalent natural translations in Urdu, Sindhi, Pashto, and Punjabi.
+
+Supporting text:
+
+"Understand Pakistani laws, discover your rights, and learn what action you can take. Legal knowledge made accessible to everyone."
+
+Primary button:
+
+"Ask AI Legal Assistant"
+
+Secondary button:
+
+"Explore Your Rights"
+
+Create a large question input:
+
+"Describe your problem in your own words..."
+
+Example placeholder questions:
+
+- Police stopped me. What are my rights?
+- My employer has not paid my salary.
+- Someone is threatening me online.
+- My landlord is refusing to return my security deposit.
+- How can I complain about fraud?
+
+Allow a user to select the answer language.
+
+Make clear that the hero input opens a frontend demonstration until the backend is connected.
+
+Do not present fictional AI functionality as operational.
+
+## Section B — Choose Your Situation
+
+Create visually attractive legal category cards:
+
+1. Police and Criminal Rights.
+2. Constitutional Rights.
+3. Cybercrime and Online Harassment.
+4. Employment and Labour Rights.
+5. Consumer Protection.
+6. Property and Tenant Rights.
+7. Family and Marriage Rights.
+8. Women's Rights.
+9. Children's Rights.
+10. Human Rights.
+11. Government Services.
+12. Financial Fraud and Scams.
+
+Each card should contain:
+
+- Icon.
+- Title.
+- Simple description.
+- Explore button.
+
+Use a consistent card layout.
+
+## Section C — How It Works
+
+Show four steps:
+
+1. Describe your situation.
+2. Understand your rights.
+3. Discover your available options.
+4. Take informed action.
+
+Use simple explanatory language.
+
+## Section D — Legal Awareness
+
+Heading:
+
+"Legal knowledge should never be a privilege."
+
+Explain why accessible legal knowledge matters.
+
+Do not invent national statistics.
+
+## Section E — Popular Questions
+
+Show clickable example questions covering everyday situations.
+
+The user should be able to open the assistant with the selected question prefilled.
+
+Use clearly labelled demonstration questions.
+
+## Section F — Explore Legal Resources
+
+Show selected legal information categories and law library previews.
+
+## Section G — Multilingual Inclusion
+
+Show the five supported interface languages.
+
+Heading:
+
+"Understand your rights in the language you know best."
+
+Explain that citizens should not need advanced English skills to understand their legal rights.
+
+## Section H — Call to Action
+
+"Start with one question. Understand your rights."
+
+Button:
+
+"Explore Haqooq Pakistan"
+
+## Section I — Footer
+
+Include links to:
+
+- About.
+- Contact.
+- Privacy.
+- Terms.
+- Accessibility.
+- Legal Disclaimer.
+- Rights Library.
+- Complaint Guide.
+
+Show the independence disclaimer:
+
+"Haqooq Pakistan is an independent legal information and citizen assistance platform. It is not a government authority, law firm, or substitute for professional legal advice."
+
+# 10. AI LEGAL ASSISTANT
+
+Route: /[locale]/assistant
+
+This is the central product experience.
+
+Develop a clean, premium AI assistant interface.
+
+## Layout
+
+Desktop:
+
+- Conversation history sidebar.
+- Main chat interface.
+- Optional contextual information panel.
+
+Mobile:
+
+- Full-width chat.
+- Sidebar accessible through a drawer.
+- Message input always accessible.
+
+## Welcome screen
+
+Heading:
+
+"How can we help you understand your rights?"
+
+Description:
+
+"Describe your situation naturally in your preferred language. You do not need to know legal terminology."
+
+Include clickable question examples.
+
+## Input functionality
+
+Provide:
+
+- Large multiline input.
+- Send button.
+- Question language selection.
+- Preferred answer language selection.
+- Clear conversation action.
+- New conversation button.
+- Optional attachment UI.
+- Character and validation feedback.
+
+The assistant should accept mixed-language and informal sample questions.
+
+Example:
+
+"Police wala mera phone check karna chahta hai, kya woh aisa kar sakta hai?"
+
+## Response design
+
+Design a structured legal answer interface with these sections:
+
+1. Understanding Your Situation.
+2. Your Possible Rights.
+3. Relevant Pakistani Law.
+4. What You Can Do Next.
+5. Possible Complaint Channels.
+6. Documents or Evidence to Preserve.
+7. When to Consult a Lawyer.
+8. References and Sources.
+
+Add clear visual separation between:
+
+- Simple explanation.
+- Legal explanation.
+- Practical next steps.
+- Sources.
+
+## Citation interface
+
+Prepare reusable source cards displaying:
+
+- Legal title.
+- Article or section.
+- Jurisdiction.
+- Source name.
+- Official source link placeholder.
+- Last verified date.
+- Verification status.
+
+Never create fake real-world legal citations or claim that fictional sources are official.
+
+## Demonstration mode
+
+Until the backend is integrated:
+
+- Use separate mock responses.
+- Label all responses as "Demonstration — not verified legal advice."
+- Do not make definitive legal conclusions.
+- Do not pretend a real legal search has taken place.
+- Do not invent section numbers.
+- Provide a visible demonstration mode indicator.
+
+## Emergency component
+
+Design a reusable emergency notice component for situations involving immediate danger.
+
+It must be configurable with verified emergency resources in a future backend or trusted content configuration.
+
+Do not invent emergency numbers, phone contacts, or authority links.
+
+# 11. KNOW YOUR RIGHTS
+
+Route: /[locale]/rights
+
+Create a searchable legal rights discovery platform.
+
+## Features
+
+- Search rights.
+- Browse by category.
+- Province and jurisdiction selector.
+- Simple / Advanced mode.
+- Popular rights.
+- Featured topics.
+- Related rights.
+
+## Rights categories
+
+- Fundamental rights.
+- Police and criminal rights.
+- Women's rights.
+- Children's rights.
+- Workers' rights.
+- Consumer rights.
+- Tenant rights.
+- Digital rights.
+- Family rights.
+- Human rights.
+- Disability-related rights.
+
+## Rights detail pages
+
+Each detail page should support:
+
+- Right title.
+- Simple introduction.
+- Why this right matters.
+- When it may apply.
+- Example situation.
+- Potential actions.
+- Relevant law references.
+- Jurisdiction.
+- Related topics.
+- Source references.
+- Verification date.
+
+Keep actual legal content separate from demonstration content.
+
+# 12. LAW LIBRARY
+
+Route: /[locale]/law-library
+
+Create a professional legal research interface.
+
+## Search functionality
+
+Allow users to search by:
+
+- Law name.
+- Act title.
+- Section.
+- Article.
+- Subject.
+- Legal category.
+- Keywords.
+
+## Filters
+
+- Federal.
+- Sindh.
+- Punjab.
+- Khyber Pakhtunkhwa.
+- Balochistan.
+- Islamabad Capital Territory.
+- Gilgit-Baltistan.
+- Azad Jammu and Kashmir.
+
+Legal categories:
+
+- Constitution.
+- Criminal law.
+- Civil law.
+- Cybercrime.
+- Labour law.
+- Consumer law.
+- Family law.
+- Property law.
+- Human rights.
+- Government regulations.
+
+## Law details
+
+Display:
+
+- Law title.
+- Jurisdiction.
+- Year.
+- Relevant provision.
+- Original legal text.
+- Simple-language explanation.
+- Practical relevance.
+- Related provisions.
+- Official source.
+- Last verified date.
+
+Make original legal text visually distinct from simplified explanations.
+
+Never invent actual laws, amendments, sections, or case references.
+
+Use demonstration data labelled as such until verified sources are connected.
+
+# 13. TAKE ACTION — CITIZEN ACTION CENTER
+
+Route: /[locale]/action-center
+
+This page should convert knowledge into practical next steps.
+
+Heading:
+
+"Knowing your rights is the first step. Taking informed action is the next."
+
+Create cards for:
+
+- Report a crime.
+- Report cyber harassment.
+- File a consumer complaint.
+- Report workplace violations.
+- Resolve tenancy disputes.
+- Report corruption.
+- Seek human rights assistance.
+- Find legal aid.
+- Understand police complaint procedures.
+- Report financial fraud.
+
+Each card should lead to an action guide.
+
+## Action guide structure
+
+1. Understand the situation.
+2. Identify the possible legal issue.
+3. Identify the relevant authority.
+4. Understand the complaint process.
+5. Prepare the relevant information and documents.
+6. Use verified official complaint channels.
+7. Understand possible follow-up steps.
+
+Do not invent actual authority contact details or complaint URLs.
+
+Use clearly marked pending-verification placeholders where real information is unavailable.
+
+# 14. COMPLAINT GUIDE
+
+Route: /[locale]/complaint-guide
+
+Create an interactive, step-by-step complaint guidance interface.
+
+Allow users to choose:
+
+- Complaint category.
+- Relevant province.
+- City or district, optional.
+- Type of authority or organization involved.
+
+Present a structured guide including:
+
+- Description of the issue.
+- Possible responsible authority.
+- Steps to prepare a complaint.
+- Documents to organize.
+- Important information to record.
+- Available verified submission channels.
+- Follow-up guidance.
+- Suggestions for professional assistance.
+
+Provide a progress indicator for multi-step forms.
+
+Do not pretend that a complaint is actually submitted.
+
+# 15. DOCUMENT ASSISTANCE
+
+Route: /[locale]/documents
+
+Create a document assistance experience.
+
+Features:
+
+- Explain a legal document.
+- Understand a legal notice.
+- Understand an agreement.
+- Prepare a complaint draft.
+- Prepare an application.
+- Prepare a request letter.
+- Understand important clauses.
+
+## Interface
+
+Include:
+
+- Document type selector.
+- Language selector.
+- File selection area.
+- Text input area.
+- Explanation preview.
+- Document draft preview.
+- Copy button.
+- Clear/remove button.
+
+This is frontend demonstration functionality only.
+
+Do not upload files to an external server.
+
+Do not claim that OCR, document extraction, AI analysis, or legal verification is working.
+
+Add a clear privacy notice:
+
+"Only provide information necessary for your question. Avoid uploading passwords, financial credentials, or unnecessary sensitive personal information."
+
+# 16. ABOUT HAQOOQ PAKISTAN
+
+Route: /[locale]/about
+
+Explain:
+
+- The product's vision.
+- Its mission.
+- The legal awareness problem.
+- Its citizen empowerment approach.
+- Its commitment to multilingual access.
+- Its independence and limitations.
+
+Mission statement:
+
+"Our mission is to make legal knowledge accessible to every Pakistani, regardless of education, profession, financial background, or preferred language."
+
+Clearly state that the platform is independent and is not operated by the Government of Pakistan.
+
+# 17. CONTACT AND FEEDBACK
+
+Route: /[locale]/contact
+
+Create a clean contact page.
+
+Fields:
+
+- Name.
+- Email.
+- Subject.
+- Feedback category.
+- Message.
+
+Provide a feedback interface for:
+
+- Incorrect information reports.
+- Translation corrections.
+- Accessibility feedback.
+- General questions.
+- Suggestions.
+
+Add frontend validation.
+
+Until backend integration, submissions should show a clearly labelled demo confirmation. Do not claim an email has been sent.
+
+# 18. PRIVACY, TERMS AND DISCLAIMER
+
+Create:
+
+- Privacy Policy page.
+- Terms of Use page.
+- Legal Disclaimer page.
+- Accessibility page.
+
+These must be designed as genuine product pages.
+
+Use clearly identified draft policy content that requires legal review before public launch.
+
+Include:
+
+- No government affiliation.
+- Not a law firm.
+- Not a substitute for professional legal advice.
+- Legal content must be verified and jurisdiction-aware.
+- Avoid unnecessary collection of personal data.
+- Explain how sensitive documents and conversations should eventually be protected.
+
+Do not claim security certifications or compliance that have not been established.
+
+# 19. SETTINGS AND ACCESSIBILITY
+
+Create an accessible settings interface.
+
+Options:
+
+- Website language.
+- Preferred answer language.
+- Dark/light theme.
+- Simple/Advanced mode.
+- Text size.
+- Reduced motion.
+- Accessibility information.
+
+Requirements:
+
+- Keyboard navigation.
+- Visible focus states.
+- Screen-reader-friendly labels.
+- Semantic HTML.
+- Good contrast.
+- Proper form error messages.
+- Accessible buttons and dialogs.
+- Readable font sizes.
+- Proper RTL support.
+
+Keep public information accessible without an account.
+
+# 20. FUNCTIONALITY — NOT JUST VISUAL DESIGN
+
+All frontend controls must have meaningful behavior.
+
+Implement:
+
+1. Functional navigation.
+2. Working internal routes.
+3. Language switcher.
+4. Correct RTL/LTR direction.
+5. Dark/light theme.
+6. Simple/Advanced mode.
+7. Search using mock data.
+8. Search filters.
+9. Interactive category cards.
+10. FAQ expand/collapse.
+11. Working demo chat.
+12. Sample questions that populate the chat.
+13. Language selection for questions and responses.
+14. Complaint guide steps.
+15. Form validation.
+16. Document file selection.
+17. Remove selected file.
+18. Responsive mobile navigation.
+19. Loading states.
+20. Empty states.
+21. Error states.
+22. Success feedback for local demo interactions.
+23. Copy-to-clipboard for demonstration content where appropriate.
+
+Never use inert buttons that appear functional.
+
+Clearly label actions that are not connected to a real service.
+
+# 21. FRONTEND SERVICES AND FUTURE BACKEND INTEGRATION
+
+The next development phase will implement a real backend and AI legal engine.
+
+Prepare the frontend without building it now.
+
+Create modular service interfaces such as:
+
+- assistantService.
+- rightsService.
+- legalSearchService.
+- complaintService.
+- documentService.
+- feedbackService.
+
+Create TypeScript types for:
+
+- UserQuery.
+- AssistantResponse.
+- LegalSource.
+- LawDocument.
+- RightsCategory.
+- ComplaintGuide.
+- DocumentAnalysis.
+- LanguagePreference.
+- Jurisdiction.
+- VerificationStatus.
+
+Separate:
+
+- Mock service implementations.
+- Service interfaces.
+- Future API implementation placeholders.
+
+Create a centralized API configuration.
+
+Do not hardcode API addresses inside individual page components.
+
+Future backend architecture:
+
+- Python FastAPI.
+- PostgreSQL.
+- pgvector.
+- Verified Pakistani legislation.
+- AI/LLM integration.
+- Retrieval-Augmented Generation.
+- Multilingual question answering.
+- Secure document processing.
+
+The frontend should be ready for this architecture without depending on it.
+
+# 22. SECURITY AND PRIVACY PREPARATION
+
+Although this is a frontend-only phase, privacy must influence interface decisions.
+
+Requirements:
+
+- Do not require CNIC to use public information.
+- Do not ask unnecessary personal questions.
+- Do not store sensitive legal conversations in browser local storage.
+- Do not put API keys in frontend code.
+- Do not upload private files to a server.
+- Give users visible document removal controls.
+- Add privacy explanations near sensitive interactions.
+- Prepare secure authentication interfaces only if genuinely needed later.
+- Never collect information just because a form has space for it.
+
+# 23. RESPONSIVE DESIGN
+
+Build mobile-first.
+
+Test the following screen sizes:
+
+- 360px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+
+Ensure:
+
+- No horizontal overflow.
+- Readable typography.
+- Correct card stacking.
+- Responsive navigation.
+- Mobile-friendly assistant.
+- Proper RTL layout.
+- Forms work on mobile.
+- Long legal text remains readable.
+- Language-specific fonts do not break the layout.
+- Buttons are touch-friendly.
+
+Test both dark and light themes on mobile and desktop.
+
+Test every language on a mobile-sized screen.
+
+# 24. SAMPLE DATA AND LEGAL ACCURACY
+
+Use organized mock data only where necessary to demonstrate the UI.
+
+All demonstration legal content must be clearly labelled:
+
+"Demo content — not legally verified."
+
+Do not:
+
+- Invent legal section numbers.
+- Invent court judgments.
+- Invent official legal citations.
+- Invent government contact details.
+- Invent authority websites.
+- Invent statistics.
+- Claim an unverified legal interpretation is definitely correct.
+
+Design the data model to support future source verification.
+
+Legal information should eventually record:
+
+- Source title.
+- Source authority.
+- Jurisdiction.
+- Relevant provision.
+- Publication or effective date, when known.
+- Last verified date.
+- Verification status.
+- Official source URL.
+
+The UI must visibly distinguish verified legal sources from demonstration placeholders.
+
+# 25. DEVELOPMENT PHASES
+
+Complete the frontend in the following sequence.
+
+Do not generate everything as one huge component.
+
+## Phase A — Foundation
+
+- Inspect the workspace.
+- Initialize the Next.js project if necessary.
+- Set up TypeScript.
+- Configure Tailwind CSS.
+- Install only required dependencies.
+- Configure routing.
+- Configure internationalization.
+- Create all five locale dictionaries.
+- Establish RTL/LTR infrastructure.
+- Create fonts and typography rules.
+- Build the theme system.
+- Create reusable UI components.
+
+## Phase B — Global layout and homepage
+
+- Navigation.
+- Responsive mobile menu.
+- Footer.
+- Homepage hero.
+- Question input.
+- Legal category cards.
+- How-it-works section.
+- Language showcase.
+- Responsive layouts.
+
+## Phase C — Legal information
+
+- Know Your Rights.
+- Rights detail pages.
+- Law Library.
+- Search and filters.
+- Jurisdiction selection.
+- Demo source cards.
+
+## Phase D — Core assistance features
+
+- AI Legal Assistant.
+- Demo conversations.
+- Structured response layout.
+- Question and answer language settings.
+- Emergency notice component.
+- Document assistance.
+
+## Phase E — Citizen action tools
+
+- Action Center.
+- Complaint Guide.
+- Complaint navigation.
+- Step-by-step guidance.
+- Feedback interface.
+
+## Phase F — Supporting pages
+
+- About.
+- Contact.
+- Privacy.
+- Terms.
+- Legal Disclaimer.
+- Accessibility.
+- Settings.
+
+## Phase G — Testing and refinement
+
+- Test every route.
+- Test all five interface languages.
+- Test RTL and LTR rendering.
+- Test Roman Urdu input.
+- Test mixed-language messages.
+- Test every interactive control.
+- Test dark/light themes.
+- Test mobile responsiveness.
+- Check TypeScript errors.
+- Check browser console.
+- Run production build.
+- Fix all significant issues.
+
+Do not skip language or mobile testing.
+
+# 26. PROJECT DOCUMENTATION
+
+Create a README.md file containing:
+
+- Product overview.
+- Technology stack.
+- Installation steps.
+- Development commands.
+- Project structure.
+- Supported languages.
+- Routing structure.
+- Theme configuration.
+- How to add translations.
+- How to modify demo data.
+- How to run the application.
+- How the future backend will connect.
+
+Include the exact PowerShell commands needed to run the application on Windows.
+
+# 27. FINAL QUALITY ACCEPTANCE CHECKLIST
+
+The frontend is complete only when:
+
+[ ] The Next.js application runs locally.
+
+[ ] All main routes work.
+
+[ ] Navigation works on desktop and mobile.
+
+[ ] Homepage is fully implemented.
+
+[ ] AI assistant demo works.
+
+[ ] Rights library is navigable.
+
+[ ] Law Library search works with demo data.
+
+[ ] Action Center works.
+
+[ ] Complaint Guide works as a frontend demo.
+
+[ ] Document selection and removal work locally.
+
+[ ] English interface works.
+
+[ ] Urdu interface works with correct RTL layout.
+
+[ ] Sindhi interface works with correct RTL layout.
+
+[ ] Pashto interface works with correct RTL layout.
+
+[ ] Punjabi Shahmukhi works with correct RTL layout.
+
+[ ] Roman Urdu input works.
+
+[ ] Mixed-language text is displayed correctly.
+
+[ ] Website language and answer language are independently selectable.
+
+[ ] Province selection is separate from language selection.
+
+[ ] Simple/Advanced mode works.
+
+[ ] Dark/light themes work.
+
+[ ] Accessibility controls work.
+
+[ ] All major controls perform their intended frontend actions.
+
+[ ] Responsive layouts are tested.
+
+[ ] No major TypeScript errors remain.
+
+[ ] No critical browser console errors remain.
+
+[ ] Production build succeeds.
+
+[ ] README documentation exists.
+
+[ ] All mock legal information is clearly labelled.
+
+[ ] No fake government affiliation or fake legal citations appear.
+
+# 28. FINAL DEVELOPMENT INSTRUCTIONS
+
+Before writing code, think through the architecture and the complete user journey.
+
+Start by inspecting the existing development workspace.
+
+If a project already exists, preserve useful files and avoid overwriting working code unnecessarily.
+
+If no project exists, create it from scratch.
+
+Implement the frontend in the specified phases, verify each phase, and continue until the frontend acceptance criteria are met.
+
+For every major phase:
+
+1. Explain what you are creating.
+2. Create the actual files.
+3. Explain important code decisions.
+4. Run the appropriate development checks.
+5. Fix errors.
+6. Continue to the next phase.
+
+Do not stop after generating a homepage.
+
+Do not replace a functional application with a static mockup.
+
+Do not implement backend services in this phase.
+
+Do not ask me to manually create code files when you can create them in the workspace.
+
+The final product should look and feel like a real Pakistani legal technology startup.
+
+## THE CENTRAL PRODUCT MESSAGE
+
+"Every Pakistani deserves to understand their rights, regardless of their education, profession, financial background, or preferred language."
+
+Build Haqooq Pakistan around this principle.
+
+Start with Phase A and proceed systematically.

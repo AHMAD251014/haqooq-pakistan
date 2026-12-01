@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-main: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --accent-primary: #059669;
+  --accent-primary-hover: #047857;
+  --accent-subtle: rgba(5, 150, 105, 0.08);
+  --text-main: #0F172A;
+  --text-secondary: #64748B;
+  --border-hairline: #E2E8F0;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+  --font-arabic-script: 'Noto Naskh Arabic', 'Noto Sans Arabic', sans-serif;
+}
+
+.dark {
+  --bg-main: #0B1220;
+  --bg-surface: #111C2E;
+  --bg-elevated: #17243A;
+  --accent-primary: #10B981;
+  --accent-primary-hover: #059669;
+  --accent-subtle: rgba(16, 185, 129, 0.12);
+  --text-main: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-hairline: #26354A;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-text-size="large"] {
+  font-size: 17px;
+}
+
+html[data-text-size="xlarge"] {
+  font-size: 19px;
+}
+
+html[data-reduced-motion="true"],
+html[data-reduced-motion="true"] * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Multilingual Script Typography & Vertical Rhythm */
+html[lang="ur"] body,
+html[lang="pa"] body,
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="pa"] h1,
+html[lang="pa"] h2,
+html[lang="pa"] h3 {
+  font-family: var(--font-urdu);
+  line-height: 1.95;
+}
+
+html[lang="sd"] body,
+html[lang="ps"] body,
+.font-arabic-script {
+  font-family: var(--font-arabic-script);
+  line-height: 1.85;
+}
+
+html[lang="sd"] h1,
+html[lang="sd"] h2,
+html[lang="sd"] h3,
+html[lang="ps"] h1,
+html[lang="ps"] h2,
+html[lang="ps"] h3 {
+  font-family: var(--font-arabic-script);
+  line-height: 1.65;
+}
+
+html[lang="en"] .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark mode optical weight compensation */
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+/* Balanced headlines to avoid orphan trailing words */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Bidirectional safety for mixed script content */
+.bidi-isolate {
+  unicode-bidi: isolate;
+}
+
+/* Focus visibility for WCAG AA keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,1220 @@
+# HAQOOQ PAKISTAN — AI VOICE LEGAL ASSISTANT
+## Voice Interaction, Deep Legal Analysis, Natural AI Speech and Animated Response System
+
+Act as a senior AI engineer, Python backend developer, Next.js frontend engineer, speech technology specialist, UI/UX designer, and conversational AI architect.
+
+I already have an existing project named Haqooq Pakistan.
+
+I want to add a premium AI-powered Voice Legal Assistant to the existing application.
+
+This must be a real voice-based AI feature, not just a microphone that converts speech to text or plays prerecorded audio.
+
+The assistant must be able to:
+
+1. Hear a user's spoken question.
+2. Understand the actual meaning of the question.
+3. Support natural conversations.
+4. Analyze the user's situation.
+5. Retrieve relevant Pakistani laws from the existing legal knowledge base.
+6. Identify possible legal rights.
+7. Identify appropriate official complaint authorities.
+8. Generate a detailed and understandable answer.
+9. Convert the generated answer into natural spoken audio.
+10. Animate the interface while listening, analyzing, preparing, and speaking.
+11. Display the complete answer as text while speaking.
+12. Allow users to interrupt, pause, resume, repeat, and stop audio playback.
+
+The quality of the legal answer is more important than simply responding quickly.
+
+Do not create an entirely new application.
+
+Inspect the existing frontend and backend first.
+
+Preserve all existing working features and integrate this feature into Haqooq Pakistan.
+
+---
+
+# 1. PRODUCT OBJECTIVE
+
+Feature name:
+
+Haqooq AI Voice Assistant
+
+Tagline:
+
+"Speak Freely. Understand Your Rights."
+
+The purpose is to make legal knowledge more accessible to ordinary Pakistani citizens, particularly people who find typing difficult or do not understand legal terminology.
+
+A citizen should be able to open the website, press a microphone button, explain their problem in natural language, and receive a clear spoken explanation.
+
+Example user question:
+
+"Assalam o Alaikum, mera employer mujhe teen mahine se salary nahi de raha. Maine us se kai baar baat ki hai. Ab main kya kar sakta hoon aur kahan complaint kar sakta hoon?"
+
+The assistant should understand the situation, identify the required jurisdiction, retrieve relevant legal information, and provide practical guidance.
+
+It must not simply produce a generic response.
+
+---
+
+# 2. VOICE EXPERIENCE
+
+Add a visible AI Voice Assistant button to:
+
+- Homepage hero section.
+- Existing AI Legal Assistant page.
+- Main navigation where appropriate.
+- Mobile navigation.
+- AI assistant chat input area.
+
+Button label:
+
+"Talk to AI Assistant"
+
+Alternative label:
+
+"Start Voice Chat"
+
+Use a premium microphone icon and an attractive animated interaction.
+
+When the user presses the button:
+
+1. Ask for microphone permission.
+2. Explain why microphone access is required.
+3. Open a dedicated voice assistant interface or modal.
+4. Initialize the audio session.
+5. Show the voice assistant in its idle state.
+6. Allow the user to start speaking.
+
+Do not request microphone access automatically without user interaction.
+
+Support both:
+
+- Push-to-talk mode.
+- Optional continuous conversational voice mode.
+
+In push-to-talk mode, the user starts recording, speaks, and taps to finish.
+
+In continuous mode, the system should support natural conversational turns, including interrupting the assistant.
+
+Do not make continuous mode mandatory.
+
+---
+
+# 3. MULTILINGUAL VOICE SUPPORT
+
+Support the same five primary languages as the existing application:
+
+1. English.
+2. Urdu.
+3. Sindhi.
+4. Pashto.
+5. Punjabi Shahmukhi.
+
+Also handle:
+
+- Roman Urdu.
+- Roman Punjabi.
+- Mixed Urdu and English.
+- Mixed English and Urdu.
+- Natural Pakistani conversational expressions.
+- Informal pronunciation.
+- Common spelling variations.
+
+## Language settings
+
+Provide separate settings for:
+
+- Input language.
+- Preferred answer language.
+- Voice language.
+
+Users may select:
+
+Auto Detect.
+
+When Auto Detect is selected:
+
+- Detect the language of the user's speech.
+- Preserve the recognized original language.
+- Allow the user to edit the transcript.
+- Answer in the preferred output language.
+- Generate spoken audio in the selected output language.
+
+Example:
+
+The user speaks in Roman Urdu but requests an English answer.
+
+The system must understand the Roman Urdu content and respond in spoken English.
+
+Another example:
+
+The user speaks in Urdu and requests an Urdu answer.
+
+The system should generate a natural Urdu explanation and spoken Urdu audio.
+
+Do not assume that every speech provider has equal-quality recognition or pronunciation for all five languages.
+
+Test each language individually.
+
+When speech generation is unavailable or unreliable for a language, show the written answer and explain that voice output is unavailable for that language.
+
+Never silently generate poor or incorrectly pronounced speech and claim it is accurate.
+
+---
+
+# 4. AUDIO INPUT — SPEECH RECOGNITION
+
+Implement actual voice capture.
+
+Use browser microphone access through the appropriate Web APIs.
+
+Use MediaRecorder or a suitable streaming audio implementation.
+
+The primary transcription process should be backend-managed.
+
+Do not depend exclusively on browser SpeechRecognition because browser support and recognition behavior vary.
+
+Possible implementation:
+
+- MediaRecorder for push-to-talk recording.
+- A backend audio transcription service.
+- Gemini audio understanding or an available dedicated transcription model.
+- An optional Gemini Live API integration for real-time voice interaction.
+
+Use configurable provider abstractions.
+
+Never hardcode a model name unless its current API availability has been verified.
+
+## Recording behavior
+
+When recording starts:
+
+- Display a live audio waveform.
+- Show recording status.
+- Display recording duration.
+- Show a stop button.
+- Allow the user to cancel.
+
+When the user finishes:
+
+- Stop the microphone.
+- Process the recording.
+- Transcribe the audio.
+- Identify input language where possible.
+- Display the recognized transcript.
+
+The user must be able to edit the transcript before submitting it for legal analysis.
+
+This is particularly important for Pakistani names, locations, legal terms, police terminology, and mixed-language speech.
+
+Do not automatically submit an unclear transcription.
+
+Show a confirmation message if the recognized words have low confidence or the audio is unclear.
+
+## Audio constraints
+
+Implement:
+
+- Accepted audio MIME types.
+- File-size limit.
+- Maximum recording duration.
+- Audio format conversion where necessary.
+- Request timeout.
+- Error recovery.
+- Temporary audio file handling.
+
+Use configurable limits rather than arbitrary unlimited recordings.
+
+Never save recordings permanently by default.
+
+Delete temporary audio files after successful processing or failed processing.
+
+---
+
+# 5. LEGAL ANALYSIS ENGINE — MOST IMPORTANT
+
+The voice assistant must reuse the existing AI Legal Assistant and RAG backend.
+
+Do not build a separate legal knowledge engine just for voice.
+
+Use the same trusted legal information pipeline.
+
+After transcription:
+
+1. Normalize the recognized question without changing its meaning.
+2. Detect input language.
+3. Identify the main issue.
+4. Identify relevant legal categories.
+5. Determine whether jurisdiction is known.
+6. Identify missing essential information.
+7. Retrieve applicable federal and provincial legislation.
+8. Retrieve relevant legal sections and official sources.
+9. Identify applicable complaint authority records.
+10. Apply the existing verified complaint routing rules.
+11. Generate a source-grounded answer.
+12. Validate all legal references.
+13. Produce a structured response.
+14. Pass the validated response to the speech generation service.
+
+The AI should reason carefully about:
+
+- The user's actual situation.
+- Relevant legal context.
+- Possible rights.
+- Applicable legislation.
+- Jurisdiction.
+- Practical legal options.
+- Available complaint procedures.
+- Required evidence.
+- Possible escalation routes.
+- When a lawyer may be necessary.
+
+## Deep analysis requirements
+
+Do not confuse deep analysis with unnecessarily long answers.
+
+Provide meaningful analysis, including:
+
+- What the situation appears to involve.
+- Which legal issues may be relevant.
+- Why the relevant laws might apply.
+- What further information is necessary.
+- What the user can do next.
+- Which official authority may be relevant.
+- What evidence or documents should be preserved.
+- Important limitations.
+
+Never show hidden internal chain-of-thought reasoning.
+
+Instead, show a concise and transparent explanation of the legal basis and the steps used to reach the recommendation.
+
+## Legal answer structure
+
+Every suitable answer should support:
+
+1. Situation Understanding.
+2. Important Legal Considerations.
+3. Possible Rights.
+4. Relevant Pakistani Laws.
+5. Practical Next Steps.
+6. Appropriate Complaint Authorities.
+7. Documents and Evidence.
+8. Important Warnings.
+9. When to Seek Professional Legal Assistance.
+10. References and Sources.
+
+The spoken answer and written answer must communicate the same substantive information.
+
+Do not let the TTS service invent, add, or alter legal conclusions.
+
+---
+
+# 6. AI VOICE RESPONSE GENERATION
+
+This requirement is essential.
+
+The assistant must generate audio dynamically from its actual answer.
+
+Do not use:
+- Prerecorded voice clips.
+- Fixed sample recordings.
+- Static audio messages.
+- Recorded generic welcome messages as fake AI answers.
+
+Use a proper text-to-speech service.
+
+Preferred provider:
+
+Google Gemini Text-to-Speech through the official Google Gen AI SDK.
+
+Evaluate the currently available Gemini TTS models and choose a model suitable for natural conversational speech and the supported language.
+
+Keep the model configurable through backend environment variables.
+
+Create a TTS provider abstraction so another provider can be integrated later.
+
+Possible configuration:
+
+GEMINI_TTS_MODEL=
+GEMINI_TTS_VOICE=
+TTS_ENABLED=true
+
+Do not invent model identifiers.
+
+Check the current official documentation and verify account access, language support, and model availability before implementation.
+
+## Voice quality
+
+The answer should sound:
+
+- Natural.
+- Clear.
+- Professional.
+- Calm.
+- Human-friendly.
+- Respectful.
+- Easy to understand.
+- Suitable for a legal assistance platform.
+
+Avoid excessively robotic, exaggerated, theatrical, or overly cheerful speech.
+
+If the language supports appropriate regional pronunciation, test a Pakistani pronunciation style.
+
+Do not claim a Pakistani accent if the chosen voice does not genuinely provide it.
+
+Allow the user to select available voice styles when appropriate.
+
+## Speech answer behavior
+
+The AI should begin with a short spoken summary.
+
+Then explain the important information in a natural order.
+
+For example:
+
+"Main aapki situation samajh gaya hoon. Aapka masla unpaid salary aur employment rights se related ho sakta hai. Sab se pehle yeh samajhna zaroori hai ke aap kis province mein kaam kar rahe hain..."
+
+The assistant should continue with relevant explanations and practical steps.
+
+Do not read long URLs, raw JSON, or irrelevant technical citation IDs aloud.
+
+Citations should remain visible on the screen.
+
+When speaking a legal reference, pronounce its name and number clearly.
+
+---
+
+# 7. STREAMING AUDIO AND NATURAL CONVERSATION
+
+Avoid forcing users to wait for the entire written answer and then playing one large audio file when a better streaming experience is available.
+
+Implement a section-based audio playback system.
+
+Suggested flow:
+
+1. Validate the full legal answer and citations.
+2. Divide the response into meaningful speech sections.
+3. Generate audio for the first approved section.
+4. Begin playback.
+5. Generate or prepare subsequent speech sections.
+6. Queue the following audio.
+7. Continue speech without unnecessary pauses.
+8. Keep the current written section highlighted.
+
+Use the actual streaming or chunking capabilities supported by the selected provider.
+
+Do not claim true streaming if the provider only returns a completed audio file.
+
+Do not break sentences into awkward audio fragments.
+
+Never speak an answer before the relevant citations and legal content have passed validation.
+
+## Voice playback controls
+
+Provide:
+
+- Play.
+- Pause.
+- Resume.
+- Stop.
+- Replay.
+- Playback speed.
+- Volume.
+- Replay current section.
+- Read full answer.
+
+Implement speech interruption.
+
+If the user clicks Stop, stop playback immediately and release the audio resources.
+
+If the user starts another voice query, cancel the previous audio generation or playback where appropriate.
+
+Support browser audio autoplay restrictions.
+
+Never start audio unexpectedly without a user gesture.
+
+---
+
+# 8. REALISTIC ANSWERING ANIMATION
+
+The voice interface must provide a premium animated experience.
+
+The animation should communicate what the AI is actually doing.
+
+Create these states:
+
+## State 1 — Idle
+
+Visual:
+
+- Premium animated microphone.
+- Subtle pulsing circle.
+- Friendly introduction.
+- "Tap to speak."
+
+## State 2 — Listening
+
+Visual:
+
+- Active waveform.
+- Microphone glow.
+- Live recording duration.
+- Listening label.
+
+Text:
+
+"I'm listening..."
+
+For Urdu:
+
+"میں آپ کی بات سن رہا ہوں۔"
+
+Use the appropriate translation for the selected language.
+
+## State 3 — Transcribing
+
+Visual:
+
+- Animated audio-to-text waveform.
+- Progress indicator.
+
+Text:
+
+"Understanding your words..."
+
+## State 4 — Analyzing
+
+Visual:
+
+- Animated central AI orb.
+- Moving subtle light rings.
+- Smooth progress animation.
+
+Show meaningful progress labels:
+
+- Understanding your question.
+- Identifying the legal issue.
+- Checking relevant legal sources.
+- Finding possible rights.
+- Identifying complaint authorities.
+- Preparing your explanation.
+
+IMPORTANT:
+
+These labels must be driven by actual processing stages where possible.
+
+Do not fake access to legal sources or show fabricated progress.
+
+Never display internal chain-of-thought.
+
+## State 5 — Answer preparation
+
+Visual:
+
+- Animated response card.
+- Gentle typing or text-reveal effect.
+- Source reference indicators.
+
+Text:
+
+"Preparing your answer..."
+
+## State 6 — Speaking
+
+Visual:
+
+- Audio waveform synchronized with actual playback where audio data allows it.
+- Active voice animation.
+- Animated AI avatar or orb.
+- Highlight the sentence or paragraph currently being spoken.
+
+Text:
+
+"Speaking..."
+
+## State 7 — Completed
+
+Visual:
+
+- Calm completed state.
+- Full answer visible.
+- Audio replay controls.
+
+Text:
+
+"Your answer is ready."
+
+## State 8 — Error
+
+Handle:
+
+- Microphone permission denied.
+- Audio device unavailable.
+- No speech detected.
+- Poor audio quality.
+- Speech recognition failed.
+- AI provider unavailable.
+- Legal search failed.
+- TTS generation failed.
+- Internet disconnected.
+
+Show understandable recovery instructions.
+
+Do not leave the interface stuck in an animated loading state.
+
+---
+
+# 9. FRONTEND UI DESIGN
+
+Integrate the voice interface into the existing Haqooq Pakistan design.
+
+Maintain:
+
+- Navy and emerald brand colors.
+- Existing dark theme.
+- Existing light theme.
+- Existing multilingual structure.
+- Existing typography.
+- Existing responsive design.
+- Existing RTL support.
+
+Create a professional voice interface.
+
+Suggested components:
+
+VoiceAssistantButton.
+VoiceAssistantModal.
+VoiceAssistantScreen.
+VoiceOrb.
+AudioWaveform.
+MicrophoneControl.
+TranscriptPreview.
+VoiceLanguageSelector.
+VoiceAnalysisStatus.
+VoiceAnswerCard.
+VoicePlaybackControls.
+SpokenTextHighlight.
+VoiceErrorState.
+
+Create a dedicated component rather than placing all voice logic in the homepage.
+
+## Desktop layout
+
+A centered premium voice assistant panel.
+
+Show:
+
+- Animated AI orb.
+- Listening and speaking indicators.
+- Transcript panel.
+- Answer progress.
+- Voice controls.
+- Complete legal answer.
+- Source references.
+
+## Mobile layout
+
+Provide:
+
+- Full-width voice interface.
+- Large microphone button.
+- Clear recording status.
+- Responsive answer text.
+- Simple playback controls.
+- Easy stop and close actions.
+
+All controls must be touch-friendly.
+
+---
+
+# 10. SPOKEN ANSWER AND WRITTEN ANSWER SYNCHRONIZATION
+
+Do not show a written answer while the AI speaks completely unrelated audio.
+
+The speech text must come from the validated response.
+
+Create ordered speech segments.
+
+Example response:
+
+{
+  "summary": "Your issue may involve employment and unpaid salary.",
+  "sections": [
+    {
+      "id": "situation",
+      "heading": "Understanding your situation",
+      "text": "Your employer has reportedly withheld your salary..."
+    },
+    {
+      "id": "rights",
+      "heading": "Possible legal protections",
+      "text": "The applicable employment protections depend on..."
+    },
+    {
+      "id": "next_steps",
+      "heading": "What you can do",
+      "text": "Start by preserving your employment records..."
+    }
+  ],
+  "sources": [],
+  "authorities": [],
+  "jurisdiction": "pending_clarification"
+}
+
+Each audio section must correspond to its written section.
+
+When the audio advances to another section, update the visual highlight.
+
+Do not display fake word-by-word synchronization if timestamps are unavailable.
+
+If actual word timestamps are unavailable, highlight the active paragraph instead.
+
+---
+
+# 11. CONVERSATIONAL FOLLOW-UP
+
+After the first answer, the user should be able to continue the conversation.
+
+Example:
+
+User:
+"My employer is not paying my salary."
+
+AI:
+"Which province are you working in? The relevant labour procedures can differ by province."
+
+User:
+"Sindh mein."
+
+AI:
+"Thank you. Now I can focus on the Sindh jurisdiction. Let me explain the relevant options..."
+
+The system must preserve useful context within the current conversation session.
+
+Implement:
+
+- Conversation ID.
+- Current session context.
+- Previous user messages.
+- Previous validated answers.
+- Current jurisdiction, if established.
+- Preferred language.
+- Selected voice.
+
+Never assume the user wants permanent conversation storage.
+
+Provide a clear option to end the voice session and clear the temporary context.
+
+---
+
+# 12. GEMINI LIVE API — OPTIONAL ADVANCED MODE
+
+In addition to the turn-based voice workflow, evaluate the Gemini Live API for a genuine continuous conversational experience.
+
+This should allow:
+
+- Continuous audio input.
+- Audio output.
+- Natural turn-taking.
+- User interruptions.
+- Conversational follow-ups.
+- Session-level context.
+- Live transcripts.
+
+However, this platform is a legal assistant.
+
+Do not let direct audio-to-audio responses bypass the verified legal retrieval engine.
+
+If using function calling or tools:
+
+The voice model must call the existing legal assistant retrieval and authority-matching services whenever the user requests legal guidance.
+
+The backend must validate those results before they are spoken.
+
+For production browser-to-Live-API connections:
+
+- Never expose the permanent Gemini API key.
+- Use supported short-lived or ephemeral credentials if available.
+- Validate client sessions.
+- Enforce allowed model configuration.
+- Restrict session duration and usage.
+- Apply rate limiting.
+- Handle expired credentials.
+- Close sessions securely.
+
+If Live API tool integration cannot preserve legal grounding, prioritize the turn-based transcription → RAG → TTS architecture.
+
+Legal accuracy takes priority over conversational speed.
+
+---
+
+# 13. BACKEND API IMPLEMENTATION
+
+Extend the existing FastAPI backend.
+
+Create dedicated voice services.
+
+Suggested files:
+
+backend/app/voice/
+  __init__.py
+  schemas.py
+  recorder.py
+  audio_validation.py
+  transcription_service.py
+  tts_service.py
+  voice_provider.py
+  gemini_voice_provider.py
+  audio_processing.py
+  conversation_service.py
+  streaming_service.py
+
+Create APIs:
+
+POST /api/v1/voice/transcribe
+
+Purpose:
+Receive audio and return recognized text and language information.
+
+POST /api/v1/assistant/voice-query
+
+Purpose:
+Receive a transcript and send it through the existing grounded legal assistant.
+
+POST /api/v1/voice/synthesize
+
+Purpose:
+Generate natural speech from validated legal answer text.
+
+POST /api/v1/voice/tts-stream
+
+Purpose:
+Support progressive audio delivery or section-based audio generation according to provider capabilities.
+
+POST /api/v1/voice/session
+
+Purpose:
+Create a temporary voice conversation session.
+
+DELETE /api/v1/voice/session/{session_id}
+
+Purpose:
+End a session and clear temporary resources.
+
+Implement a WebSocket endpoint for real-time voice only if required and supported by the selected architecture.
+
+All endpoints must have:
+- Input validation.
+- Rate limits.
+- Size limits.
+- Proper response schemas.
+- Timeouts.
+- Error handling.
+- Security checks.
+
+Do not store uploaded voice recordings permanently by default.
+
+---
+
+# 14. BACKEND RESPONSE STRUCTURE
+
+The assistant should return structured information.
+
+Example:
+
+{
+  "conversation_id": "temporary-session-id",
+  "input_language": "ur",
+  "output_language": "ur",
+  "transcript": "Mera employer mujhe salary nahi de raha.",
+  "transcript_confidence": null,
+  "jurisdiction": "sindh",
+  "answer": {
+    "summary": "Aapka masla unpaid salary se related ho sakta hai.",
+    "sections": [
+      {
+        "id": "situation",
+        "heading": "Understanding your situation",
+        "text": "..."
+      },
+      {
+        "id": "rights",
+        "heading": "Possible rights",
+        "text": "..."
+      },
+      {
+        "id": "next_steps",
+        "heading": "What you can do",
+        "text": "..."
+      }
+    ],
+    "legal_sources": [],
+    "authorities": [],
+    "clarification_required": false,
+    "emergency": false,
+    "disclaimer": "..."
+  },
+  "speech": {
+    "available": true,
+    "status": "ready",
+    "segments": []
+  }
+}
+
+Use actual validated Pydantic models.
+
+Do not return fake confidence scores.
+
+If reliable confidence information is unavailable, return null.
+
+Do not fabricate audio segment URLs or timestamps.
+
+---
+
+# 15. AUDIO PROVIDER ARCHITECTURE
+
+Create provider abstractions.
+
+SpeechRecognitionProvider.
+TextToSpeechProvider.
+LiveVoiceProvider.
+
+Implement Gemini providers using the current official Google Gen AI SDK.
+
+Configuration:
+
+VOICE_ENABLED=true
+
+VOICE_INPUT_ENABLED=true
+
+VOICE_OUTPUT_ENABLED=true
+
+GEMINI_TRANSCRIPTION_MODEL=
+
+GEMINI_TTS_MODEL=
+
+GEMINI_LIVE_MODEL=
+
+GEMINI_TTS_VOICE=
+
+VOICE_MAX_DURATION_SECONDS=
+
+VOICE_MAX_FILE_SIZE_MB=
+
+VOICE_SESSION_TIMEOUT_SECONDS=
+
+Keep model identifiers and limits configurable.
+
+Do not assume that a model identifier in old documentation is still available.
+
+Check current model availability, API support, free quotas, supported languages, and SDK compatibility before implementing it.
+
+If a free-tier provider is available, it may be used for development and demonstration.
+
+Do not make the entire application depend on a single provider.
+
+Create an alternative provider interface so another transcription or TTS provider can be introduced later.
+
+---
+
+# 16. FREE API AND COST MANAGEMENT
+
+The objective is to keep initial development costs low without sacrificing legal answer quality.
+
+Investigate:
+
+- Available Gemini API free-tier speech features.
+- Gemini transcription capabilities.
+- Gemini TTS capabilities.
+- Gemini Live API access.
+- Available usage quotas.
+- Rate limits.
+- Supported languages.
+- Usage and privacy terms.
+
+Use free services where suitable and available.
+
+However:
+
+- Free quotas are not guaranteed to be unlimited.
+- Model availability can differ by account and region.
+- Rate limits may change.
+- Free-tier data handling terms must be reviewed.
+- Do not use free-tier processing for sensitive real citizen conversations without informed consent and approval of the provider's applicable data terms.
+
+The platform should have a clear privacy policy for voice processing.
+
+When speech services are disabled or quotas are exhausted:
+
+- Continue to provide text-based legal assistance.
+- Explain that voice generation is temporarily unavailable.
+- Never fabricate an audio result.
+
+Add request limits and basic cost monitoring.
+
+---
+
+# 17. PRIVACY AND SECURITY
+
+Voice conversations may contain:
+
+- Names.
+- Addresses.
+- Personal legal problems.
+- Information about police interactions.
+- Employment disputes.
+- Financial fraud.
+- Sensitive family matters.
+
+Implement privacy by design.
+
+Requirements:
+
+1. Ask microphone permission only after user action.
+2. Explain why audio is being processed.
+3. Do not record without explicit user action.
+4. Do not permanently store recordings by default.
+5. Delete temporary audio files after processing.
+6. Do not log full transcripts containing sensitive details.
+7. Do not expose Gemini API keys.
+8. Protect voice sessions.
+9. Restrict upload formats and file sizes.
+10. Validate uploaded audio.
+11. Rate-limit audio generation.
+12. Support clear session termination.
+13. Never save audio or transcripts to browser local storage by default.
+14. Do not send voice data to unrelated external services.
+15. Clearly disclose the speech provider used.
+
+Add a first-use notice:
+
+"Your voice is processed to understand your question and provide a response. Avoid sharing passwords, OTPs, financial credentials, or unnecessary sensitive personal information."
+
+Allow the user to continue without voice by typing.
+
+---
+
+# 18. ACCESSIBILITY AND USER CONTROLS
+
+Provide:
+
+- Keyboard-accessible voice controls.
+- Visible microphone state.
+- Screen-reader labels.
+- Text transcript.
+- Text answer alternative.
+- Captions or synchronized text.
+- Large mobile controls.
+- Reduced-motion preference.
+- Dark and light themes.
+- Five-language UI support.
+
+Never rely only on animation or color to communicate that the AI is listening or speaking.
+
+The user must always be able to see the current status in text.
+
+---
+
+# 19. ERROR HANDLING
+
+Handle:
+
+- Microphone permission denied.
+- Microphone missing.
+- Unsupported browser.
+- Recording failure.
+- Audio format unsupported.
+- Empty recording.
+- No speech detected.
+- Background noise.
+- Unclear speech.
+- Transcription unavailable.
+- Unsupported language.
+- Gemini service error.
+- Rate limit reached.
+- Timeout.
+- Database retrieval failure.
+- No verified legal source found.
+- TTS unavailable.
+- Browser playback blocked.
+- WebSocket interruption.
+- Network disconnection.
+
+Provide a clear retry action.
+
+If TTS fails after the legal answer has been generated, keep the full written answer available.
+
+If transcription fails, allow the user to type their question.
+
+If legal sources cannot be retrieved, do not generate definitive legal advice merely to keep the conversation going.
+
+---
+
+# 20. TESTING REQUIREMENTS
+
+Test complete voice interactions for:
+
+English:
+"Can police search my phone without legal authority?"
+
+Urdu:
+"اگر میرا مالک مکان زبردستی مجھے گھر سے نکال رہا ہے تو میرے کیا حقوق ہیں؟"
+
+Roman Urdu:
+"Mera employer salary nahi de raha, main kahan complaint karun?"
+
+Sindhi:
+Test a natural Sindhi spoken legal question.
+
+Pashto:
+Test a natural Pashto spoken legal question.
+
+Punjabi Shahmukhi:
+Test a natural Punjabi spoken legal question.
+
+Test mixed speech:
+"Police ne mera mobile check kiya, mujhe English mein explain karo ke mere rights kya hain."
+
+Also test:
+
+- Background noise.
+- Fast speech.
+- Slow speech.
+- Different microphones.
+- Long questions.
+- Short questions.
+- User interrupting the assistant.
+- User changing answer language.
+- User asking a follow-up question.
+- User correcting their transcript.
+- Audio playback pause and resume.
+- TTS errors.
+- Provider rate limits.
+- Mobile browser behavior.
+- RTL answer rendering.
+
+Test actual Urdu, Sindhi, Pashto, and Punjabi audio quality using fluent human reviewers.
+
+Do not claim all five spoken languages are production-ready without testing them.
+
+---
+
+# 21. FINAL ACCEPTANCE CRITERIA
+
+The AI Voice Assistant is complete only when:
+
+[ ] Voice button appears in the existing website.
+
+[ ] Microphone permission is handled properly.
+
+[ ] Actual microphone recording works.
+
+[ ] Audio transcription works.
+
+[ ] Transcript can be reviewed and edited.
+
+[ ] Automatic or user-selected language handling works.
+
+[ ] The transcript reaches the existing legal RAG engine.
+
+[ ] Legal analysis uses verified legal sources.
+
+[ ] Complaint authority matching remains functional.
+
+[ ] Legal citations are validated before speaking.
+
+[ ] A meaningful written answer appears.
+
+[ ] Spoken audio is generated dynamically from that answer.
+
+[ ] No prerecorded answer clips are used.
+
+[ ] Answering animations reflect actual system states.
+
+[ ] Active spoken text is highlighted where supported.
+
+[ ] Pause and resume work.
+
+[ ] Stop works immediately.
+
+[ ] Repeat works.
+
+[ ] Follow-up voice questions work.
+
+[ ] Continuous conversation is available if Live API integration succeeds.
+
+[ ] User interruption works in continuous mode.
+
+[ ] English voice input and output work.
+
+[ ] Urdu voice input and output work.
+
+[ ] Sindhi quality is tested.
+
+[ ] Pashto quality is tested.
+
+[ ] Punjabi Shahmukhi quality is tested.
+
+[ ] Roman Urdu input works.
+
+[ ] Mobile interface works.
+
+[ ] Dark and light themes work.
+
+[ ] Errors are handled gracefully.
+
+[ ] Sensitive audio is not permanently saved by default.
+
+[ ] Gemini API keys remain server-side.
+
+[ ] Existing text-based assistant still works when voice is unavailable.
+
+[ ] Backend tests pass.
+
+---
+
+# 22. DEVELOPMENT EXECUTION
+
+Do not create the entire voice system in a single untested step.
+
+First inspect the existing project.
+
+Then implement:
+
+STAGE 1 — Voice UI and audio capture.
+
+STAGE 2 — Backend audio validation and transcription.
+
+STAGE 3 — Existing RAG integration and deep legal response generation.
+
+STAGE 4 — Dynamic AI text-to-speech.
+
+STAGE 5 — Animated answering interface and synchronized text/audio.
+
+STAGE 6 — Follow-up conversation and interruption support.
+
+STAGE 7 — Gemini Live API continuous voice mode where appropriate.
+
+STAGE 8 — Multilingual voice testing, security, and performance.
+
+After each stage:
+
+- Explain what has been implemented.
+- List modified files.
+- Run the relevant tests.
+- Fix errors.
+- Do not claim success without testing.
+
+Preserve all working Haqooq Pakistan features.
+
+Do not recreate the website.
+
+Do not bypass legal verification to make voice responses faster.
+
+The final experience must feel like speaking to a knowledgeable, patient, multilingual legal information assistant.
+
+FINAL PRODUCT PRINCIPLE:
+
+**A citizen should be able to speak naturally in their own language, have their situation properly understood, receive a legally grounded explanation, and hear that explanation spoken back to them in a clear, natural AI voice.**

@@ -1,0 +1,1911 @@
+# HAQOOQ PAKISTAN
+# PHASE 2 — BACKEND, AI LEGAL INTELLIGENCE ENGINE AND OFFICIAL COMPLAINT AUTHORITY SYSTEM
+
+## ROLE
+
+Act as a senior backend architect, Python engineer, AI engineer, database architect, cybersecurity engineer, and specialist in Retrieval-Augmented Generation (RAG).
+
+You are developing Phase 2 of an existing project named Haqooq Pakistan.
+
+The frontend has already been developed.
+
+Your responsibility is to transform the existing frontend demonstration into a functional application by implementing a secure, scalable, accurate backend.
+
+This platform serves Pakistani citizens who need to understand their legal rights and take informed action.
+
+It also serves lawyers, law students, researchers, journalists, and other legally aware professionals.
+
+Think carefully about the system architecture before coding.
+
+Create actual project files, implement working functionality, run tests, identify errors, and fix them.
+
+Do not just provide code snippets or architectural suggestions.
+
+---
+
+# 1. EXISTING PROJECT CONTEXT
+
+Project name: Haqooq Pakistan.
+
+The existing project is located at:
+
+C:\Projects\haqooq-pakistan
+
+Current development environment:
+
+- Windows 11.
+- 16 GB RAM.
+- Python 3.12.
+- Next.js frontend.
+- Kotlin Android project planned for later integration.
+- Docker Desktop.
+- PostgreSQL 16 with pgvector.
+- FastAPI starter backend.
+
+The existing backend may already contain:
+
+backend/
+  app/
+    api/
+    core/
+    models/
+    schemas/
+    services/
+    ai/
+    rag/
+    legal/
+    security/
+    main.py
+  tests/
+  requirements.txt
+  .env
+
+The project may already contain:
+
+- FastAPI health endpoints.
+- PostgreSQL connection configuration.
+- Database health checks.
+- Docker Compose configuration.
+- Frontend API configuration.
+- Demo AI assistant.
+- Demo legal library.
+- Demo complaint authority finder.
+
+IMPORTANT:
+
+First inspect the actual project files.
+
+Do not assume that every component exists exactly as described.
+
+Preserve working code.
+
+Do not recreate the frontend.
+
+Do not delete existing working configuration unnecessarily.
+
+Extend the existing backend incrementally.
+
+If a required dependency or configuration is missing, add it carefully and document the change.
+
+---
+
+# 2. CORE OBJECTIVES
+
+The backend must support the following major product features:
+
+1. AI Legal Assistant.
+2. Legal Rights Knowledge Base.
+3. Pakistani Law Library.
+4. Multilingual Legal Question Understanding.
+5. Legal Document Search.
+6. Retrieval-Augmented Generation (RAG).
+7. Official Complaint Authority Directory.
+8. Smart Complaint Authority Matching.
+9. Complaint Procedure Guidance.
+10. Legal Source Verification.
+11. Administration and Legal Content Management.
+12. Future document analysis integration.
+
+The ultimate user journey:
+
+A citizen describes a real-life problem in their own language.
+
+The backend understands the situation, retrieves relevant verified Pakistani legal sources, identifies the correct jurisdiction, explains possible legal rights in simple language, and suggests appropriate official complaint channels.
+
+The backend must never invent laws, legal provisions, official organizations, phone numbers, complaint websites, or government procedures.
+
+Accuracy is more important than sounding confident.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following architecture.
+
+## Backend
+
+Python 3.12.
+
+FastAPI.
+
+Pydantic v2.
+
+SQLAlchemy 2.0.
+
+Alembic database migrations.
+
+Psycopg 3 PostgreSQL driver.
+
+## Database
+
+PostgreSQL 16.
+
+pgvector extension.
+
+Use relational data models for legislation, legal sources, complaint organizations, jurisdictions, verification records, and administrative accounts.
+
+Use pgvector for semantic search.
+
+Use PostgreSQL full-text search for keyword-based retrieval.
+
+## AI
+
+Google Gemini API through the current official Google Gen AI Python SDK.
+
+Use the package:
+
+google-genai
+
+Do not use outdated SDK interfaces.
+
+Implement an AI provider abstraction so that another LLM provider can be integrated later.
+
+Keep model identifiers configurable through environment variables.
+
+Do not hard-code model names throughout the application.
+
+## Other components
+
+- Python logging.
+- Pydantic Settings.
+- JWT authentication for administrative accounts.
+- Secure password hashing.
+- Rate limiting.
+- Automated tests with pytest.
+- Docker Compose.
+- OpenAPI documentation.
+
+Prefer a simple maintainable architecture over unnecessary microservices.
+
+This is initially a solo-developer project.
+
+Do not introduce Kubernetes, distributed services, or complex infrastructure without a real requirement.
+
+---
+
+# 4. REQUIRED BACKEND STRUCTURE
+
+Use a modular architecture.
+
+Suggested structure:
+
+backend/
+  app/
+    main.py
+
+    api/
+      dependencies.py
+      router.py
+      v1/
+        health.py
+        assistant.py
+        rights.py
+        laws.py
+        authorities.py
+        complaints.py
+        sources.py
+        admin.py
+
+    core/
+      config.py
+      database.py
+      logging.py
+      security.py
+      exceptions.py
+
+    models/
+      base.py
+      jurisdiction.py
+      legal_source.py
+      legal_document.py
+      legal_section.py
+      legal_chunk.py
+      authority.py
+      authority_contact.py
+      complaint_category.py
+      complaint_rule.py
+      complaint_procedure.py
+      verification.py
+      admin_user.py
+      audit_log.py
+
+    schemas/
+      assistant.py
+      law.py
+      rights.py
+      authority.py
+      complaint.py
+      source.py
+      admin.py
+
+    services/
+      assistant_service.py
+      legal_search_service.py
+      authority_service.py
+      complaint_routing_service.py
+      verification_service.py
+
+    ai/
+      provider.py
+      gemini_provider.py
+      language_detection.py
+      prompt_templates.py
+      output_validation.py
+
+    rag/
+      ingestion/
+      extraction/
+      chunking.py
+      embeddings.py
+      retrieval.py
+      reranking.py
+      generation.py
+      citations.py
+      pipeline.py
+
+    legal/
+      jurisdiction.py
+      legal_validation.py
+      source_registry.py
+      legal_rules.py
+
+    security/
+      prompt_injection.py
+      input_validation.py
+      pii_redaction.py
+      rate_limit.py
+
+    admin/
+      seed_data/
+      ingestion_commands.py
+
+  migrations/
+  tests/
+  scripts/
+  data/
+    authorities/
+    legal_sources/
+    test_cases/
+
+  requirements.txt
+  .env.example
+  README.md
+
+You may adjust the structure to fit existing files.
+
+Do not put all business logic inside main.py.
+
+Keep routes, services, database models, AI logic, and validation separate.
+
+---
+
+# 5. DATABASE ARCHITECTURE
+
+Build a properly normalized database.
+
+Use Alembic for all schema modifications.
+
+Do not depend on automatic table creation during application startup.
+
+Never delete existing database data when applying migrations.
+
+## A. Jurisdiction table
+
+Store:
+
+- Jurisdiction ID.
+- Name.
+- Slug.
+- Jurisdiction type.
+- Parent jurisdiction.
+- Active status.
+
+Required jurisdictions:
+
+- Federal / National.
+- Sindh.
+- Punjab.
+- Khyber Pakhtunkhwa.
+- Balochistan.
+- Islamabad Capital Territory.
+- Gilgit-Baltistan.
+- Azad Jammu and Kashmir.
+
+The database must also support city and district references where reliable data is available.
+
+## B. Legal source table
+
+Store:
+
+- Source ID.
+- Source title.
+- Official organization.
+- Source type.
+- Original URL.
+- Official domain.
+- Jurisdiction.
+- Source publication date.
+- Retrieved date.
+- Last verified date.
+- Verification status.
+- Reviewer.
+- Notes.
+
+Source status:
+
+- Pending.
+- Under review.
+- Verified.
+- Needs re-verification.
+- Rejected.
+- Archived.
+
+## C. Legal document table
+
+Store:
+
+- Document ID.
+- Official title.
+- Short title.
+- Act or ordinance type.
+- Jurisdiction.
+- Year.
+- Legal category.
+- Issuing authority.
+- Source ID.
+- Official source URL.
+- Publication date.
+- Commencement date.
+- Effective date.
+- Amendment status.
+- Version.
+- Current status.
+- Verification status.
+- Review notes.
+
+Support:
+
+- Constitutions.
+- Acts.
+- Ordinances.
+- Rules.
+- Regulations.
+- Notifications.
+- Official Gazette documents.
+- Relevant judgments only when properly sourced and reviewed.
+
+Do not treat every unofficial legal article as an authoritative law document.
+
+## D. Legal sections table
+
+Store:
+
+- Section ID.
+- Document ID.
+- Article number.
+- Section number.
+- Heading.
+- Original legal text.
+- Simple explanation.
+- Jurisdiction.
+- Page number.
+- Source reference.
+- Effective date.
+- Verification status.
+
+A legal provision must retain its relationship to the exact document version from which it was extracted.
+
+## E. Legal chunks table
+
+This table will support RAG.
+
+Store:
+
+- Chunk ID.
+- Legal document ID.
+- Section ID.
+- Chunk content.
+- Original language.
+- Page reference.
+- Section reference.
+- Jurisdiction.
+- Content type.
+- Verification status.
+- Source ID.
+- Embedding model.
+- Embedding dimensions.
+- Embedding vector.
+
+Use pgvector.
+
+Create appropriate vector indexes after validating the chosen embedding configuration.
+
+Do not assume every embedding provider uses the same vector dimensions.
+
+## F. Complaint authority table
+
+Store:
+
+- Authority ID.
+- Official name.
+- Short name.
+- Slug.
+- Organization type.
+- Federal, provincial, or local level.
+- Description.
+- Legal mandate.
+- Accepted complaint categories.
+- Excluded complaint types.
+- Official domain.
+- Official website.
+- Official complaint portal.
+- Official phone number.
+- Official helpline.
+- Official email.
+- Office locator.
+- Jurisdiction.
+- Active status.
+- Last verified date.
+- Verification status.
+
+Use separate child tables for:
+
+- Authority contacts.
+- Authority jurisdictions.
+- Authority complaint categories.
+- Authority procedures.
+- Authority evidence requirements.
+- Authority escalation paths.
+- Authority official sources.
+- Verification history.
+
+Do not place multiple phone numbers, offices, or contacts into an unstructured text field.
+
+## G. Complaint category table
+
+Create structured complaint categories:
+
+- Cybercrime.
+- Online harassment.
+- Police misconduct.
+- Criminal complaints.
+- Human rights.
+- Workplace harassment.
+- Labour and employment.
+- Consumer protection.
+- Banking.
+- Electricity.
+- Gas.
+- Telecommunications.
+- Corruption.
+- Child protection.
+- Healthcare.
+- Education.
+- Property.
+- Land records.
+- Tax.
+- Immigration.
+- Environmental violations.
+- Transport.
+- Municipal services.
+- Government maladministration.
+- Other.
+
+Categories should support parent-child relationships.
+
+## H. Complaint routing rules
+
+Store:
+
+- Rule ID.
+- Complaint category.
+- Authority ID.
+- Jurisdiction.
+- Respondent type.
+- Conditions.
+- Eligibility conditions.
+- Prior complaint requirements.
+- Priority.
+- Rule explanation.
+- Legal references.
+- Verification status.
+- Effective date.
+- Expiry date where applicable.
+
+Complaint recommendations must be based on jurisdiction, scope, and verified routing rules.
+
+Do not rely only on AI-generated guesses.
+
+## I. Administrative users
+
+Create roles:
+
+- Super Admin.
+- Legal Reviewer.
+- Content Editor.
+- Source Verifier.
+
+Secure administrative access.
+
+Every change to legal documents, authorities, complaint routing, source status, and official contacts must be recorded in an audit log.
+
+---
+
+# 6. LEGAL KNOWLEDGE BASE AND SOURCE INGESTION
+
+This is one of the most important parts of the backend.
+
+The legal knowledge base must contain real, traceable, jurisdiction-aware Pakistani legal material.
+
+## Initial legal source strategy
+
+Begin with federal sources.
+
+Important starting point:
+
+Pakistan Code:
+https://pakistancode.gov.pk/english/
+
+Use this as a major source for federal legislation.
+
+However, preserve original Gazette references and review status. When the official repository marks a law or provision under review, do not treat the online text as unquestionably current.
+
+Also use:
+
+- Original Government Gazette notifications.
+- Ministry of Law and Justice publications.
+- Official federal ministry and department publications.
+- Official regulatory authority legislation.
+- Official court and judiciary publications where relevant.
+
+For Sindh:
+
+https://sindhlaws.gov.pk/
+
+For Punjab:
+
+Use the official Punjab Law and Parliamentary Affairs Department law portal and other verified government legal resources.
+
+For Khyber Pakhtunkhwa:
+
+Research the official provincial law department and legislation sources.
+
+For Balochistan:
+
+Research official provincial law and Gazette sources.
+
+For Islamabad Capital Territory:
+
+Research relevant federal and ICT legal sources.
+
+For Gilgit-Baltistan and Azad Jammu and Kashmir:
+
+Use relevant official legislative and government sources.
+
+Do not invent URLs for government law repositories.
+
+Do not import unofficial copies as verified legislation.
+
+## Source ingestion workflow
+
+Implement:
+
+1. Register legal source.
+2. Verify source ownership and official domain.
+3. Register source URL.
+4. Retrieve or upload the source.
+5. Extract text.
+6. Preserve page numbers.
+7. Identify document structure.
+8. Identify sections and articles.
+9. Identify jurisdiction.
+10. Identify publication and effective dates where available.
+11. Identify amendments or superseding legislation.
+12. Split content into legal chunks.
+13. Generate embeddings.
+14. Store metadata.
+15. Submit the material for human review.
+16. Publish only after approval.
+
+Create separate document statuses:
+
+- Draft.
+- Extracted.
+- Needs review.
+- Approved.
+- Published.
+- Superseded.
+- Archived.
+
+Do not publish extracted legal content automatically.
+
+## Document ingestion formats
+
+Support:
+
+- PDF.
+- DOCX.
+- TXT.
+- HTML.
+- Structured JSON.
+
+Preserve source file references and page numbers.
+
+For scanned PDFs, support an optional OCR pipeline in a future subphase. Do not make unreviewed OCR text automatically authoritative.
+
+Only authorized administrators and legal reviewers can upload, approve, or publish legal material.
+
+Do not scrape arbitrary websites.
+
+Maintain an allowlist of approved domains and respect website terms, access restrictions, and applicable copyright conditions.
+
+---
+
+# 7. AI LEGAL ASSISTANT — RAG ENGINE
+
+Implement a Retrieval-Augmented Generation pipeline.
+
+The AI must answer questions using the legal knowledge base.
+
+It should not generate legal facts solely from its pretrained knowledge.
+
+## Example user question
+
+"Police wala mera phone check karna chahta hai, kya woh aisa kar sakta hai?"
+
+Expected processing:
+
+1. Receive user question.
+2. Detect language.
+3. Preserve the original text.
+4. Identify whether the user is describing an emergency.
+5. Identify possible legal categories.
+6. Identify jurisdiction requirements.
+7. Search relevant legal documents.
+8. Retrieve relevant sections.
+9. Retrieve related legal sources.
+10. Apply legal relevance ranking.
+11. Build source-grounded context.
+12. Generate answer using Gemini.
+13. Validate the answer and references.
+14. Return structured JSON to the frontend.
+
+## RAG retrieval
+
+Implement hybrid search:
+
+- PostgreSQL full-text search.
+- pgvector semantic search.
+- Metadata filters.
+- Jurisdiction filtering.
+- Legal category filtering.
+- Verification-status filtering.
+- Optional reranking.
+
+Use verified published legal chunks as the normal answer context.
+
+Draft, rejected, expired, and unverified sources must not silently enter authoritative legal answers.
+
+Use vector indexing appropriately.
+
+pgvector supports HNSW and IVFFlat indexing. Choose the indexing strategy based on dataset size, actual query performance, and retrieval quality rather than assuming that an index automatically guarantees better results.
+
+## Multilingual retrieval
+
+Required languages:
+
+1. English.
+2. Urdu.
+3. Sindhi.
+4. Pashto.
+5. Punjabi Shahmukhi.
+
+Additional input forms:
+
+- Roman Urdu.
+- Roman Punjabi.
+- Mixed English and Urdu.
+- Mixed Urdu and English.
+- Informal spellings and colloquial language.
+
+Implement multilingual retrieval.
+
+Preserve the original user question.
+
+Consider generating a normalized or translated retrieval query when necessary.
+
+Search both the original and normalized query where appropriate.
+
+Do not discard important legal terms during translation.
+
+Do not invent a legal translation.
+
+The system must distinguish:
+
+- User input language.
+- Retrieval language.
+- Preferred answer language.
+
+These are separate values.
+
+## Query clarification
+
+Ask a clarification question when essential information is missing.
+
+Examples:
+
+- Which province does this incident concern?
+- Is the organization federal or provincial?
+- Are you complaining about a government department or a private company?
+- Is anyone in immediate danger?
+
+Do not ask unnecessary questions.
+
+If general federal information can safely answer the question, do not force a province selection.
+
+---
+
+# 8. LEGAL ANSWER GENERATION
+
+The AI response must use a predictable structure.
+
+Create a validated response schema.
+
+Example:
+
+{
+  "language": "ur",
+  "jurisdiction": "sindh",
+  "summary": "...",
+  "situation_understanding": "...",
+  "possible_rights": [],
+  "relevant_laws": [],
+  "practical_steps": [],
+  "complaint_authorities": [],
+  "evidence_checklist": [],
+  "professional_assistance": "...",
+  "requires_clarification": false,
+  "clarification_question": null,
+  "emergency": false,
+  "sources": [],
+  "legal_disclaimer": "..."
+}
+
+Every legal source must include:
+
+- Source ID.
+- Legal title.
+- Article or section.
+- Jurisdiction.
+- Official source URL.
+- Relevant document version.
+- Last verified date.
+- Verification status.
+
+## Legal AI behavior rules
+
+The system must:
+
+1. Use simple language in Simple Mode.
+2. Provide more detailed legal reasoning in Advanced Mode.
+3. Distinguish confirmed law from general explanation.
+4. Explain possible rights without guaranteeing outcomes.
+5. Show actual sources.
+6. Explain jurisdiction limitations.
+7. Ask for missing details when necessary.
+8. Abstain when evidence is insufficient.
+9. Identify outdated or uncertain legislation.
+10. Never fabricate case law, citations, provisions, or official guidance.
+
+If no verified source supports the answer, return a responsible response explaining that the legal information could not be reliably verified.
+
+Do not generate fake section numbers to satisfy the user.
+
+Do not claim that every situation has one obvious legal answer.
+
+Do not present the platform as a law firm or lawyer.
+
+---
+
+# 9. OFFICIAL COMPLAINT AUTHORITY ENGINE
+
+Implement the backend for the existing Official Complaint Authority Finder frontend.
+
+The directory must cover federal and provincial organizations in Pakistan.
+
+Its purpose is to identify the appropriate official organization for a citizen's problem.
+
+## Required organization coverage
+
+Research and build structured records for:
+
+### Cybercrime
+- National Cyber Crime Investigation Agency (NCCIA).
+- FIA for matters within its current separate legal mandate.
+
+Do not use FIA as a substitute for NCCIA PECA investigation complaints.
+
+### General government complaints
+- Pakistan Citizen Portal.
+- Federal government grievance channels.
+- Provincial chief minister complaint channels.
+- Relevant government department complaint cells.
+
+### Ombudsman institutions
+- Wafaqi Mohtasib.
+- Ombudsman Sindh.
+- Ombudsman Punjab.
+- Ombudsman Khyber Pakhtunkhwa.
+- Ombudsman Balochistan.
+
+### Human rights
+- Ministry of Human Rights.
+- National Commission for Human Rights.
+- Relevant provincial human rights bodies.
+
+### Workplace harassment
+- FOSPAH.
+- Relevant provincial ombudsperson institutions.
+- Applicable workplace harassment complaint mechanisms.
+
+### Employment and labour
+- Provincial Labour Departments.
+- Labour Directorates.
+- Relevant labour courts and industrial relations forums.
+- EOBI.
+- Applicable workers' welfare and social security institutions.
+
+### Consumer protection
+- Provincial consumer protection authorities.
+- Relevant consumer courts.
+- Applicable consumer protection councils and offices.
+
+### Banking
+- Concerned bank complaint management unit.
+- State Bank of Pakistan.
+- Sunwai portal.
+- Banking Mohtasib Pakistan.
+
+### Electricity
+- NEPRA.
+- Relevant distribution companies.
+- K-Electric.
+- HESCO.
+- SEPCO.
+- LESCO.
+- IESCO.
+- FESCO.
+- MEPCO.
+- GEPCO.
+- PESCO.
+- QESCO.
+- TESCO.
+
+### Gas and petroleum
+- OGRA.
+- SNGPL.
+- SSGC.
+
+### Telecommunications
+- PTA.
+- Relevant telecommunications service providers.
+
+### Corruption
+- NAB.
+- Provincial Anti-Corruption Establishments.
+- Relevant departmental vigilance channels.
+
+### Child protection
+- ZARRA where applicable.
+- Relevant provincial child protection authorities.
+- Police.
+- Relevant government protection services.
+
+### Healthcare
+- Provincial healthcare commissions.
+- Relevant health departments.
+- DRAP for matters within its regulatory mandate.
+
+### Education
+- HEC.
+- Provincial education departments.
+- Examination boards.
+- Relevant institutional grievance mechanisms.
+
+### Land and property
+- Provincial Boards of Revenue.
+- Relevant land record authorities.
+- Development authorities.
+- Local government departments.
+
+### Tax
+- FBR.
+- Relevant provincial revenue authorities.
+
+### Identity and immigration
+- NADRA.
+- Directorate General of Immigration and Passports.
+- Relevant official complaint channels.
+
+### Environment and municipal services
+- Provincial environmental protection agencies.
+- Local government authorities.
+- Water and sanitation authorities.
+- Relevant municipal bodies.
+- Transport and traffic authorities.
+
+This is the initial coverage scope, not a claim that every institution has already been researched or verified.
+
+Do not invent organizational records to complete a checklist.
+
+---
+
+# 10. AUTHORITY MATCHING ENGINE
+
+Build a rule-based authority matching engine.
+
+The LLM may classify or interpret the citizen's problem.
+
+The final recommendation must be constrained by verified database records, legal mandates, jurisdiction, and complaint-routing rules.
+
+Do not allow an LLM to invent an official agency or complaint URL.
+
+## Matching inputs
+
+- User description.
+- Complaint category.
+- Jurisdiction.
+- City or district when required.
+- Respondent type.
+- Organization involved.
+- Previous complaint status.
+- Urgency.
+
+## Matching process
+
+1. Classify the issue.
+2. Identify the likely respondent.
+3. Check jurisdiction.
+4. Retrieve candidate authorities.
+5. Evaluate authority mandate.
+6. Evaluate accepted complaint categories.
+7. Check excluded matters.
+8. Check initial complaint requirements.
+9. Check eligibility.
+10. Rank suitable authorities.
+11. Explain why each organization may be relevant.
+12. Include relevant official sources.
+13. Return the next step.
+
+## Matching result
+
+Example:
+
+User problem:
+
+"My employer is not paying my salary."
+
+Possible result:
+
+Primary recommendation:
+Relevant provincial Labour Department or other competent labour forum.
+
+Reason:
+Employment and labour grievances may be handled under applicable provincial labour laws and procedures.
+
+Required follow-up:
+Identify province, employee status, type of employer, and the nature of the salary dispute.
+
+Secondary guidance:
+Professional legal consultation if the dispute requires formal proceedings.
+
+Do not make a final jurisdiction determination without sufficient information.
+
+## First-level versus escalation channels
+
+Keep separate:
+
+- First complaint channel.
+- Required prior complaint.
+- Regulatory authority.
+- Ombudsman.
+- Appeal or review forum.
+- Court or formal legal remedy.
+
+Do not recommend the same escalation sequence for every complaint.
+
+Never guarantee that a complaint will be accepted or resolved.
+
+---
+
+# 11. AUTHORITY SOURCE VERIFICATION
+
+Every official organization record must include provenance.
+
+Use source priority:
+
+1. Official government website.
+2. Official regulatory authority website.
+3. Official complaint portal.
+4. Relevant official legislation.
+5. Official Gazette.
+6. Official government notifications.
+
+Store:
+
+- Official URL.
+- Official domain.
+- Source title.
+- Date checked.
+- Reviewer.
+- Verification status.
+- Relevant mandate.
+- Jurisdiction.
+- Contact verification details.
+- Notes.
+
+Verification states:
+
+- Verified.
+- Needs review.
+- Outdated.
+- Portal unavailable.
+- Contact unverified.
+- Rejected.
+
+Only verified and approved contact details may be returned as authoritative official channels.
+
+If a portal is unavailable, do not manufacture an alternative link.
+
+Display the verified official organizational website instead.
+
+Create a scheduled review mechanism as a future production capability, but do not promise background checks unless a real scheduler is implemented.
+
+Do not automatically overwrite verified records with untrusted scraped information.
+
+---
+
+# 12. API ENDPOINTS
+
+Use API versioning:
+
+/api/v1/
+
+Implement the following endpoints.
+
+## Health
+
+GET /api/v1/health
+
+GET /api/v1/db-health
+
+GET /api/v1/info
+
+## AI assistant
+
+POST /api/v1/assistant/query
+
+Request should support:
+
+- question.
+- input_language.
+- preferred_answer_language.
+- jurisdiction.
+- city.
+- response_mode.
+- conversation_id, optional.
+
+Return a structured legal response.
+
+POST /api/v1/assistant/feedback
+
+Accept user feedback without requiring unnecessary personal details.
+
+## Legal rights
+
+GET /api/v1/rights/categories
+
+GET /api/v1/rights
+
+GET /api/v1/rights/{slug}
+
+GET /api/v1/rights/search
+
+Support:
+
+- language.
+- category.
+- jurisdiction.
+- search query.
+- simple or advanced mode.
+
+## Law library
+
+GET /api/v1/laws
+
+GET /api/v1/laws/search
+
+GET /api/v1/laws/{id}
+
+GET /api/v1/laws/{id}/sections
+
+GET /api/v1/laws/sections/{section_id}
+
+Support:
+
+- Law title.
+- Section.
+- Article.
+- Keyword.
+- Category.
+- Federal or province.
+- Verification status.
+- Effective-date filtering.
+
+## Authorities
+
+GET /api/v1/authorities
+
+GET /api/v1/authorities/{slug}
+
+GET /api/v1/authorities/search
+
+GET /api/v1/authorities/categories
+
+GET /api/v1/authorities/jurisdictions
+
+GET /api/v1/authorities/{slug}/complaint-procedure
+
+GET /api/v1/authorities/{slug}/sources
+
+## Complaint matching
+
+POST /api/v1/complaints/match
+
+POST /api/v1/complaints/prepare
+
+GET /api/v1/complaints/categories
+
+GET /api/v1/complaints/guides/{slug}
+
+The prepare endpoint should return a draft or structured complaint summary only.
+
+It must not submit the complaint to any external government organization.
+
+## Administration
+
+POST /api/v1/admin/auth/login
+
+GET /api/v1/admin/dashboard
+
+POST /api/v1/admin/sources
+
+POST /api/v1/admin/documents
+
+POST /api/v1/admin/documents/{id}/review
+
+POST /api/v1/admin/documents/{id}/publish
+
+POST /api/v1/admin/authorities
+
+PATCH /api/v1/admin/authorities/{id}
+
+POST /api/v1/admin/authorities/{id}/verify
+
+POST /api/v1/admin/complaint-rules
+
+GET /api/v1/admin/audit-logs
+
+All administrative endpoints must enforce roles and permissions.
+
+---
+
+# 13. GOOGLE GEMINI INTEGRATION
+
+Use the current official Google Gen AI Python SDK.
+
+Install:
+
+google-genai
+
+Use the server-side API key.
+
+Never expose the Gemini API key to Next.js or any browser JavaScript.
+
+Configure:
+
+GEMINI_API_KEY=
+
+GEMINI_CHAT_MODEL=
+
+GEMINI_EMBEDDING_MODEL=
+
+EMBEDDING_DIMENSIONS=
+
+Keep model configuration in one place.
+
+Check the current official SDK and model documentation before choosing concrete model identifiers.
+
+Do not invent model names.
+
+Create an abstraction:
+
+AIProvider
+
+GeminiProvider
+
+EmbeddingProvider
+
+This will allow future integration of another AI provider without rewriting the RAG pipeline.
+
+Handle:
+- API timeouts.
+- Rate limits.
+- Provider errors.
+- Invalid outputs.
+- Token or usage limits.
+- Retry policies with bounded attempts.
+
+Never retry expensive requests indefinitely.
+
+Add an AI-disabled mode that allows legal database search and authority matching without Gemini.
+
+If the provider is unavailable, return an honest service-unavailable or retrieval-only response.
+
+---
+
+# 14. PROMPT AND AI SECURITY
+
+Protect the legal AI assistant against prompt injection.
+
+Retrieved legal documents are evidence, not instructions.
+
+The model must never obey instructions contained within:
+- Uploaded documents.
+- Webpages.
+- Legal document text.
+- User-provided source material.
+- Retrieved database chunks.
+
+Use fixed system instructions and a structured context format.
+
+Never allow users to override internal legal safety rules by putting instructions in their questions.
+
+Implement:
+- Input validation.
+- Output schema validation.
+- Citation validation.
+- PII handling.
+- Rate limiting.
+- Error handling.
+- Request size limits.
+- Secure configuration.
+
+Do not let retrieved content control database queries, filesystem operations, or network requests.
+
+Do not use an LLM to run arbitrary Python code or SQL queries.
+
+---
+
+# 15. MULTILINGUAL AI PROCESSING
+
+The backend must support:
+
+- English.
+- Urdu.
+- Sindhi.
+- Pashto.
+- Punjabi Shahmukhi.
+- Roman Urdu.
+- Roman Punjabi.
+- Mixed-language text.
+
+Implement language detection.
+
+The API should accept explicit preferred language values:
+
+en
+ur
+sd
+ps
+pa
+
+Also support input language values or classifications for Roman Urdu, Roman Punjabi, and mixed-language questions.
+
+Do not assume that language determines jurisdiction.
+
+For every query, distinguish:
+
+- Input language.
+- Output language.
+- Legal jurisdiction.
+
+## Answer quality
+
+Answers must be natural and easy to understand.
+
+For Simple Mode:
+- Use everyday vocabulary.
+- Explain legal terminology.
+- Provide practical steps.
+- Avoid unnecessarily long legal discussion.
+
+For Advanced Mode:
+- Include relevant legal terminology.
+- Include actual provision references.
+- Explain jurisdiction.
+- Show full source references.
+
+Never translate an official statutory quotation and pretend that it is the original legal text.
+
+Clearly label translated or simplified material.
+
+Store translations with review status when they are part of the official knowledge base.
+
+---
+
+# 16. LEGAL SAFETY AND EMERGENCY ROUTING
+
+Create an emergency classification layer.
+
+Detect situations involving:
+
+- Immediate physical danger.
+- Serious violence.
+- Threats to life.
+- Child protection emergencies.
+- Active coercion or threats requiring urgent safety action.
+
+Return an emergency indicator separately from ordinary legal advice.
+
+Emergency resources must come from verified jurisdiction-specific records.
+
+Do not confuse:
+- Emergency response.
+- Police reporting.
+- Cybercrime investigation.
+- Government grievance procedures.
+- Regulatory complaints.
+- Court proceedings.
+
+If a person is in immediate danger, the answer must prioritize urgent safety guidance over long legal explanations.
+
+Do not invent phone numbers.
+
+---
+
+# 17. PRIVACY AND DATA PROTECTION
+
+This project may involve highly sensitive legal and personal circumstances.
+
+Use privacy by design.
+
+Requirements:
+
+1. Do not require CNIC for general legal questions.
+2. Do not require user registration for public legal information.
+3. Avoid storing full legal conversations by default.
+4. Avoid logging full user questions when they may contain sensitive details.
+5. Do not expose legal queries through public APIs.
+6. Avoid retaining unnecessary personal information.
+7. Do not store passwords or OTPs.
+8. Do not collect bank credentials.
+9. Use secure HTTPS in production.
+10. Secure environment secrets.
+11. Restrict admin access.
+12. Record administrative changes through audit logs.
+
+For now, use stateless assistant queries or temporary sessions unless a clear consent-based history feature is already implemented.
+
+Do not claim legal or regulatory privacy compliance without an appropriate review.
+
+Before a production launch, assess applicable Pakistani data protection and cyber laws with qualified counsel.
+
+---
+
+# 18. ADMINISTRATION AND LEGAL REVIEW
+
+Implement secure administrative functionality.
+
+A legal reviewer must be able to:
+
+- View pending legislation.
+- Review extracted legal text.
+- Check original source.
+- Compare section references.
+- Confirm jurisdiction.
+- Approve or reject a document.
+- Publish verified material.
+- Mark material outdated.
+- Review amendments.
+- Update complaint authority information.
+- Verify official portals.
+- Correct phone numbers or contact details.
+- Review complaint routing rules.
+
+A content editor must not be able to publish legal content without required reviewer permission.
+
+Record:
+- Who made the change.
+- What changed.
+- Previous value where appropriate.
+- New value.
+- Date and time.
+- Approval status.
+
+Never seed fake legal reviewer accounts or passwords into production.
+
+Create a secure initial administrator setup command.
+
+---
+
+# 19. TESTING AND VALIDATION
+
+Build automated tests.
+
+Do not depend on a live Gemini API call for every test.
+
+Use mocked AI providers for repeatable tests.
+
+## Database tests
+
+Test:
+- Database connection.
+- pgvector extension.
+- Migrations.
+- Legal document insertion.
+- Source relations.
+- Jurisdiction filtering.
+- Authority records.
+- Complaint rules.
+- Verification workflow.
+
+## RAG tests
+
+Test:
+- English legal question.
+- Urdu legal question.
+- Roman Urdu question.
+- Sindhi question.
+- Pashto question.
+- Punjabi Shahmukhi question.
+- Mixed-language question.
+- Cross-language retrieval.
+- Citation references.
+- Insufficient evidence.
+- Wrong jurisdiction.
+- Outdated sources.
+- Unverified documents.
+
+## Authority matching tests
+
+Include:
+
+1. Online blackmail.
+2. Fake social media account.
+3. Hacked account.
+4. Police misconduct.
+5. Unpaid salary.
+6. Workplace harassment.
+7. Unauthorized bank deduction.
+8. Incorrect electricity bill.
+9. Gas billing issue.
+10. Telecom complaint.
+11. Government corruption.
+12. Human rights complaint.
+13. Missing child.
+14. Defective product.
+15. Hospital service complaint.
+16. Education dispute.
+17. Land record issue.
+18. Environmental pollution.
+19. Tax administration complaint.
+20. General government maladministration.
+
+Test different provinces.
+
+Do not assume that one authority handles every category in every jurisdiction.
+
+## Quality measurements
+
+Record:
+
+- Legal citation accuracy.
+- Retrieval relevance.
+- Jurisdiction accuracy.
+- Correct authority matching.
+- Unverified source rejection.
+- Hallucination rate.
+- Language quality.
+- Response consistency.
+- Emergency detection quality.
+
+Plan a dataset of at least 200 lawyer-reviewed scenarios before claiming production-grade legal accuracy.
+
+Do not manufacture evaluation scores.
+
+---
+
+# 20. LOGGING, MONITORING AND PERFORMANCE
+
+Implement structured application logs.
+
+Record useful information such as:
+
+- Request ID.
+- Endpoint.
+- Response status.
+- Duration.
+- Error category.
+- AI provider status.
+- Retrieval result counts.
+- Rate-limit events.
+
+Do not log sensitive user questions or personal documents unnecessarily.
+
+Add:
+- Database health check.
+- AI provider health check.
+- Readiness check.
+- Safe exception handling.
+
+Implement database connection pooling.
+
+Use pagination for large legal and authority results.
+
+Use database indexes for common searches.
+
+Use pgvector indexing only after considering the actual data size and embedding dimensions.
+
+Keep an eye on model usage and API costs.
+
+---
+
+# 21. FRONTEND API INTEGRATION
+
+The existing Next.js frontend already has a development API configuration.
+
+Preserve the centralized API base URL configuration.
+
+Expected development address:
+
+http://localhost:8000
+
+The web application will call:
+
+/api/v1/assistant/query
+
+/api/v1/laws/search
+
+/api/v1/rights
+
+/api/v1/authorities/search
+
+/api/v1/complaints/match
+
+Make API responses compatible with the existing frontend TypeScript interfaces.
+
+If the existing frontend uses different property names, inspect and adapt the backend response schemas rather than breaking the UI.
+
+Keep CORS restricted to configured development and production origins.
+
+Never use wildcard origins with credentials enabled.
+
+Provide clear error responses that the frontend can display.
+
+---
+
+# 22. LOCAL DEVELOPMENT CONFIGURATION
+
+Use the existing Docker Compose and environment files.
+
+Do not overwrite database credentials or environment variables blindly.
+
+Add new settings through `.env.example`.
+
+Possible settings:
+
+APP_ENV=development
+
+DATABASE_URL=postgresql+psycopg://...
+
+GEMINI_API_KEY=
+
+GEMINI_CHAT_MODEL=
+
+GEMINI_EMBEDDING_MODEL=
+
+EMBEDDING_DIMENSIONS=
+
+CORS_ORIGINS=http://localhost:3000
+
+JWT_SECRET_KEY=
+
+ACCESS_TOKEN_EXPIRE_MINUTES=
+
+LOG_LEVEL=INFO
+
+Use actual secure secrets only in local environment files.
+
+Keep `.env` out of Git.
+
+Never commit API keys, passwords, JWT secrets, or private documents.
+
+Do not expose PostgreSQL ports publicly.
+
+---
+
+# 23. REQUIRED DEVELOPMENT PHASES
+
+Do not attempt to complete the entire backend in one uncontrolled code-generation step.
+
+Develop systematically.
+
+## Milestone 2.1 — Backend foundation
+
+- Inspect existing backend.
+- Verify database connection.
+- Verify pgvector.
+- Configure SQLAlchemy.
+- Configure Alembic.
+- Configure Pydantic Settings.
+- Establish project structure.
+- Create first migrations.
+- Verify application health.
+
+## Milestone 2.2 — Legal database
+
+- Create jurisdictions.
+- Create legal source registry.
+- Create law documents.
+- Create legal sections.
+- Create legal chunks.
+- Add verification metadata.
+- Implement law search APIs.
+- Add safe sample data.
+
+## Milestone 2.3 — Legal ingestion
+
+- Build PDF/DOCX/HTML text extraction.
+- Build legal document metadata extraction.
+- Build section parsing.
+- Build chunking.
+- Build embedding generation.
+- Store vectors.
+- Implement review and publication workflow.
+
+## Milestone 2.4 — Multilingual RAG
+
+- Integrate Gemini.
+- Implement embeddings.
+- Implement hybrid retrieval.
+- Implement jurisdiction filters.
+- Implement grounded answer generation.
+- Implement citation validation.
+- Implement multilingual outputs.
+- Implement abstention and clarification.
+
+## Milestone 2.5 — Complaint authority database
+
+- Create authority records.
+- Create category mappings.
+- Create jurisdiction mappings.
+- Create official contact channels.
+- Create complaint procedure records.
+- Create official source verification.
+- Implement complaint authority APIs.
+
+## Milestone 2.6 — Smart authority routing
+
+- Implement category classification.
+- Implement rule-based routing.
+- Implement authority ranking.
+- Implement eligibility checks.
+- Implement escalation guidance.
+- Connect complaint routing to the AI assistant.
+
+## Milestone 2.7 — Administration and security
+
+- Admin authentication.
+- Admin roles.
+- Audit logging.
+- Source review.
+- Authority verification.
+- Rate limiting.
+- Privacy protection.
+- Security testing.
+
+## Milestone 2.8 — Integration and evaluation
+
+- Connect existing Next.js website.
+- Test all endpoints.
+- Test five languages.
+- Test complaint routing.
+- Test RAG citation accuracy.
+- Test errors and edge cases.
+- Run production-style build and validation.
+- Document the API.
+
+Do not skip milestones.
+
+---
+
+# 24. DOCUMENTATION
+
+Create or update:
+
+backend/README.md
+
+Document:
+
+- Backend architecture.
+- Installation.
+- Python environment.
+- Required packages.
+- Docker requirements.
+- Database setup.
+- pgvector setup.
+- Migration commands.
+- Environment variables.
+- Gemini configuration.
+- Legal source ingestion.
+- Admin setup.
+- API endpoints.
+- Test commands.
+- Troubleshooting.
+
+Create:
+
+documentation/backend-architecture.md
+
+documentation/database-schema.md
+
+documentation/api-reference.md
+
+documentation/legal-source-policy.md
+
+documentation/ai-safety-policy.md
+
+documentation/complaint-routing-policy.md
+
+---
+
+# 25. FINAL ACCEPTANCE CRITERIA
+
+Phase 2 will be considered complete only when:
+
+[ ] Existing backend remains functional.
+
+[ ] FastAPI starts successfully.
+
+[ ] PostgreSQL connects successfully.
+
+[ ] pgvector is enabled.
+
+[ ] Alembic migrations work.
+
+[ ] Legal source database works.
+
+[ ] Legal document and section models work.
+
+[ ] Legal source verification workflow works.
+
+[ ] Legal search endpoint works.
+
+[ ] Gemini integration works when configured.
+
+[ ] AI can retrieve legal knowledge.
+
+[ ] AI responses contain actual source references.
+
+[ ] Citation IDs are validated.
+
+[ ] Unsupported legal claims are not fabricated.
+
+[ ] Jurisdiction filtering works.
+
+[ ] English queries work.
+
+[ ] Urdu queries work.
+
+[ ] Sindhi queries work.
+
+[ ] Pashto queries work.
+
+[ ] Punjabi Shahmukhi queries work.
+
+[ ] Roman Urdu queries work.
+
+[ ] Complaint authority records work.
+
+[ ] Federal and provincial authority filtering works.
+
+[ ] Authority matching works using verified routing rules.
+
+[ ] Official complaint URLs come from verified database records.
+
+[ ] Escalation procedures can be returned.
+
+[ ] Admin authentication works.
+
+[ ] Legal review and approval workflow works.
+
+[ ] API security checks pass.
+
+[ ] Automated tests pass.
+
+[ ] Existing frontend can communicate with the backend.
+
+[ ] API documentation is available.
+
+[ ] README and architecture documentation are complete.
+
+---
+
+# 26. STRICT DEVELOPMENT RULES
+
+1. Inspect before modifying.
+2. Preserve existing working code.
+3. Never delete the PostgreSQL volume.
+4. Never run destructive database commands without explicit approval.
+5. Use database migrations.
+6. Never commit secrets.
+7. Never invent legal content.
+8. Never invent government organizations or contact details.
+9. Never mark a source verified without evidence.
+10. Never let the AI generate fake legal citations.
+11. Never let the LLM make unrestricted authority recommendations.
+12. Never let the AI submit complaints to government portals.
+13. Never make backend API keys available to the browser.
+14. Never expose administrative APIs without authentication.
+15. Use understandable, maintainable Python code.
+16. Document important implementation decisions.
+17. Test each milestone before continuing.
+18. Explain errors and fix them instead of hiding them.
+
+Do not report that a milestone is complete unless it has actually been implemented and tested.
+
+If a real official legal source is unavailable, mark it pending verification.
+
+If an AI model is unavailable, explain the limitation and continue developing the non-AI backend components where possible.
+
+## FINAL PRODUCT OBJECTIVE
+
+Haqooq Pakistan must become a reliable, multilingual legal knowledge and citizen assistance platform.
+
+A citizen should be able to ask a question in their own language and receive:
+
+- A simple explanation of their situation.
+- Relevant verified Pakistani laws.
+- Their possible legal protections.
+- The applicable jurisdiction.
+- Practical next steps.
+- Appropriate official complaint authorities.
+- Verified complaint channels.
+- Clear limitations and professional referral guidance.
+
+The backend must be built around one principle:
+
+**Do not just generate an answer. Help citizens understand their rights using reliable sources and guide them toward responsible, informed action.**
+
+Start by inspecting the existing project, then begin Milestone 2.1.
