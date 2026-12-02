@@ -85,12 +85,12 @@ export function DocumentsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 lg:py-12 space-y-6">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 lg:py-12 space-y-6">
       <div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-main)] text-balance">
+        <h1 className="font-display text-[1.65rem] sm:text-4xl font-bold text-[var(--text-main)] text-balance leading-tight">
           {dict.documents.title}
         </h1>
-        <p className="mt-2 text-base text-[var(--text-secondary)] max-w-2xl">
+        <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
           {dict.documents.subtitle}
         </p>
       </div>
@@ -115,7 +115,7 @@ export function DocumentsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Input Controls */}
-        <div className="lg:col-span-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 space-y-4 min-w-0">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label htmlFor="doc-type-select" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
@@ -125,7 +125,7 @@ export function DocumentsPage() {
                 id="doc-type-select"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value as DocumentAssistanceType)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-sm text-[var(--text-main)]"
               >
                 {docTypes.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -143,7 +143,7 @@ export function DocumentsPage() {
                 id="doc-lang-select"
                 value={answerLanguage}
                 onChange={(e) => setAnswerLanguage(e.target.value as AnswerLanguage)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-sm text-[var(--text-main)]"
               >
                 {ANSWER_LANGUAGE_OPTIONS.map((opt) => (
                   <option key={opt.code} value={opt.code}>
@@ -164,7 +164,7 @@ export function DocumentsPage() {
               className="hidden"
               id="local-doc-file"
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-[var(--border-hairline)] bg-[var(--bg-main)] p-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-dashed border-[var(--border-hairline)] bg-[var(--bg-main)] p-3.5 sm:p-4">
               <div className="flex items-center gap-2.5 min-w-0">
                 <Upload className="w-4 h-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                 {selectedFile ? (
@@ -172,15 +172,15 @@ export function DocumentsPage() {
                     {selectedFile.name} ({Math.max(1, Math.round(selectedFile.size / 1024))} KB — local only)
                   </span>
                 ) : (
-                  <span className="text-xs text-[var(--text-secondary)]">
+                  <span className="text-xs text-[var(--text-secondary)] wrap-anywhere">
                     {dict.documents.selectFile}
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <label
                   htmlFor="local-doc-file"
-                  className="cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-elevated)]"
+                  className="inline-flex min-h-[42px] sm:min-h-0 items-center justify-center cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-elevated)]"
                 >
                   Choose File
                 </label>
@@ -188,7 +188,7 @@ export function DocumentsPage() {
                   <button
                     type="button"
                     onClick={removeSelectedFile}
-                    className="inline-flex items-center gap-1 rounded-md border border-red-500/30 px-2.5 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10"
+                    className="inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-1 rounded-md border border-red-500/30 px-2.5 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{dict.documents.removeFile}</span>
@@ -210,7 +210,7 @@ export function DocumentsPage() {
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
               placeholder="Paste non-sensitive clauses, a notice summary, or facts for a draft template..."
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-3.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/70"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-3.5 text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/70"
             />
           </div>
 
@@ -220,11 +220,11 @@ export function DocumentsPage() {
             </p>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col-reverse sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-2.5">
             <button
               type="button"
               onClick={handleClearAll}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-4 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+              className="inline-flex min-h-[44px] sm:min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)]"
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{dict.documents.clearButton}</span>
@@ -233,16 +233,16 @@ export function DocumentsPage() {
               type="button"
               onClick={handleAnalyze}
               disabled={loading}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+              className="inline-flex min-h-[44px] sm:min-h-10 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
             >
-              <FileText className="w-4 h-4" aria-hidden="true" />
+              <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{dict.documents.analyzeButton}</span>
             </button>
           </div>
         </div>
 
         {/* Right: Output Preview */}
-        <div className="lg:col-span-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col justify-between">
+        <div className="lg:col-span-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 flex flex-col justify-between min-w-0">
           {!analysis ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
               <FileText className="w-8 h-8 text-[var(--text-secondary)] mb-3" aria-hidden="true" />
@@ -277,7 +277,7 @@ export function DocumentsPage() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-elevated)] whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[38px] sm:min-h-8 items-center gap-1 rounded-md border border-[var(--border-hairline)] px-3 py-1 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-elevated)] whitespace-nowrap shrink-0"
                   >
                     {copied ? (
                       <>
@@ -294,38 +294,38 @@ export function DocumentsPage() {
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-sm font-semibold text-[var(--text-main)]">Summary</h2>
-                <p dir="auto" className="mt-1 text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p dir="auto" className="mt-1 text-sm text-[var(--text-secondary)] leading-relaxed wrap-anywhere">
                   {analysis.summary}
                 </p>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--text-main)]">Key Points</h3>
-                <ul className="mt-1.5 list-disc ps-5 space-y-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                <ul className="mt-1.5 list-disc ps-5 space-y-1 text-xs sm:text-sm text-[var(--text-secondary)] wrap-anywhere">
                   {analysis.keyPoints.map((kp) => (
                     <li key={kp}>{kp}</li>
                   ))}
                 </ul>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--text-main)]">Clauses to Watch</h3>
-                <ul className="mt-1.5 list-disc ps-5 space-y-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                <ul className="mt-1.5 list-disc ps-5 space-y-1 text-xs sm:text-sm text-[var(--text-secondary)] wrap-anywhere">
                   {analysis.clausesToWatch.map((cw) => (
                     <li key={cw}>{cw}</li>
                   ))}
                 </ul>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--text-main)] mb-1.5">
                   Draft / Guidance Preview
                 </h3>
                 <pre
                   dir="auto"
-                  className="whitespace-pre-wrap rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-4 text-xs sm:text-sm text-[var(--text-main)] font-sans leading-relaxed"
+                  className="max-w-full overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-3.5 sm:p-4 text-xs sm:text-sm text-[var(--text-main)] font-sans leading-relaxed"
                 >
                   {analysis.generatedDraft}
                 </pre>

@@ -31,7 +31,7 @@ export function SourceCitationCard({ source }: SourceCitationCardProps) {
           };
 
   return (
-    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+    <div className="min-w-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1.5">
         <span className={`inline-flex items-center gap-1.5 font-medium ${statusMeta.tone}`}>
           {statusMeta.icon}
@@ -42,12 +42,12 @@ export function SourceCitationCard({ source }: SourceCitationCardProps) {
         </span>
       </div>
 
-      <h4 className="text-sm font-semibold text-[var(--text-main)] leading-snug">
+      <h4 className="text-sm font-semibold text-[var(--text-main)] leading-snug wrap-anywhere">
         {source.title}
       </h4>
 
       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-secondary)]">
-        <span>{source.provisionLabel}</span>
+        <span className="wrap-anywhere">{source.provisionLabel}</span>
         <span aria-hidden="true">·</span>
         <span>{jurisdiction.name[locale]}</span>
         <span aria-hidden="true">·</span>
@@ -60,10 +60,10 @@ export function SourceCitationCard({ source }: SourceCitationCardProps) {
             href={source.officialUrlPlaceholder}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[var(--accent-primary)] hover:underline"
+            className="inline-flex max-w-full items-center gap-1 text-[var(--accent-primary)] hover:underline break-all"
           >
             <span>Official source link</span>
-            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
           </a>
         ) : (
           <span className="text-[var(--text-secondary)] italic">

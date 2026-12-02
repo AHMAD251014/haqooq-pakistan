@@ -41,13 +41,13 @@ export function ComplaintQuestionnaire({
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-2.5">
         {RESPONDENT_OPTIONS.map((opt) => {
           const active = respondentType === opt.id;
           return (
             <label
               key={opt.id}
-              className={`flex items-center gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${
+              className={`flex min-h-[48px] items-center gap-3 rounded-lg border p-3 min-w-0 cursor-pointer transition-colors ${
                 active
                   ? 'border-[var(--accent-primary)] bg-[var(--accent-subtle)]'
                   : 'border-[var(--border-hairline)] bg-[var(--bg-main)] hover:border-[var(--accent-primary)]'
@@ -61,7 +61,7 @@ export function ComplaintQuestionnaire({
                 onChange={() => onSelectRespondent(opt.id)}
                 className="accent-[var(--accent-primary)] shrink-0"
               />
-              <span className="text-xs sm:text-sm font-medium text-[var(--text-main)]">
+              <span className="text-xs sm:text-sm font-medium text-[var(--text-main)] min-w-0 wrap-anywhere">
                 {opt.label[locale]}
               </span>
             </label>

@@ -168,13 +168,13 @@ export function LawLibraryPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 lg:py-12 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10 lg:py-12 space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-main)] text-balance">
+        <div className="min-w-0">
+          <h1 className="font-display text-[1.65rem] sm:text-4xl font-bold text-[var(--text-main)] text-balance leading-tight">
             {copy.headline}
           </h1>
-          <p className="mt-2 text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
             {copy.lead}
           </p>
         </div>
@@ -230,7 +230,7 @@ export function LawLibraryPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={dict.lawLibrary.searchPlaceholder}
               aria-label={dict.lawLibrary.searchPlaceholder}
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] ps-10 pe-3 py-2.5 text-sm text-[var(--text-main)]"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] ps-10 pe-3 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
             />
           </div>
 
@@ -239,7 +239,7 @@ export function LawLibraryPage() {
               aria-label={dict.controls.jurisdiction}
               value={selectedJurisdiction}
               onChange={(e) => setSelectedJurisdiction(e.target.value as JurisdictionId | 'all')}
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-sm text-[var(--text-main)]"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
             >
               <option value="all">{dict.lawLibrary.allJurisdictions}</option>
               {JURISDICTIONS.map((j) => (
@@ -255,7 +255,7 @@ export function LawLibraryPage() {
               aria-label="Legal category"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value as LawCategoryId | 'all')}
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-sm text-[var(--text-main)]"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
             >
               <option value="all">{dict.lawLibrary.allCategories}</option>
               {LAW_CATEGORIES.map((cat) => (
@@ -272,7 +272,7 @@ export function LawLibraryPage() {
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-[40px] sm:min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
               selectedCategory === 'all'
                 ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -287,7 +287,7 @@ export function LawLibraryPage() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`min-h-[40px] sm:min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                   active
                     ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -359,9 +359,9 @@ export function LawLibraryPage() {
             return (
               <article
                 key={doc.id}
-                className="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 hover:border-[var(--accent-primary)] transition-colors"
+                className="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 min-w-0 hover:border-[var(--accent-primary)] transition-colors"
               >
-                <div>
+                <div className="min-w-0">
                   {/* Metadata Line */}
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)] mb-2.5">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -374,7 +374,7 @@ export function LawLibraryPage() {
                       <span className="font-mono-tabular">{doc.year}</span>
                     </div>
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent-primary)]">
-                      <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>
                         {doc.verificationStatus === 'verified_reference'
                           ? copy.verifiedLabel
@@ -389,17 +389,17 @@ export function LawLibraryPage() {
                     onClick={() => openLawModal(doc)}
                     className="text-start w-full focus:outline-none"
                   >
-                    <h2 className="text-lg sm:text-xl font-bold text-[var(--text-main)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
+                    <h2 className="text-lg sm:text-xl font-bold text-[var(--text-main)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug wrap-anywhere">
                       {doc.title}
                     </h2>
                   </button>
 
-                  <p className="mt-1.5 text-xs font-mono-tabular text-[var(--text-secondary)]">
+                  <p className="mt-1.5 text-xs font-mono-tabular text-[var(--text-secondary)] wrap-anywhere">
                     {doc.provisionReference}
                   </p>
 
                   {/* Plain / Advanced Mode Body */}
-                  <p className="mt-4 text-sm text-[var(--text-main)] leading-relaxed">
+                  <p className="mt-4 text-sm text-[var(--text-main)] leading-relaxed wrap-anywhere">
                     {mode === 'simple'
                       ? doc.simpleExplanation[locale]
                       : doc.advancedAnalysis[locale]}
@@ -407,12 +407,12 @@ export function LawLibraryPage() {
 
                   {/* Preview of Real-Life Example */}
                   {exp?.realLifeExamples[0] && (
-                    <div className="mt-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-3.5 space-y-1">
+                    <div className="mt-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-3.5 space-y-1 min-w-0">
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)]">
                         <Briefcase className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{exp.realLifeExamples[0].scenarioTitle}</span>
+                        <span className="wrap-anywhere">{exp.realLifeExamples[0].scenarioTitle}</span>
                       </div>
-                      <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed wrap-anywhere">
                         {exp.realLifeExamples[0].whatHappened}
                       </p>
                     </div>
@@ -420,9 +420,9 @@ export function LawLibraryPage() {
                 </div>
 
                 {/* Card Footer Action */}
-                <div className="mt-5 pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-xs font-mono-tabular text-[var(--text-secondary)]">
-                    <BookOpen className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                <div className="mt-5 pt-4 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular text-[var(--text-secondary)]">
+                    <BookOpen className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                     <span>
                       {keySectionCount} {copy.sectionsCountLabel}
                     </span>
@@ -432,7 +432,7 @@ export function LawLibraryPage() {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                     <ReadAloudButton
                       compact
                       language={locale}
@@ -447,10 +447,10 @@ export function LawLibraryPage() {
                     <button
                       type="button"
                       onClick={() => openLawModal(doc)}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex flex-1 sm:flex-initial min-h-[42px] sm:min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0"
                     >
                       <span>{copy.explainButton}</span>
-                      <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" aria-hidden="true" />
                     </button>
                   </div>
                 </div>

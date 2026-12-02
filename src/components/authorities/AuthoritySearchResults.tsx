@@ -33,7 +33,7 @@ export function AuthoritySearchResults({
       <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 space-y-3.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Level Segmented Control */}
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
             {levelTabs.map((tab) => {
               const active = (filters.level || 'all') === tab.id;
               return (
@@ -41,7 +41,7 @@ export function AuthoritySearchResults({
                   key={tab.id}
                   type="button"
                   onClick={() => onUpdateFilters({ level: tab.id })}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-normal sm:whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[var(--accent-primary)] text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -54,7 +54,7 @@ export function AuthoritySearchResults({
           </div>
 
           {/* Sort Dropdown */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
             <label
               htmlFor="auth-sort-select"
               className="text-xs font-medium text-[var(--text-secondary)] whitespace-nowrap"
@@ -69,7 +69,7 @@ export function AuthoritySearchResults({
                   sortBy: e.target.value as AuthorityFinderQuery['sortBy'],
                 })
               }
-              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)]"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-1.5 text-base sm:text-xs font-medium text-[var(--text-main)]"
             >
               <option value="best_match">{dict.authorities.sortBestMatch}</option>
               <option value="jurisdiction">{dict.authorities.sortJurisdiction}</option>
@@ -81,7 +81,7 @@ export function AuthoritySearchResults({
         {/* Channel & Verification Filters */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-main)]">
-            <label className="inline-flex items-center gap-2 cursor-pointer">
+            <label className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(filters.onlineOnly)}
@@ -90,7 +90,7 @@ export function AuthoritySearchResults({
               />
               <span>{dict.authorities.filterOnline}</span>
             </label>
-            <label className="inline-flex items-center gap-2 cursor-pointer">
+            <label className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(filters.helplineOnly)}
@@ -99,7 +99,7 @@ export function AuthoritySearchResults({
               />
               <span>{dict.authorities.filterHelpline}</span>
             </label>
-            <label className="inline-flex items-center gap-2 cursor-pointer">
+            <label className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(filters.officeOnly)}
@@ -108,7 +108,7 @@ export function AuthoritySearchResults({
               />
               <span>{dict.authorities.filterOffice}</span>
             </label>
-            <label className="inline-flex items-center gap-2 cursor-pointer">
+            <label className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(filters.verifiedOnly)}

@@ -236,8 +236,8 @@ export function ReadAloudButton({
   };
 
   const sizeClasses = compact
-    ? 'h-8 px-2.5 text-xs gap-1.5 rounded-md'
-    : 'min-h-[40px] px-3.5 py-2 text-xs gap-2 rounded-lg';
+    ? 'min-h-[38px] sm:min-h-8 h-auto px-2.5 py-1.5 sm:py-1 text-xs gap-1.5 rounded-md'
+    : 'min-h-[42px] sm:min-h-[40px] px-3.5 py-2 text-xs gap-2 rounded-lg';
 
   if (status === 'idle') {
     return (
@@ -246,7 +246,7 @@ export function ReadAloudButton({
         onClick={startSpeech}
         aria-pressed={false}
         aria-label={labels.readAloud}
-        className={`inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-medium text-[var(--text-main)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap shrink-0 ${sizeClasses} ${className}`}
+        className={`inline-flex max-w-full items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-medium text-[var(--text-main)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-normal sm:whitespace-nowrap text-start shrink-0 ${sizeClasses} ${className}`}
       >
         <Volume2 className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
         <span>{labels.readAloud}</span>
@@ -256,7 +256,7 @@ export function ReadAloudButton({
 
   return (
     <div
-      className={`inline-flex items-center gap-1.5 shrink-0 ${className}`}
+      className={`inline-flex max-w-full flex-wrap items-center gap-1.5 shrink-0 ${className}`}
       role="group"
       aria-label={labels.speakingPrefix}
     >

@@ -86,19 +86,19 @@ export function LegalPoliciesPage({ type }: LegalPoliciesPageProps) {
   const content = POLICY_CONTENT[type];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 lg:py-14 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 lg:py-14 space-y-6">
       <DemoModeBanner message={dict.badges.draftNotice} />
 
-      <article className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-10 space-y-6">
-        <h1 className="font-display text-3xl font-bold text-[var(--text-main)] text-balance">
+      <article className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-10 space-y-6 min-w-0">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-main)] text-balance wrap-anywhere">
           {content.title}
         </h1>
 
         <div className="space-y-6 pt-2">
           {content.sections.map((sec) => (
-            <section key={sec.heading}>
-              <h2 className="text-lg font-semibold text-[var(--text-main)]">{sec.heading}</h2>
-              <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+            <section key={sec.heading} className="min-w-0">
+              <h2 className="text-lg font-semibold text-[var(--text-main)] wrap-anywhere">{sec.heading}</h2>
+              <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-3xl wrap-anywhere">
                 {sec.body}
               </p>
             </section>

@@ -42,9 +42,9 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 lg:py-12 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 lg:py-12 space-y-6">
       <div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-main)]">
+        <h1 className="font-display text-[1.65rem] sm:text-4xl font-bold text-[var(--text-main)] leading-tight">
           {dict.nav.settings}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">
@@ -54,8 +54,8 @@ export function SettingsPage() {
 
       <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] divide-y divide-[var(--border-hairline)]">
         {/* Website Language */}
-        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">
               {dict.controls.websiteLanguage}
             </h2>
@@ -67,7 +67,7 @@ export function SettingsPage() {
             aria-label={dict.controls.websiteLanguage}
             value={locale}
             onChange={(e) => handleLocaleChange(e.target.value as SupportedLocale)}
-            className="sm:w-64 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-sm text-[var(--text-main)]"
+            className="w-full sm:w-64 min-h-[44px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-sm text-[var(--text-main)]"
           >
             {SUPPORTED_LOCALES.map((code) => (
               <option key={code} value={code}>
@@ -78,8 +78,8 @@ export function SettingsPage() {
         </div>
 
         {/* Preferred Answer Language */}
-        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">
               {dict.controls.answerLanguage}
             </h2>
@@ -91,7 +91,7 @@ export function SettingsPage() {
             aria-label={dict.controls.answerLanguage}
             value={answerLanguage}
             onChange={(e) => setAnswerLanguage(e.target.value as AnswerLanguage)}
-            className="sm:w-64 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-sm text-[var(--text-main)]"
+            className="w-full sm:w-64 min-h-[44px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-sm text-[var(--text-main)]"
           >
             {ANSWER_LANGUAGE_OPTIONS.map((opt) => (
               <option key={opt.code} value={opt.code}>
@@ -102,8 +102,8 @@ export function SettingsPage() {
         </div>
 
         {/* Question Input Language */}
-        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">
               {dict.controls.inputLanguage}
             </h2>
@@ -115,7 +115,7 @@ export function SettingsPage() {
             aria-label={dict.controls.inputLanguage}
             value={inputLanguage}
             onChange={(e) => setInputLanguage(e.target.value as InputLanguage)}
-            className="sm:w-64 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-sm text-[var(--text-main)]"
+            className="w-full sm:w-64 min-h-[44px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-sm text-[var(--text-main)]"
           >
             {INPUT_LANGUAGE_OPTIONS.map((opt) => (
               <option key={opt.code} value={opt.code}>
@@ -126,8 +126,8 @@ export function SettingsPage() {
         </div>
 
         {/* Jurisdiction */}
-        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">
               {dict.controls.jurisdiction}
             </h2>
@@ -139,7 +139,7 @@ export function SettingsPage() {
             aria-label={dict.controls.jurisdiction}
             value={jurisdiction}
             onChange={(e) => setJurisdiction(e.target.value as JurisdictionId)}
-            className="sm:w-64 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-sm text-[var(--text-main)]"
+            className="w-full sm:w-64 min-h-[44px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-sm text-[var(--text-main)]"
           >
             {JURISDICTIONS.map((j) => (
               <option key={j.id} value={j.id}>
@@ -150,8 +150,8 @@ export function SettingsPage() {
         </div>
 
         {/* Experience Mode */}
-        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">
               {dict.controls.experienceMode}
             </h2>
@@ -159,11 +159,11 @@ export function SettingsPage() {
               Switch between plain-language guidance and deeper legal terminology.
             </p>
           </div>
-          <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
+          <div className="inline-flex max-w-full flex-wrap gap-1 self-start sm:self-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
             <button
               type="button"
               onClick={() => setMode('simple')}
-              className={`px-4 py-2 text-xs font-medium rounded-md ${
+              className={`min-h-[40px] sm:min-h-0 px-3.5 sm:px-4 py-2 text-xs font-medium rounded-md ${
                 mode === 'simple'
                   ? 'bg-[var(--accent-primary)] text-white'
                   : 'text-[var(--text-secondary)]'
@@ -174,7 +174,7 @@ export function SettingsPage() {
             <button
               type="button"
               onClick={() => setMode('advanced')}
-              className={`px-4 py-2 text-xs font-medium rounded-md ${
+              className={`min-h-[40px] sm:min-h-0 px-3.5 sm:px-4 py-2 text-xs font-medium rounded-md ${
                 mode === 'advanced'
                   ? 'bg-[var(--accent-primary)] text-white'
                   : 'text-[var(--text-secondary)]'
@@ -186,8 +186,8 @@ export function SettingsPage() {
         </div>
 
         {/* Theme */}
-        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">
               {dict.controls.theme}
             </h2>
@@ -195,11 +195,11 @@ export function SettingsPage() {
               Choose Light or Dark theme across all pages and scripts.
             </p>
           </div>
-          <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
+          <div className="inline-flex max-w-full flex-wrap gap-1 self-start sm:self-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
             <button
               type="button"
               onClick={() => setTheme('light')}
-              className={`px-4 py-2 text-xs font-medium rounded-md ${
+              className={`min-h-[40px] sm:min-h-0 px-3.5 sm:px-4 py-2 text-xs font-medium rounded-md ${
                 theme === 'light'
                   ? 'bg-[var(--accent-primary)] text-white'
                   : 'text-[var(--text-secondary)]'
@@ -210,7 +210,7 @@ export function SettingsPage() {
             <button
               type="button"
               onClick={() => setTheme('dark')}
-              className={`px-4 py-2 text-xs font-medium rounded-md ${
+              className={`min-h-[40px] sm:min-h-0 px-3.5 sm:px-4 py-2 text-xs font-medium rounded-md ${
                 theme === 'dark'
                   ? 'bg-[var(--accent-primary)] text-white'
                   : 'text-[var(--text-secondary)]'
@@ -222,20 +222,20 @@ export function SettingsPage() {
         </div>
 
         {/* Text Size */}
-        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">Text Size</h2>
             <p className="text-xs text-[var(--text-secondary)] mt-1">
               Adjust base reading size for improved readability.
             </p>
           </div>
-          <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
+          <div className="inline-flex max-w-full flex-wrap gap-1 self-start sm:self-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-1">
             {(['normal', 'large', 'xlarge'] as TextSizeSetting[]).map((sz) => (
               <button
                 key={sz}
                 type="button"
                 onClick={() => setTextSize(sz)}
-                className={`px-3.5 py-2 text-xs font-medium rounded-md capitalize ${
+                className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 text-xs font-medium rounded-md capitalize ${
                   textSize === sz
                     ? 'bg-[var(--accent-primary)] text-white'
                     : 'text-[var(--text-secondary)]'
@@ -248,8 +248,8 @@ export function SettingsPage() {
         </div>
 
         {/* Reduced Motion */}
-        <div className="p-6 flex items-center justify-between gap-4">
-          <div>
+        <div className="p-4 sm:p-6 flex items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--text-main)]">Reduced Motion</h2>
             <p className="text-xs text-[var(--text-secondary)] mt-1">
               Minimizes UI transitions and smooth scrolling animations.
@@ -260,7 +260,7 @@ export function SettingsPage() {
             role="switch"
             aria-checked={reducedMotion}
             onClick={() => setReducedMotion(!reducedMotion)}
-            className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors ${
+            className={`relative shrink-0 inline-flex h-7 w-12 items-center rounded-full transition-colors ${
               reducedMotion ? 'bg-[var(--accent-primary)]' : 'bg-[var(--border-hairline)]'
             }`}
           >

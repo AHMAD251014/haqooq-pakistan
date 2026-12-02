@@ -39,8 +39,8 @@ export function AuthorityCard({
     mode === 'simple' ? authority.simpleExplanation[locale] : authority.description[locale];
 
   return (
-    <article className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[var(--accent-primary)]/70 transition-colors">
-      <div className="space-y-3">
+    <article className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 min-w-0 flex flex-col justify-between gap-4 hover:border-[var(--accent-primary)]/70 transition-colors">
+      <div className="space-y-3 min-w-0">
         {/* Zero-pill unboxed metadata header */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
@@ -73,8 +73,8 @@ export function AuthorityCard({
           />
         </div>
 
-        <div>
-          <h3 className="text-lg font-bold text-[var(--text-main)] leading-snug">
+        <div className="min-w-0">
+          <h3 className="text-lg font-bold text-[var(--text-main)] leading-snug wrap-anywhere">
             <Link
               to={`/${locale}/complaint-authorities/${authority.id}`}
               className="hover:text-[var(--accent-primary)] transition-colors"
@@ -83,17 +83,17 @@ export function AuthorityCard({
             </Link>
           </h3>
           {matchReason && (
-            <p className="mt-1 text-xs font-medium text-[var(--accent-primary)]">
+            <p className="mt-1 text-xs font-medium text-[var(--accent-primary)] wrap-anywhere">
               {matchReason}
             </p>
           )}
         </div>
 
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{summary}</p>
+        <p className="text-sm text-[var(--text-secondary)] leading-relaxed wrap-anywhere">{summary}</p>
 
         {/* Prior Steps Warning (if critical) */}
         {authority.priorSteps && authority.priorSteps.length > 0 && (
-          <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+          <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] leading-relaxed wrap-anywhere">
             <strong className="font-semibold text-[var(--text-main)]">
               {dict.authorities.priorSteps}:{' '}
             </strong>
@@ -129,13 +129,13 @@ export function AuthorityCard({
       </div>
 
       {/* Actions */}
-      <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-2.5">
+      <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-2.5">
         <Link
           to={`/${locale}/complaint-authorities/${authority.id}`}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-primary)] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-primary)] transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0"
         >
           <span>{dict.authorities.viewDetails}</span>
-          <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+          <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" aria-hidden="true" />
         </Link>
 
         {authority.complaintPortal ? (
@@ -144,10 +144,10 @@ export function AuthorityCard({
             target="_blank"
             rel="noopener noreferrer"
             title={dict.authorities.externalWarning}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0"
           >
             <span>{dict.authorities.visitPortal}</span>
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         ) : authority.officialWebsite ? (
           <a
@@ -155,10 +155,10 @@ export function AuthorityCard({
             target="_blank"
             rel="noopener noreferrer"
             title={dict.authorities.externalWarning}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0"
           >
             <span>{dict.authorities.visitWebsite}</span>
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         ) : null}
 
@@ -166,9 +166,9 @@ export function AuthorityCard({
           <button
             type="button"
             onClick={() => onPrepareComplaint(authority)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0"
           >
-            <FileEdit className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+            <FileEdit className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
             <span>{dict.authorities.prepareMyComplaint}</span>
           </button>
         )}

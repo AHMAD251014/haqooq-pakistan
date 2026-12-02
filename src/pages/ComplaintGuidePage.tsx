@@ -75,12 +75,12 @@ export function ComplaintGuidePage() {
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 lg:py-12 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 lg:py-12 space-y-6">
       <div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-main)] text-balance">
+        <h1 className="font-display text-[1.65rem] sm:text-4xl font-bold text-[var(--text-main)] text-balance leading-tight">
           {dict.complaintGuide.title}
         </h1>
-        <p className="mt-2 text-base text-[var(--text-secondary)]">
+        <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">
           {dict.complaintGuide.subtitle}
         </p>
       </div>
@@ -88,14 +88,14 @@ export function ComplaintGuidePage() {
       <DemoModeBanner message={dict.complaintGuide.demoSubmissionNote} />
 
       {/* Progress Stepper */}
-      <nav aria-label="Complaint preparation steps" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <nav aria-label="Complaint preparation steps" className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-2">
         {stepsMeta.map((s) => {
           const active = step === s.num;
           const completed = step > s.num;
           return (
             <div
               key={s.num}
-              className={`rounded-lg border px-3 py-2.5 text-xs ${
+              className={`rounded-lg border px-3 py-2.5 text-xs min-w-0 wrap-anywhere ${
                 active
                   ? 'border-[var(--accent-primary)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-semibold'
                   : completed
@@ -103,7 +103,7 @@ export function ComplaintGuidePage() {
                     : 'border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)]'
               }`}
             >
-              <span className="font-mono-tabular me-1.5">0{s.num}</span>
+              <span className="font-mono-tabular me-1.5">{String(s.num).padStart(2, '0')}</span>
               <span>{s.label}</span>
             </div>
           );
@@ -111,7 +111,7 @@ export function ComplaintGuidePage() {
       </nav>
 
       {/* Wizard Card */}
-      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
+      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-8 min-w-0">
         {step === 1 && (
           <div className="space-y-4">
             <h2 className="text-lg font-semibold text-[var(--text-main)]">
@@ -121,7 +121,7 @@ export function ComplaintGuidePage() {
               {COMPLAINT_CATEGORIES.map((cat) => (
                 <label
                   key={cat}
-                  className={`flex items-center gap-3 rounded-lg border p-3.5 cursor-pointer transition-colors ${
+                  className={`flex min-h-[48px] items-center gap-3 rounded-lg border p-3.5 cursor-pointer transition-colors ${
                     categoryId === cat
                       ? 'border-[var(--accent-primary)] bg-[var(--accent-subtle)]'
                       : 'border-[var(--border-hairline)] bg-[var(--bg-main)]'
@@ -133,9 +133,9 @@ export function ComplaintGuidePage() {
                     value={cat}
                     checked={categoryId === cat}
                     onChange={() => setCategoryId(cat)}
-                    className="accent-[var(--accent-primary)]"
+                    className="shrink-0 accent-[var(--accent-primary)]"
                   />
-                  <span className="text-sm font-medium text-[var(--text-main)]">{cat}</span>
+                  <span className="text-sm font-medium text-[var(--text-main)] min-w-0 wrap-anywhere">{cat}</span>
                 </label>
               ))}
             </div>
@@ -143,7 +143,7 @@ export function ComplaintGuidePage() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
+                className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-10 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
               >
                 <span>{dict.complaintGuide.nextStep}</span>
                 <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -169,7 +169,7 @@ export function ComplaintGuidePage() {
                   id="cg-province"
                   value={jurisdiction}
                   onChange={(e) => setJurisdiction(e.target.value as JurisdictionId)}
-                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-sm text-[var(--text-main)]"
+                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
                 >
                   {JURISDICTIONS.map((j) => (
                     <option key={j.id} value={j.id}>
@@ -189,15 +189,15 @@ export function ComplaintGuidePage() {
                   value={cityOrDistrict}
                   onChange={(e) => setCityOrDistrict(e.target.value)}
                   placeholder="e.g. Hyderabad, Quetta, Mardan..."
-                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-sm text-[var(--text-main)]"
+                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
                 />
               </div>
             </div>
-            <div className="pt-4 flex items-center justify-between gap-3">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-4 text-xs font-medium text-[var(--text-main)]"
+                className="inline-flex min-h-[44px] sm:min-h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] px-4 py-2 text-xs font-medium text-[var(--text-main)]"
               >
                 <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                 <span>{dict.complaintGuide.prevStep}</span>
@@ -205,7 +205,7 @@ export function ComplaintGuidePage() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
+                className="inline-flex min-h-[44px] sm:min-h-10 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
               >
                 <span>{dict.complaintGuide.nextStep}</span>
                 <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -223,7 +223,7 @@ export function ComplaintGuidePage() {
               {AUTHORITY_TYPES.map((auth) => (
                 <label
                   key={auth}
-                  className={`flex items-center gap-3 rounded-lg border p-3.5 cursor-pointer transition-colors ${
+                  className={`flex min-h-[48px] items-center gap-3 rounded-lg border p-3.5 cursor-pointer transition-colors ${
                     authorityType === auth
                       ? 'border-[var(--accent-primary)] bg-[var(--accent-subtle)]'
                       : 'border-[var(--border-hairline)] bg-[var(--bg-main)]'
@@ -235,17 +235,17 @@ export function ComplaintGuidePage() {
                     value={auth}
                     checked={authorityType === auth}
                     onChange={() => setAuthorityType(auth)}
-                    className="accent-[var(--accent-primary)]"
+                    className="shrink-0 accent-[var(--accent-primary)]"
                   />
-                  <span className="text-sm font-medium text-[var(--text-main)]">{auth}</span>
+                  <span className="text-sm font-medium text-[var(--text-main)] min-w-0 wrap-anywhere">{auth}</span>
                 </label>
               ))}
             </div>
-            <div className="pt-4 flex items-center justify-between gap-3">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-4 text-xs font-medium text-[var(--text-main)]"
+                className="inline-flex min-h-[44px] sm:min-h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] px-4 py-2 text-xs font-medium text-[var(--text-main)]"
               >
                 <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                 <span>{dict.complaintGuide.prevStep}</span>
@@ -254,7 +254,7 @@ export function ComplaintGuidePage() {
                 type="button"
                 onClick={handleGenerate}
                 disabled={loading}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+                className="inline-flex min-h-[44px] sm:min-h-10 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
               >
                 <span>{dict.complaintGuide.generateGuide}</span>
                 <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -300,7 +300,7 @@ export function ComplaintGuidePage() {
                 <button
                   type="button"
                   onClick={resetWizard}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-elevated)] whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[40px] sm:min-h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-elevated)] whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{dict.complaintGuide.startOver}</span>
@@ -308,29 +308,29 @@ export function ComplaintGuidePage() {
               </div>
             </div>
 
-            <div className="space-y-2 text-sm text-[var(--text-secondary)]">
+            <div className="space-y-2 text-sm text-[var(--text-secondary)] wrap-anywhere">
               <p>{guide.issueDescription}</p>
               <p className="font-medium text-[var(--text-main)]">{guide.jurisdictionReminder}</p>
               <p>{guide.responsibleAuthorityNote}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--text-main)] mb-2">
                   Steps to Prepare Your Complaint
                 </h3>
-                <ol className="list-decimal ps-5 space-y-1.5 text-sm text-[var(--text-secondary)]">
+                <ol className="list-decimal ps-5 space-y-1.5 text-sm text-[var(--text-secondary)] wrap-anywhere">
                   {guide.preparationSteps.map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--text-main)] mb-2">
                   Documents to Organize
                 </h3>
-                <ul className="space-y-1.5 text-sm text-[var(--text-secondary)]">
+                <ul className="space-y-1.5 text-sm text-[var(--text-secondary)] wrap-anywhere">
                   {guide.documentsChecklist.map((d) => (
                     <li key={d} className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
@@ -341,18 +341,18 @@ export function ComplaintGuidePage() {
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold text-[var(--text-main)] mb-2">
                 Important Information to Record
               </h3>
-              <ul className="list-disc ps-5 space-y-1 text-sm text-[var(--text-secondary)]">
+              <ul className="list-disc ps-5 space-y-1 text-sm text-[var(--text-secondary)] wrap-anywhere">
                 {guide.informationToRecord.map((info) => (
                   <li key={info}>{info}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-4 text-xs text-[var(--text-secondary)] space-y-2">
+            <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-4 text-xs text-[var(--text-secondary)] space-y-2 min-w-0 wrap-anywhere">
               <p className="font-semibold text-[var(--text-main)]">
                 Verified Submission Channels & Follow-Up
               </p>
@@ -363,9 +363,9 @@ export function ComplaintGuidePage() {
                   to={`/${locale}/complaint-authorities?category=${encodeURIComponent(
                     WIZARD_CATEGORY_MAP[categoryId] || 'government_departments'
                   )}`}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors"
+                  className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-normal sm:whitespace-nowrap text-center"
                 >
-                  <Landmark className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Landmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{dict.assistant.findAuthorityCta}</span>
                 </Link>
               </div>

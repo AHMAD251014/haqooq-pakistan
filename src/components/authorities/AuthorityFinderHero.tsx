@@ -24,12 +24,12 @@ export function AuthorityFinderHero({
   const { dict } = useAppSettings();
 
   return (
-    <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-6">
+    <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-8 space-y-6 min-w-0">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold text-[var(--accent-primary)] mb-2">
           {dict.authorities.pageSubtitle}
         </p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)] text-balance">
+        <h1 className="font-display text-[1.65rem] sm:text-4xl font-bold tracking-tight text-[var(--text-main)] text-balance leading-tight">
           {dict.authorities.pageTitle}
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
@@ -57,7 +57,7 @@ export function AuthorityFinderHero({
               value={problemText}
               onChange={(e) => onProblemTextChange(e.target.value)}
               placeholder={dict.authorities.describePlaceholder}
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] ps-10 pe-3.5 py-2.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/75 resize-none"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] ps-10 pe-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/75 resize-none"
             />
           </div>
           <button
@@ -82,7 +82,7 @@ export function AuthorityFinderHero({
               onClick={() =>
                 onSelectSample(sample.label, sample.categoryHint, sample.respondentHint)
               }
-              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-1.5 text-start text-xs text-[var(--text-main)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
+              className="max-w-full min-h-[38px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-1.5 text-start text-xs text-[var(--text-main)] wrap-anywhere hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
             >
               {sample.label}
             </button>

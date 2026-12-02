@@ -86,6 +86,24 @@ export function AssistantPage() {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [activeConv.messages.length, loading]);
 
+  // Close mobile drawers on Escape key & lock background scroll when open
+  useEffect(() => {
+    if (!sidebarOpenMobile && !contextOpenMobile) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSidebarOpenMobile(false);
+        setContextOpenMobile(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [sidebarOpenMobile, contextOpenMobile]);
+
   const createNewConversation = () => {
     const newId = `conv-${Date.now()}`;
     setConversations((prev) => [
@@ -302,7 +320,7 @@ export function AssistantPage() {
           id="ctx-input-lang"
           value={inputLanguage}
           onChange={(e) => setInputLanguage(e.target.value as InputLanguage)}
-          className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-xs text-[var(--text-main)]"
+          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)]"
         >
           {INPUT_LANGUAGE_OPTIONS.map((opt) => (
             <option key={opt.code} value={opt.code}>
@@ -320,7 +338,7 @@ export function AssistantPage() {
           id="ctx-answer-lang"
           value={answerLanguage}
           onChange={(e) => setAnswerLanguage(e.target.value as AnswerLanguage)}
-          className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-xs text-[var(--text-main)]"
+          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)]"
         >
           {ANSWER_LANGUAGE_OPTIONS.map((opt) => (
             <option key={opt.code} value={opt.code}>
@@ -338,7 +356,7 @@ export function AssistantPage() {
           id="ctx-jurisdiction"
           value={jurisdiction}
           onChange={(e) => setJurisdiction(e.target.value as JurisdictionId)}
-          className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-xs text-[var(--text-main)]"
+          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)]"
         >
           {JURISDICTIONS.map((j) => (
             <option key={j.id} value={j.id}>
@@ -359,7 +377,7 @@ export function AssistantPage() {
           value={cityOrDistrict}
           onChange={(e) => setCityOrDistrict(e.target.value)}
           placeholder="e.g. Multan, Sukkur..."
-          className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-xs text-[var(--text-main)]"
+          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-xs text-[var(--text-main)]"
         />
       </div>
 
@@ -371,7 +389,7 @@ export function AssistantPage() {
           <button
             type="button"
             onClick={() => setMode('simple')}
-            className={`py-1.5 text-xs font-medium rounded-md ${
+            className={`min-h-[38px] sm:min-h-0 py-1.5 text-xs font-medium rounded-md ${
               mode === 'simple'
                 ? 'bg-[var(--accent-primary)] text-white'
                 : 'text-[var(--text-secondary)]'
@@ -382,7 +400,7 @@ export function AssistantPage() {
           <button
             type="button"
             onClick={() => setMode('advanced')}
-            className={`py-1.5 text-xs font-medium rounded-md ${
+            className={`min-h-[38px] sm:min-h-0 py-1.5 text-xs font-medium rounded-md ${
               mode === 'advanced'
                 ? 'bg-[var(--accent-primary)] text-white'
                 : 'text-[var(--text-secondary)]'
@@ -406,7 +424,7 @@ export function AssistantPage() {
     <div className="mx-auto max-w-7xl px-3 sm:px-6 py-4 sm:py-6">
       <DemoModeBanner />
 
-      <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[680px]">
+      <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[calc(100dvh-11rem)] lg:min-h-[680px]">
         {/* Desktop Conversation Sidebar */}
         <aside className="hidden lg:flex lg:col-span-3 flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
           <div className="flex items-center justify-between gap-2 mb-3">
@@ -449,15 +467,15 @@ export function AssistantPage() {
         </aside>
 
         {/* Main Chat Interface */}
-        <section className="lg:col-span-6 flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden">
+        <section className="lg:col-span-6 min-w-0 flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden">
           {/* Chat Header Toolbar */}
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3">
-            <div className="flex items-center gap-2 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3 sm:px-4 py-2.5 sm:py-3">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => setSidebarOpenMobile(true)}
                 aria-label={dict.assistant.sidebarTitle}
-                className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--text-main)]"
+                className="lg:hidden inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--text-main)] shrink-0"
               >
                 <PanelLeft className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -475,6 +493,7 @@ export function AssistantPage() {
             <div className="flex items-center gap-1.5 shrink-0">
               <VoiceAssistantButton
                 variant="compact"
+                className="h-10 sm:h-9"
                 options={{
                   initialQuestion: inputText.trim() || undefined,
                   onResultReady: appendVoiceTurnToChat,
@@ -484,14 +503,15 @@ export function AssistantPage() {
                 type="button"
                 onClick={() => setContextOpenMobile(true)}
                 aria-label={dict.assistant.contextPanelTitle}
-                className="lg:hidden inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-2.5 text-xs font-medium text-[var(--text-main)]"
+                className="lg:hidden inline-flex h-10 w-10 sm:h-9 sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-2.5 text-xs font-medium text-[var(--text-main)]"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={clearCurrentConversation}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                aria-label={dict.assistant.clearConversation}
+                className="inline-flex h-10 w-10 sm:h-9 sm:w-auto items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">{dict.assistant.clearConversation}</span>
@@ -535,7 +555,7 @@ export function AssistantPage() {
                             type="button"
                             dir="ltr"
                             onClick={() => handleSubmit(undefined, sample.text.roman_ur)}
-                            className="text-start font-medium text-[var(--accent-primary)] hover:underline"
+                            className="text-start font-medium text-[var(--accent-primary)] hover:underline wrap-anywhere"
                           >
                             "{sample.text.roman_ur}"
                           </button>
@@ -549,7 +569,7 @@ export function AssistantPage() {
               activeConv.messages.map((msg) =>
                 msg.role === 'user' ? (
                   <div key={msg.id} className="flex justify-end">
-                    <div className="max-w-[85%] rounded-xl bg-[var(--accent-primary)] px-4 py-3 text-sm text-white">
+                    <div className="max-w-[90%] sm:max-w-[85%] rounded-xl bg-[var(--accent-primary)] px-4 py-3 text-sm text-white wrap-anywhere">
                       <p dir="auto" className="whitespace-pre-wrap leading-relaxed">
                         {msg.text}
                       </p>
@@ -723,24 +743,24 @@ export function AssistantPage() {
                                           {dict.authorities.helpline}: {matched.primary.helpline}
                                         </span>
                                       )}
-                                      {(matched.primary.complaintPortal ||
-                                        matched.primary.officialWebsite) && (
-                                        <a
-                                          href={
-                                            matched.primary.complaintPortal ||
-                                            matched.primary.officialWebsite
-                                          }
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 font-medium text-[var(--accent-primary)] hover:underline"
-                                        >
-                                          <span dir="ltr">
-                                            {matched.primary.complaintPortal ||
-                                              matched.primary.officialWebsite}
-                                          </span>
-                                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                                        </a>
-                                      )}
+                                        {(matched.primary.complaintPortal ||
+                                          matched.primary.officialWebsite) && (
+                                          <a
+                                            href={
+                                              matched.primary.complaintPortal ||
+                                              matched.primary.officialWebsite
+                                            }
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex max-w-full items-center gap-1 font-medium text-[var(--accent-primary)] hover:underline break-all"
+                                          >
+                                            <span dir="ltr" className="wrap-anywhere">
+                                              {matched.primary.complaintPortal ||
+                                                matched.primary.officialWebsite}
+                                            </span>
+                                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                          </a>
+                                        )}
                                     </div>
                                     {matched.secondary && (
                                       <p className="text-[var(--text-secondary)]">
@@ -863,7 +883,7 @@ export function AssistantPage() {
               }}
               placeholder={dict.assistant.inputPlaceholder}
               aria-label={dict.assistant.inputPlaceholder}
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/75 resize-none"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/75 resize-none"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -884,13 +904,14 @@ export function AssistantPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                  className="inline-flex min-h-[44px] sm:min-h-0 sm:h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                 >
-                  <Paperclip className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Paperclip className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{dict.assistant.attachLabel}</span>
                 </button>
                 <VoiceAssistantButton
                   variant="icon"
+                  className="h-11 w-11 sm:h-9 sm:w-9"
                   options={{
                     initialQuestion: inputText.trim() || undefined,
                     onResultReady: appendVoiceTurnToChat,
@@ -904,7 +925,7 @@ export function AssistantPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60 transition-colors"
+                className="inline-flex min-h-[44px] sm:h-10 items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60 transition-colors shrink-0"
               >
                 <span>{dict.assistant.send}</span>
                 <Send className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -927,13 +948,18 @@ export function AssistantPage() {
 
       {/* Mobile Conversation Drawer */}
       {sidebarOpenMobile && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label={dict.assistant.sidebarTitle}
+        >
           <div
-            className="fixed inset-0 bg-black/50"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"
             onClick={() => setSidebarOpenMobile(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-72 max-w-[85vw] bg-[var(--bg-surface)] p-4 h-full flex flex-col border-e border-[var(--border-hairline)]">
+          <div className="relative z-10 w-72 max-w-[85vw] bg-[var(--bg-surface)] p-4 pb-safe h-[100dvh] flex flex-col border-e border-[var(--border-hairline)] shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-semibold text-[var(--text-main)]">
                 {dict.assistant.sidebarTitle}
@@ -941,7 +967,8 @@ export function AssistantPage() {
               <button
                 type="button"
                 onClick={() => setSidebarOpenMobile(false)}
-                className="p-1.5 text-[var(--text-secondary)]"
+                aria-label={dict.nav.closeMenu}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -949,7 +976,7 @@ export function AssistantPage() {
             <button
               type="button"
               onClick={createNewConversation}
-              className="mb-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-primary)] py-2 text-xs font-semibold text-white"
+              className="mb-3 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-primary)] py-2 text-xs font-semibold text-white"
             >
               <MessageSquarePlus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{dict.assistant.newConversation}</span>
@@ -963,10 +990,10 @@ export function AssistantPage() {
                     setActiveConvId(conv.id);
                     setSidebarOpenMobile(false);
                   }}
-                  className={`w-full rounded-lg px-3 py-2.5 text-start text-xs ${
+                  className={`min-h-[44px] w-full rounded-lg px-3 py-2.5 text-start text-xs ${
                     conv.id === activeConv.id
                       ? 'bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-semibold'
-                      : 'text-[var(--text-main)]'
+                      : 'text-[var(--text-main)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
                   <div className="truncate">{conv.title}</div>
@@ -979,13 +1006,18 @@ export function AssistantPage() {
 
       {/* Mobile Context Drawer */}
       {contextOpenMobile && (
-        <div className="fixed inset-0 z-50 lg:hidden flex justify-end">
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label={dict.assistant.contextPanelTitle}
+        >
           <div
-            className="fixed inset-0 bg-black/50"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"
             onClick={() => setContextOpenMobile(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-80 max-w-[90vw] bg-[var(--bg-surface)] p-4 h-full overflow-y-auto border-s border-[var(--border-hairline)]">
+          <div className="relative z-10 w-80 max-w-[90vw] bg-[var(--bg-surface)] p-4 pb-safe h-[100dvh] overflow-y-auto border-s border-[var(--border-hairline)] shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-semibold text-[var(--text-main)]">
                 {dict.assistant.contextPanelTitle}
@@ -993,7 +1025,8 @@ export function AssistantPage() {
               <button
                 type="button"
                 onClick={() => setContextOpenMobile(false)}
-                className="p-1.5 text-[var(--text-secondary)]"
+                aria-label={dict.nav.closeMenu}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>

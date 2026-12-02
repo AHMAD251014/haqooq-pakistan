@@ -36,30 +36,30 @@ export function ActionCenterPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 lg:py-12 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10 lg:py-12 space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-main)] text-balance">
+        <div className="min-w-0">
+          <h1 className="font-display text-[1.65rem] sm:text-4xl font-bold text-[var(--text-main)] text-balance leading-tight">
             {dict.actionCenter.title}
           </h1>
-          <p className="mt-2 text-base text-[var(--text-secondary)] max-w-2xl">
+          <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
             {dict.actionCenter.subtitle}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5 self-start">
+        <div className="flex flex-col min-[380px]:flex-row flex-wrap items-stretch min-[380px]:items-center gap-2.5 self-stretch md:self-start">
           <Link
             to={`/${locale}/complaint-authorities`}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-primary)] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] sm:min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-primary)] whitespace-normal sm:whitespace-nowrap text-center shrink-0"
           >
-            <Landmark className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+            <Landmark className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
             <span>{dict.nav.findAuthority}</span>
           </Link>
           <Link
             to={`/${locale}/complaint-guide`}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] sm:min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-normal sm:whitespace-nowrap text-center shrink-0"
           >
             <span>{dict.nav.complaintGuide}</span>
-            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function ActionCenterPage() {
       <p className="text-sm text-[var(--text-secondary)]">{dict.actionCenter.selectGuide}</p>
 
       {/* 10 Action Situation Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-5 gap-3">
         {guides.map((guide) => {
           const active = selectedGuide?.id === guide.id;
           return (
@@ -77,20 +77,20 @@ export function ActionCenterPage() {
               key={guide.id}
               type="button"
               onClick={() => setSelectedGuide(guide)}
-              className={`rounded-xl border p-4 text-start transition-colors flex flex-col justify-between ${
+              className={`rounded-xl border p-4 min-w-0 text-start transition-colors flex flex-col justify-between ${
                 active
                   ? 'border-[var(--accent-primary)] bg-[var(--accent-subtle)]'
                   : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)]'
               }`}
             >
-              <div>
+              <div className="min-w-0">
                 <div className="mb-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg-main)] text-[var(--accent-primary)] border border-[var(--border-hairline)]">
                   <CategoryIcon name={guide.iconName} className="w-4 h-4" />
                 </div>
-                <h2 className="text-sm font-semibold text-[var(--text-main)]">
+                <h2 className="text-sm font-semibold text-[var(--text-main)] wrap-anywhere">
                   {guide.title[locale]}
                 </h2>
-                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
+                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed wrap-anywhere">
                   {guide.summary[locale]}
                 </p>
               </div>
@@ -103,11 +103,11 @@ export function ActionCenterPage() {
       {selectedGuide && (
         <section
           aria-live="polite"
-          className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-6"
+          className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-8 space-y-6 min-w-0"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
-            <div className="space-y-1">
-              <h2 className="font-display text-2xl font-bold text-[var(--text-main)]">
+            <div className="space-y-1 min-w-0">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--text-main)] wrap-anywhere">
                 {selectedGuide.title[locale]}
               </h2>
               <span
@@ -198,9 +198,9 @@ export function ActionCenterPage() {
                 </h3>
                 <ol className="mt-2 space-y-2">
                   {selectedGuide.complaintProcessSteps.map((step, i) => (
-                    <li key={step} className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
-                      <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-primary)] mt-0.5">
-                        0{i + 1}
+                    <li key={step} className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)] wrap-anywhere">
+                      <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-primary)] mt-0.5 shrink-0">
+                        {String(i + 1).padStart(2, '0')}
                       </span>
                       <span>{step}</span>
                     </li>

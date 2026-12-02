@@ -173,14 +173,14 @@ export function ComplaintAuthoritiesPage() {
     matchResponse.emergencyReasons.length > 0;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 lg:py-10 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 lg:py-10 space-y-6">
       {/* Top Mode Navigation Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+        <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
           <button
             type="button"
             onClick={() => setActiveTab('finder')}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[40px] sm:min-h-0 px-3 sm:px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0 ${
               activeTab === 'finder'
                 ? 'bg-[var(--accent-primary)] text-white'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -191,7 +191,7 @@ export function ComplaintAuthoritiesPage() {
           <button
             type="button"
             onClick={() => setActiveTab('directory')}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[40px] sm:min-h-0 px-3 sm:px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0 ${
               activeTab === 'directory'
                 ? 'bg-[var(--accent-primary)] text-white'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -202,7 +202,7 @@ export function ComplaintAuthoritiesPage() {
           <button
             type="button"
             onClick={() => setActiveTab('prepare')}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[40px] sm:min-h-0 px-3 sm:px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-normal sm:whitespace-nowrap text-center shrink-0 ${
               activeTab === 'prepare'
                 ? 'bg-[var(--accent-primary)] text-white'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -215,7 +215,7 @@ export function ComplaintAuthoritiesPage() {
         <button
           type="button"
           onClick={handleResetAll}
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-primary)] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[40px] sm:min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-primary)] transition-colors whitespace-nowrap shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{dict.authorities.resetFinder}</span>
@@ -244,7 +244,7 @@ export function ComplaintAuthoritiesPage() {
       {activeTab === 'finder' && (
         <div className="space-y-6">
           {/* 5-Step Clickable Stepper */}
-          <nav aria-label="Authority finder steps" className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <nav aria-label="Authority finder steps" className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-5 gap-2">
             {stepItems.map((s) => {
               const active = step === s.num;
               return (
@@ -252,13 +252,13 @@ export function ComplaintAuthoritiesPage() {
                   key={s.num}
                   type="button"
                   onClick={() => setStep(s.num)}
-                  className={`rounded-lg border px-3 py-2.5 text-start text-xs transition-colors ${
+                  className={`min-h-[44px] rounded-lg border px-3 py-2.5 text-start text-xs min-w-0 wrap-anywhere transition-colors ${
                     active
                       ? 'border-[var(--accent-primary)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-semibold'
                       : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--accent-primary)]'
                   }`}
                 >
-                  <span className="font-mono-tabular me-1.5">0{s.num}</span>
+                  <span className="font-mono-tabular me-1.5">{String(s.num).padStart(2, '0')}</span>
                   <span>{s.label}</span>
                 </button>
               );
@@ -267,7 +267,7 @@ export function ComplaintAuthoritiesPage() {
 
           {/* Step Panels 1–4 */}
           {step < 5 && (
-            <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7 space-y-5">
+            <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-7 space-y-5 min-w-0">
               {step === 1 && (
                 <div className="space-y-4">
                   <p className="text-sm text-[var(--text-secondary)]">
@@ -316,12 +316,12 @@ export function ComplaintAuthoritiesPage() {
                 />
               )}
 
-              <div className="pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3">
+              <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   disabled={step === 1}
                   onClick={() => setStep((prev) => Math.max(1, prev - 1) as FinderStep)}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-4 py-2 text-xs font-medium text-[var(--text-main)] disabled:opacity-40"
+                  className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] px-4 py-2 text-xs font-medium text-[var(--text-main)] disabled:opacity-40"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                   <span>{dict.authorities.prevStep}</span>
@@ -330,7 +330,7 @@ export function ComplaintAuthoritiesPage() {
                 <button
                   type="button"
                   onClick={() => setStep((prev) => Math.min(5, prev + 1) as FinderStep)}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors"
+                  className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors"
                 >
                   <span>
                     {step === 4 ? dict.authorities.findButton : dict.authorities.nextStep}
@@ -345,14 +345,14 @@ export function ComplaintAuthoritiesPage() {
           {step === 5 && (
             <div className="space-y-5">
               {/* Compact Context Summary Bar */}
-              <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex flex-wrap items-center gap-2 text-[var(--text-secondary)]">
+              <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[var(--text-secondary)] min-w-0 wrap-anywhere">
                   <span>{matchResponse.detection.explanation[locale]}</span>
                   <span aria-hidden="true">·</span>
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="font-semibold text-[var(--accent-primary)] hover:underline"
+                    className="min-h-[36px] sm:min-h-0 font-semibold text-[var(--accent-primary)] hover:underline text-start"
                   >
                     {dict.authorities.step2}
                   </button>
@@ -360,7 +360,7 @@ export function ComplaintAuthoritiesPage() {
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="font-semibold text-[var(--accent-primary)] hover:underline"
+                    className="min-h-[36px] sm:min-h-0 font-semibold text-[var(--accent-primary)] hover:underline text-start"
                   >
                     {dict.controls.jurisdiction}: {jurisdiction.toUpperCase()}
                     {cityOrDistrict ? ` (${cityOrDistrict})` : ''}
@@ -369,7 +369,7 @@ export function ComplaintAuthoritiesPage() {
                   <button
                     type="button"
                     onClick={() => setStep(4)}
-                    className="font-semibold text-[var(--accent-primary)] hover:underline"
+                    className="min-h-[36px] sm:min-h-0 font-semibold text-[var(--accent-primary)] hover:underline text-start"
                   >
                     {dict.authorities.step4}
                   </button>
@@ -391,9 +391,9 @@ export function ComplaintAuthoritiesPage() {
       {/* Official Directory Tab */}
       {activeTab === 'directory' && (
         <div className="space-y-6">
-          <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
+          <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 space-y-4 min-w-0">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
+              <div className="min-w-0">
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-main)]">
                   {dict.authorities.tabDirectory}
                 </h1>
@@ -417,7 +417,7 @@ export function ComplaintAuthoritiesPage() {
                       jurisdiction: e.target.value as JurisdictionId | 'all',
                     }))
                   }
-                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-xs sm:text-sm text-[var(--text-main)]"
+                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2 text-base sm:text-sm text-[var(--text-main)]"
                 >
                   <option value="all">All Pakistan (Federal & Provincial)</option>
                   <option value="federal">Federal / National</option>

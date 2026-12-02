@@ -356,7 +356,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:pt-16 sm:px-6 bg-slate-950/60 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center p-2.5 sm:pt-16 sm:px-6 bg-slate-950/60 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={copy.searchLabel}
@@ -365,9 +365,9 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
       }}
       onKeyDown={handleKeyDown}
     >
-      <div className="w-full max-w-3xl overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl">
+      <div className="w-full max-w-3xl max-h-[calc(100dvh-1.25rem)] sm:max-h-[85vh] flex flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl">
         {/* Top Search Bar */}
-        <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 border-b border-[var(--border-hairline)] px-3.5 sm:px-4 py-2.5 sm:py-3 shrink-0">
           <Search className="h-5 w-5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -378,7 +378,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
             placeholder={copy.placeholder}
             aria-label={copy.searchLabel}
             aria-controls="global-search-results"
-            className="min-w-0 flex-1 bg-transparent py-1.5 text-sm sm:text-base text-[var(--text-main)] placeholder:text-[var(--text-secondary)] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-[var(--text-main)] placeholder:text-[var(--text-secondary)] focus:outline-none"
           />
           {query && (
             <button
@@ -388,7 +388,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                 inputRef.current?.focus();
               }}
               aria-label={copy.clearLabel}
-              className="inline-flex h-9 items-center rounded-lg px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-main)] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] sm:min-h-0 sm:h-9 items-center rounded-lg px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-main)] transition-colors whitespace-nowrap shrink-0"
             >
               {copy.clearLabel}
             </button>
@@ -397,18 +397,18 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
             type="button"
             onClick={onClose}
             aria-label={copy.closeLabel}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)] transition-colors shrink-0"
+            className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)] transition-colors shrink-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-main)] px-4 py-2.5">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 sm:px-4 py-2.5 shrink-0">
           <div
             role="tablist"
             aria-label="Search scope filters"
-            className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1"
+            className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1 max-w-full"
           >
             {(
               [
@@ -426,7 +426,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setScope(tab.id)}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex min-h-[36px] sm:min-h-0 sm:h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[var(--accent-primary)] text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)]'
@@ -445,7 +445,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
             aria-label={dict.controls.jurisdiction}
             value={jurisdiction}
             onChange={(e) => setJurisdiction(e.target.value as JurisdictionId | 'all')}
-            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-main)]"
+            className="h-10 sm:h-9 w-full sm:w-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-base sm:text-xs font-medium text-[var(--text-main)]"
           >
             <option value="all">{copy.allJurisdictions}</option>
             {JURISDICTIONS.map((jur) => (
@@ -462,10 +462,10 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
           ref={listRef}
           role="listbox"
           aria-label={copy.searchLabel}
-          className="max-h-[65vh] overflow-y-auto divide-y divide-[var(--border-hairline)]"
+          className="flex-1 min-h-0 overflow-y-auto divide-y divide-[var(--border-hairline)]"
         >
           {!hasSearched ? (
-            <div className="p-5 space-y-5">
+            <div className="p-4 sm:p-5 space-y-5">
               <p className="text-xs text-[var(--text-secondary)]">{copy.minCharsHint}</p>
 
               {/* Popular Queries */}
@@ -482,9 +482,9 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                         setQuery(suggestion);
                         inputRef.current?.focus();
                       }}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors whitespace-nowrap"
+                      className="inline-flex max-w-full min-h-[40px] sm:min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-1.5 text-start text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors whitespace-normal sm:whitespace-nowrap"
                     >
-                      <Search className="h-3 w-3 opacity-70" aria-hidden="true" />
+                      <Search className="h-3 w-3 opacity-70 shrink-0" aria-hidden="true" />
                       <span>{suggestion}</span>
                     </button>
                   ))}

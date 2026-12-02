@@ -892,17 +892,17 @@ export function VoiceAssistantModal() {
       <audio ref={audioElRef} onEnded={handleAudioEnded} className="hidden" />
 
       {/* Main Responsive Container */}
-      <div className="relative z-10 flex h-full w-full flex-col overflow-hidden bg-[var(--bg-surface)] text-[var(--text-main)] sm:h-auto sm:max-h-[92vh] sm:max-w-4xl sm:rounded-2xl sm:border sm:border-[var(--border-hairline)] sm:shadow-2xl">
+      <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-[var(--bg-surface)] text-[var(--text-main)] sm:h-auto sm:max-h-[92dvh] sm:max-w-4xl sm:rounded-2xl sm:border sm:border-[var(--border-hairline)] sm:shadow-2xl">
         {/* Top Bar */}
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-main)] px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-3 sm:px-6 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)] text-white shrink-0">
               <Mic className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <h2
                 id="voice-assistant-modal-title"
-                className="font-display text-base sm:text-lg font-bold text-[var(--text-main)] truncate"
+                className="font-display text-sm sm:text-lg font-bold text-[var(--text-main)] truncate"
               >
                 {voiceUi.title}
               </h2>
@@ -912,7 +912,7 @@ export function VoiceAssistantModal() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {/* Interaction Mode Switch */}
             <div className="inline-flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5">
               <button
@@ -921,7 +921,7 @@ export function VoiceAssistantModal() {
                   if (liveActive) stopLiveSession();
                   setInteractionMode('push_to_talk');
                 }}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`min-h-[36px] sm:min-h-0 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                   interactionMode === 'push_to_talk'
                     ? 'bg-[var(--accent-primary)] text-white'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -932,7 +932,7 @@ export function VoiceAssistantModal() {
               <button
                 type="button"
                 onClick={() => setInteractionMode('live')}
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-[36px] sm:min-h-0 items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                   interactionMode === 'live'
                     ? 'bg-[var(--accent-primary)] text-white'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
@@ -948,7 +948,8 @@ export function VoiceAssistantModal() {
                 type="button"
                 onClick={handleEndAndClearSession}
                 title={voiceUi.endSession}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-red-600 dark:hover:text-red-400 whitespace-nowrap shrink-0"
+                aria-label={voiceUi.endSession}
+                className="inline-flex h-10 w-10 sm:w-auto sm:h-9 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-red-600 dark:hover:text-red-400 whitespace-nowrap shrink-0"
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">{voiceUi.endSession}</span>
@@ -959,7 +960,7 @@ export function VoiceAssistantModal() {
               type="button"
               onClick={handleCloseModal}
               aria-label={voiceUi.closeLabel}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-main)] shrink-0"
+              className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-main)] shrink-0"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -967,7 +968,7 @@ export function VoiceAssistantModal() {
         </header>
 
         {/* Scrollable Content Body */}
-        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 space-y-5">
+        <div className="flex-1 overflow-y-auto px-3.5 py-4 pb-safe sm:px-6 sm:py-5 space-y-5">
           {/* Privacy & Temporary Memory Notice (First-use explicit disclosure) */}
           {!micPermissionGranted && (
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-main)] p-3.5 text-xs text-[var(--text-secondary)] leading-relaxed space-y-1">
@@ -983,7 +984,7 @@ export function VoiceAssistantModal() {
           )}
 
           {/* Selectors Row: Input Language, Answer Language, Voice, Jurisdiction, Mode */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-5 gap-2.5">
             <div>
               <label
                 htmlFor="voice-input-lang"
@@ -995,7 +996,7 @@ export function VoiceAssistantModal() {
                 id="voice-input-lang"
                 value={inputLanguage}
                 onChange={(e) => setInputLanguage(e.target.value as InputLanguage)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-xs text-[var(--text-main)]"
+                className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-base sm:text-xs text-[var(--text-main)]"
               >
                 {INPUT_LANGUAGE_OPTIONS.map((opt) => (
                   <option key={opt.code} value={opt.code}>
@@ -1016,7 +1017,7 @@ export function VoiceAssistantModal() {
                 id="voice-answer-lang"
                 value={answerLanguage}
                 onChange={(e) => setAnswerLanguage(e.target.value as AnswerLanguage)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-xs text-[var(--text-main)]"
+                className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-base sm:text-xs text-[var(--text-main)]"
               >
                 {ANSWER_LANGUAGE_OPTIONS.map((opt) => (
                   <option key={opt.code} value={opt.code}>
@@ -1037,7 +1038,7 @@ export function VoiceAssistantModal() {
                 id="voice-speaker-select"
                 value={voiceName}
                 onChange={(e) => setVoiceName(e.target.value as VoiceName)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-xs text-[var(--text-main)]"
+                className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-base sm:text-xs text-[var(--text-main)]"
               >
                 {voiceOptions.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -1058,7 +1059,7 @@ export function VoiceAssistantModal() {
                 id="voice-jurisdiction"
                 value={jurisdiction}
                 onChange={(e) => setJurisdiction(e.target.value as JurisdictionId)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-xs text-[var(--text-main)]"
+                className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-2.5 py-2 text-base sm:text-xs text-[var(--text-main)]"
               >
                 {JURISDICTIONS.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -1068,7 +1069,7 @@ export function VoiceAssistantModal() {
               </select>
             </div>
 
-            <div>
+            <div className="min-[420px]:col-span-2 lg:col-span-1">
               <span className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                 {dict.controls.experienceMode}
               </span>
@@ -1076,7 +1077,7 @@ export function VoiceAssistantModal() {
                 <button
                   type="button"
                   onClick={() => setMode('simple')}
-                  className={`rounded py-1 text-xs font-medium ${
+                  className={`min-h-[36px] sm:min-h-0 rounded py-1 text-xs font-medium ${
                     mode === 'simple'
                       ? 'bg-[var(--accent-primary)] text-white'
                       : 'text-[var(--text-secondary)]'
@@ -1087,7 +1088,7 @@ export function VoiceAssistantModal() {
                 <button
                   type="button"
                   onClick={() => setMode('advanced')}
-                  className={`rounded py-1 text-xs font-medium ${
+                  className={`min-h-[36px] sm:min-h-0 rounded py-1 text-xs font-medium ${
                     mode === 'advanced'
                       ? 'bg-[var(--accent-primary)] text-white'
                       : 'text-[var(--text-secondary)]'
@@ -1132,23 +1133,23 @@ export function VoiceAssistantModal() {
 
             {/* Primary Action Buttons */}
             {interactionMode === 'push_to_talk' ? (
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <div className="flex w-full sm:w-auto flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5">
                 {assistantState === 'listening' ? (
                   <>
                     <button
                       type="button"
                       onClick={stopAndTranscribeRecording}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-nowrap"
+                      className="inline-flex min-h-[48px] sm:min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-normal sm:whitespace-nowrap text-center"
                     >
-                      <Square className="w-4 h-4 fill-current" aria-hidden="true" />
+                      <Square className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
                       <span>{voiceUi.buttons.stopAndTranscribe}</span>
                     </button>
                     <button
                       type="button"
                       onClick={cancelRecording}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] whitespace-nowrap"
+                      className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] whitespace-normal sm:whitespace-nowrap text-center"
                     >
-                      <X className="w-4 h-4" aria-hidden="true" />
+                      <X className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{voiceUi.buttons.cancel}</span>
                     </button>
                   </>
@@ -1157,9 +1158,9 @@ export function VoiceAssistantModal() {
                     type="button"
                     disabled={assistantState === 'transcribing' || assistantState === 'analyzing'}
                     onClick={startPushToTalkRecording}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-50 whitespace-nowrap"
+                    className="inline-flex min-h-[48px] sm:min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-50 whitespace-normal sm:whitespace-nowrap text-center"
                   >
-                    <Mic className="w-4 h-4" aria-hidden="true" />
+                    <Mic className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>
                       {voiceResponse
                         ? voiceUi.buttons.askFollowUp
@@ -1177,9 +1178,9 @@ export function VoiceAssistantModal() {
                       setErrorMessage(null);
                       setAssistantState('idle');
                     }}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-medium text-[var(--text-main)] whitespace-nowrap"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-medium text-[var(--text-main)] whitespace-nowrap"
                   >
-                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <RefreshCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{voiceUi.buttons.reset}</span>
                   </button>
                 )}
@@ -1203,9 +1204,9 @@ export function VoiceAssistantModal() {
                   <button
                     type="button"
                     onClick={startLiveModeConversation}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-nowrap"
+                    className="inline-flex min-h-[48px] sm:min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-normal sm:whitespace-nowrap text-center"
                   >
-                    <Radio className="w-4 h-4" aria-hidden="true" />
+                    <Radio className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Start Continuous Live Conversation</span>
                   </button>
                 ) : (
@@ -1336,7 +1337,7 @@ export function VoiceAssistantModal() {
                 value={transcriptText}
                 onChange={(e) => setTranscriptText(e.target.value)}
                 placeholder={voiceUi.labels.placeholder}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/75 resize-y"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]/75 resize-y"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] text-[var(--text-secondary)]">
@@ -1352,7 +1353,7 @@ export function VoiceAssistantModal() {
                     assistantState === 'transcribing'
                   }
                   onClick={() => handleAnalyzeTranscript(transcriptText)}
-                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-50 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] sm:min-h-[38px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-50 whitespace-nowrap"
                 >
                   <Send className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                   <span>{voiceUi.buttons.analyzeQuestion}</span>
@@ -1405,7 +1406,7 @@ export function VoiceAssistantModal() {
                       <button
                         type="button"
                         onClick={togglePauseResume}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-nowrap"
+                        className="inline-flex min-h-[42px] sm:min-h-0 sm:h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] whitespace-nowrap"
                       >
                         {isPaused ? (
                           <>
@@ -1424,7 +1425,7 @@ export function VoiceAssistantModal() {
                         type="button"
                         disabled={!voiceResponse.speech.available}
                         onClick={handleReplayFullAnswer}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-45 whitespace-nowrap"
+                        className="inline-flex min-h-[42px] sm:min-h-0 sm:h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-45 whitespace-nowrap"
                       >
                         <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{voiceUi.buttons.replayFull}</span>
@@ -1438,7 +1439,7 @@ export function VoiceAssistantModal() {
                         stopAudioPlayback();
                         setAssistantState('completed');
                       }}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-main)] disabled:opacity-45 whitespace-nowrap"
+                      className="inline-flex min-h-[42px] sm:min-h-0 sm:h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-main)] disabled:opacity-45 whitespace-nowrap"
                     >
                       <Square className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{voiceUi.buttons.stopAudio}</span>
@@ -1453,7 +1454,7 @@ export function VoiceAssistantModal() {
                         aria-label="Audio playback speed"
                         value={playbackSpeed}
                         onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
-                        className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-xs font-mono-tabular text-[var(--text-main)]"
+                        className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-base sm:text-xs font-mono-tabular text-[var(--text-main)]"
                       >
                         <option value={0.85}>0.85x</option>
                         <option value={1}>1.0x</option>

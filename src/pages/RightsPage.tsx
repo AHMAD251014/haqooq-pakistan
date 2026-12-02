@@ -62,12 +62,12 @@ export function RightsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 lg:py-12 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10 lg:py-12 space-y-6">
       <div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-main)] text-balance">
+        <h1 className="font-display text-[1.65rem] sm:text-4xl font-bold text-[var(--text-main)] text-balance leading-tight">
           {dict.rights.title}
         </h1>
-        <p className="mt-2 text-base text-[var(--text-secondary)] max-w-2xl">
+        <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
           {dict.rights.subtitle}
         </p>
       </div>
@@ -89,7 +89,7 @@ export function RightsPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={dict.rights.searchPlaceholder}
             aria-label={dict.rights.searchPlaceholder}
-            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] ps-10 pe-4 py-3 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]"
+            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] ps-10 pe-4 py-3 text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)]"
           />
         </div>
 
@@ -97,7 +97,7 @@ export function RightsPage() {
           <button
             type="button"
             onClick={() => handleCategoryChange('all')}
-            className={`px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap ${
+            className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap ${
               selectedCategory === 'all'
                 ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-elevated)]'
@@ -110,7 +110,7 @@ export function RightsPage() {
               key={cat.id}
               type="button"
               onClick={() => handleCategoryChange(cat.slug)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap ${
+              className={`inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap ${
                 selectedCategory === cat.slug
                   ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
                   : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-elevated)]'
@@ -149,9 +149,9 @@ export function RightsPage() {
           {items.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 hover:border-[var(--accent-primary)] transition-colors"
+              className="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 min-w-0 hover:border-[var(--accent-primary)] transition-colors"
             >
-              <Link to={`/${locale}/rights/${item.slug}`} className="block">
+              <Link to={`/${locale}/rights/${item.slug}`} className="block min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)] mb-2">
                   <span className={item.verificationStatus === 'verified_reference' ? 'font-medium text-[var(--accent-primary)]' : ''}>
                     {item.verificationStatus === 'verified_reference'
@@ -161,10 +161,10 @@ export function RightsPage() {
                   <span aria-hidden="true">·</span>
                   <span className="font-mono-tabular">{item.lastUpdated}</span>
                 </div>
-                <h2 className="text-lg font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-primary)] transition-colors">
+                <h2 className="text-lg font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-primary)] transition-colors wrap-anywhere">
                   {item.title[locale]}
                 </h2>
-                <p className="mt-2.5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="mt-2.5 text-sm text-[var(--text-secondary)] leading-relaxed wrap-anywhere">
                   {mode === 'simple' ? item.simpleIntro[locale] : item.advancedOverview[locale]}
                 </p>
               </Link>
@@ -178,7 +178,7 @@ export function RightsPage() {
                 />
                 <Link
                   to={`/${locale}/rights/${item.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0"
                 >
                   <span>{dict.home.exploreButton}</span>
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />

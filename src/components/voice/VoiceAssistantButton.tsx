@@ -74,7 +74,7 @@ export function VoiceAssistantButton({
     <button
       type="button"
       onClick={handleClick}
-      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${baseStyles} ${className}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-center transition-colors whitespace-normal sm:whitespace-nowrap sm:shrink-0 ${baseStyles} ${className}`}
     >
       <Mic className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>{labelOverride || localized.full}</span>

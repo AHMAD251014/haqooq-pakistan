@@ -1,0 +1,364 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R ] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 5945 >>
+stream
+0.02 0.59 0.41 rg 0 784 612 8 re f
+0.88 0.91 0.94 RG 0.6 w 46 40 m 566 40 l S
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 46 26 Td (Haqooq Pakistan | Civic Legal Intelligence Platform | 2026-12-01) Tj ET
+0.45 0.50 0.58 rg BT /F2 8.5 Tf 525 26 Td (Page 1) Tj ET
+0.043 0.071 0.125 rg 46 646 520 112 re f
+0.063 0.725 0.506 rg 46 646 6 112 re f
+1 1 1 rg BT /F2 21 Tf 64 726 Td (HAQOOQ PAKISTAN) Tj ET
+0.65 0.95 0.82 rg BT /F2 10.5 Tf 64 706 Td (Multilingual AI Legal Rights & Citizen Assistance Platform) Tj ET
+0.83 0.88 0.94 rg BT /F1 9.5 Tf 64 685 Td ("Know Your Rights. Understand the Law. Take Action.") Tj ET
+0.72 0.79 0.88 rg BT /F1 9.0 Tf 64 664 Td (Complete Architecture, Features, 37-Domain Legal Audit & Deployment Guide) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 620 Td (1. Executive Summary & Mission) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 614 m 566 614 l S
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 599 Td (Haqooq Pakistan is an independent civic legal intelligence and citizen assistance web platform) Tj ET
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 586 Td (built to make Pakistani constitutional protections, statutes, regulatory rules, and official) Tj ET
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 573 Td (complaint forums understandable to every citizen in English, Urdu, Sindhi, Pashto, and Punjabi) Tj ET
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 560 Td (without requiring legal training.) Tj ET
+0.965 0.975 0.985 rg 46 535.5 520 19.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 535.5 520 19.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 542.5 Td (Project Name) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 542.5 Td (Haqooq Pakistan) Tj ET
+1 1 1 rg 46 516.0 520 19.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 516.0 520 19.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 523.0 Td (Tagline) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 523.0 Td (Know Your Rights. Understand the Law. Take Action.) Tj ET
+0.965 0.975 0.985 rg 46 485.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 485.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 503.5 Td (Frontend Application) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 503.5 Td (React 19 + TypeScript + Vite + Tailwind CSS v4 \(Dark/Light modes\) +) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 492.0 Td (React Router v7) Tj ET
+1 1 1 rg 46 465.5 520 19.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 465.5 520 19.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 472.5 Td (Primary Server Runtime) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 472.5 Td (Express TypeScript API \(server.ts\) on Port 3000 with @google/genai SDK) Tj ET
+0.965 0.975 0.985 rg 46 446.0 520 19.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 446.0 520 19.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 453.0 Td (Optional Python Backend) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 453.0 Td (FastAPI + SQLAlchemy + Alembic + PostgreSQL/pgvector \(/backend\)) Tj ET
+1 1 1 rg 46 415.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 415.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 433.5 Td (UI Locales \(5\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 433.5 Td (English \(en, LTR\), Urdu \(ur, RTL\), Sindhi \(sd, RTL\), Pashto \(ps, RTL\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 422.0 Td (Punjabi Shahmukhi \(pa, RTL\)) Tj ET
+0.965 0.975 0.985 rg 46 384.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 384.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 402.5 Td (AI Input Support) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 402.5 Td (EN, UR, SD, PS, PA + Roman Urdu, Roman Punjabi, and mixed Urdu-English) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 391.0 Td (queries) Tj ET
+1 1 1 rg 46 353.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 353.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 371.5 Td (Gemini AI Models) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 371.5 Td (gemini-4-hydrogen \(grounded reasoning\), gemini-embedding-2 \(768-dim) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 360.0 Td (vectors\), TTS & Live configs) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 330.0 Td (2. Key Citizen & Accessibility Capabilities) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 324.0 m 566 324.0 l S
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 309.0 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 309.0 Td (Global Search \(Header & Ctrl/Cmd+K\)) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 297.0 Td (GlobalSearchModal searches Rights, Laws, and Official Authorities simultaneously via GET) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 285.0 Td (/api/v1/search with scope tabs \(All, Rights, Laws, Authorities\), legal category auto-) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 273.0 Td (detection, and offline fallback.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 258.0 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 258.0 Td (Law Library & Lawyer Advisor Mode) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 246.0 Td (Users can browse Pakistani statutes by category or jurisdiction and click any law to open) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 234.0 Td (LawAdvisorModal, providing a lawyer-style breakdown, real-life scenarios, key sections,) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 222.0 Td (step-by-step action guidance, and common mistakes.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 207.0 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 207.0 Td (Read Aloud Accessibility \(Speech Synthesis\)) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 195.0 Td (ReadAloudButton uses the browser window.speechSynthesis API across Rights, Law Library,) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 183.0 Td (Lawyer Advisor Modal, AI Assistant Answers, Official Authorities, Action Center, Complaint) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 171.0 Td (Guide, and Documents pages for visually impaired or low-literacy users.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 156.0 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 156.0 Td (Multilingual & Script Typography) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 144.0 Td (Dedicated Arabic/Nastaliq/Naskh fonts paired with automatic RTL/LTR layout switching and) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 132.0 Td (localized JSON dictionaries in src/i18n/dictionaries/.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5665 >>
+stream
+0.02 0.59 0.41 rg 0 784 612 8 re f
+0.39 0.45 0.55 rg BT /F1 8.5 Tf 46 767 Td (Haqooq Pakistan - Platform Routes & Privacy Architecture) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 759 m 566 759 l S
+0.88 0.91 0.94 RG 0.6 w 46 40 m 566 40 l S
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 46 26 Td (Haqooq Pakistan | Civic Legal Intelligence Platform | 2026-12-01) Tj ET
+0.45 0.50 0.58 rg BT /F2 8.5 Tf 525 26 Td (Page 2) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 732 Td (3. Application Pages & Localized Routes \(/:locale/*\)) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 726 m 566 726 l S
+0.965 0.975 0.985 rg 46 691.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 691.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 709.5 Td (/:locale) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 709.5 Td (Homepage featuring quick-ask prompt box, 12 situation categories,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 698.0 Td (4-step usage guide, popular citizen questions, and language showcase.) Tj ET
+1 1 1 rg 46 648.5 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 648.5 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 678.5 Td (/:locale/assistant) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 678.5 Td (AI Legal Assistant delivering structured 8-section legal) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 667.0 Td (explanations, Simple vs. Advanced mode, source citation cards, Read) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 655.5 Td (Aloud controls, and emergency alerts \(15, 1099, ZARRA\).) Tj ET
+0.965 0.975 0.985 rg 46 617.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 617.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 636.0 Td (/:locale/law-library) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 636.0 Td (Authentic Pakistani Statute Repository with jurisdiction/category) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 624.5 Td (filters and interactive Lawyer Advisor Mode.) Tj ET
+1 1 1 rg 46 575.0 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 575.0 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 605.0 Td (/:locale/rights &) Tj ET
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 593.5 Td (/:locale/rights/:slug) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 605.0 Td (Know Your Rights discovery portal and detailed citizen rights guides) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 593.5 Td (across police, cybercrime, labour, utilities, family, property,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 582.0 Td (banking, and consumer law.) Tj ET
+0.965 0.975 0.985 rg 46 532.5 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 532.5 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 562.5 Td (/:locale/complaint-authorities) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 562.5 Td (5-step Official Complaint Authority Finder routing 24 issue types) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 551.0 Td (across 8 Pakistani jurisdictions to verified forums \(NCCIA, OGRA,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 539.5 Td (NEPRA, SBP Sunwai, Banking Mohtasib, FOSPAH, Ombudsmen\).) Tj ET
+1 1 1 rg 46 501.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 501.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 520.0 Td (/:locale/action-center) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 520.0 Td (Citizen Action Center featuring 10 practical 7-step action guides for) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 508.5 Td (urgent legal problems.) Tj ET
+0.965 0.975 0.985 rg 46 470.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 470.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 489.0 Td (/:locale/complaint-guide &) Tj ET
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 477.5 Td (/:locale/documents) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 489.0 Td (4-step Complaint Preparation Guide and local-only Document) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 477.5 Td (Preparation templates.) Tj ET
+1 1 1 rg 46 439.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 439.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 458.0 Td (/admin) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 458.0 Td (JWT-protected Admin Console with 37x8 Legal Coverage Matrix, Official) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 446.5 Td (Source Registry, Verification Queue, and Audit Logs.) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 416.5 Td (4. Privacy-First Design & Safety Guardrails) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 410.5 m 566 410.5 l S
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 395.5 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 395.5 Td (100% Local Sensitive Preparation) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 383.5 Td (Complaint Preparation Forms run strictly in client memory. Haqooq Pakistan never requests or) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 371.5 Td (stores CNICs, OTPs, bank credentials, or sensitive chat logs in localStorage.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 356.5 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 356.5 Td (Authority Routing Separation) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 344.5 Td (Enforces NCCIA \(over legacy FIA default\) for cybercrime, DRAP for medicines vs. PHC/SHCC for) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 332.5 Td (clinics, Provincial Ombudsmen for provincial agencies vs. Wafaqi Mohtasib for federal) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 320.5 Td (agencies, and Bank CMU -> SBP Sunwai -> Banking Mohtasib escalation.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 305.5 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 305.5 Td (Source Attribution Honesty) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 293.5 Td (Separates Acts/Ordinances \(e.g., OGRA Ordinance 2002\) from Approved Contracts and regional) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 281.5 Td (utility FAQs \(SSGC in Sindh/Balochistan vs. SNGPL in Punjab/KP/ICT\). Heuristic) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 269.5 Td (classification reports null confidence instead of synthetic scores.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6927 >>
+stream
+0.02 0.59 0.41 rg 0 784 612 8 re f
+0.39 0.45 0.55 rg BT /F1 8.5 Tf 46 767 Td (Haqooq Pakistan - Legal Intelligence Engine & Audit Metrics) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 759 m 566 759 l S
+0.88 0.91 0.94 RG 0.6 w 46 40 m 566 40 l S
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 46 26 Td (Haqooq Pakistan | Civic Legal Intelligence Platform | 2026-12-01) Tj ET
+0.45 0.50 0.58 rg BT /F2 8.5 Tf 525 26 Td (Page 3) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 732 Td (5. Legal Intelligence Architecture \(TypeScript & Python Parity\)) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 726 m 566 726 l S
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 711 Td (Both server/ \(Express TypeScript\) and backend/ \(Python FastAPI\) enforce identical pre-retrieval) Tj ET
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 698 Td (domain classification, boundary-aware hybrid retrieval \(with semantic similarity capped at <= 28) Tj ET
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 685 Td (points and gated on non-excluded domains\), authority ranking, and post-generation output) Tj ET
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 672 Td (verification.) Tj ET
+0.965 0.975 0.985 rg 46 590.0 520 77.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 590.0 520 77.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 654.5 Td (37-Domain Legal Taxonomy) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 654.5 Td (26 core domains \(A-Z: constitutional, criminal, civil, family, property,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 643.0 Td (contracts, energy utilities, consumer, banking, labour, cybercrime,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 631.5 Td (human rights, women, child, health, education, tax, corporate,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 620.0 Td (NADRA/immigration, environment, traffic, IP, insurance,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 608.5 Td (agriculture/food, inheritance, administrative\) + 11 specialized domains) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 597.0 Td (\(AA-AK\).) Tj ET
+1 1 1 rg 46 547.5 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 547.5 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 577.5 Td (20 Document Authority Types) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 577.5 Td (Constitution \(100\), Amendments \(88-98\), Acts/Ordinances \(86-95\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 566.0 Td (Supreme/High Court Precedents \(84-85\), Rules/Regulations \(78-80\),) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 554.5 Td (Gazette/Govt Notices \(74-76\), Contracts \(55-66\), Manuals/FAQs \(50-58\).) Tj ET
+0.965 0.975 0.985 rg 46 493.5 520 54.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 493.5 520 54.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 535.0 Td (71 Allowlisted Official) Tj ET
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 523.5 Td (Domains) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 535.0 Td (pakistancode.gov.pk, na.gov.pk, supremecourt.gov.pk, ogra.org.pk,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 523.5 Td (ssgc.com.pk, sngpl.com.pk, nepra.org.pk, sbp.org.pk, nccia.gov.pk,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 512.0 Td (pta.gov.pk, fospah.gov.pk, nadra.gov.pk, fbr.gov.pk, secp.gov.pk,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 500.5 Td (ipo.gov.pk, etc.) Tj ET
+1 1 1 rg 46 451.0 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 451.0 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 481.0 Td (Verified Corpus Inventory) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 481.0 Td (36 Official Sources | 32 Statutory Laws | 38 Indexed Sections | 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 469.5 Td (Standard Contracts & Manuals | 1 Complaint Procedure | 37) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 458.0 Td (Verified/Published | 1 Pending Review \(sec-balochistan-draft\).) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 428.0 Td (6. Verified Evaluation Results \(Measured Test Runs\)) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 422.0 m 566 422.0 l S
+0.965 0.975 0.985 rg 46 375.5 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 375.5 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 405.5 Td (Gas Meter Reference Suite) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 405.5 Td (22 / 22 PASSED \(100%\) across EN, UR, Roman UR, Sindhi & Pashto + 4) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 394.0 Td (cross-domain disputes \(tenancy, property sale, succession, 3rd-party) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 382.5 Td (damage\). 0 Family Law leaks.) Tj ET
+1 1 1 rg 46 333.0 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 333.0 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 363.0 Td (Multi-Domain Evaluation Suite) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 363.0 Td (260 / 260 PASSED \(100% classification accuracy, 100% non-empty) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 351.5 Td (retrieval, 100% domain alignment\) across all 26 core domains \(A-Z\). 0) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 340.0 Td (negative leaks.) Tj ET
+0.965 0.975 0.985 rg 46 302.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 302.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 320.5 Td (Python Backend Unit Tests) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 320.5 Td (8 / 8 PASSED \(unittest OK in 0.005s\) + py_compile passed across all) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 309.0 Td (backend/ files.) Tj ET
+1 1 1 rg 46 271.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 271.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 289.5 Td (Production Build & Typecheck) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 289.5 Td (npm run build \(Vite\) succeeded cleanly; npm run lint \(tsc --noEmit\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 278.0 Td (passed with 0 errors.) Tj ET
+0.965 0.975 0.985 rg 46 240.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 240.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 258.5 Td (10 Audit Reports Path) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 258.5 Td (Saved under /documentation/legal-intelligence-audit/*.md reflecting) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 206 247.0 Td (exact measured metrics.) Tj ET
+0.06 0.09 0.16 rg BT /F2 10.2 Tf 46 220.0 Td (Disclosed Honest Gaps) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 206.0 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 206.0 Td (10 Specialized Domains Unpopulated) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 194.0 Td (maritime_shipping, aviation_law, election_law, media_press, competition_law,) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 182.0 Td (bankruptcy_insolvency, foreign_investment, international_law, military_defence_service, and) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 170.0 Td (public_infrastructure are marked not_yet_researched until official statutes are ingested.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 155.0 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 155.0 Td (Provincial Coverage Expansion Needed) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 143.0 Td (Sindh, KP, Balochistan, ICT, GB, and AJK currently rely heavily on the Federal baseline \(< 2) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 131.0 Td (direct provincial verified statutes each\); GB and AJK are explicitly flagged) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 119.0 Td (coverage_incomplete.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 6246 >>
+stream
+0.02 0.59 0.41 rg 0 784 612 8 re f
+0.39 0.45 0.55 rg BT /F1 8.5 Tf 46 767 Td (Haqooq Pakistan - API, Deployment & GoDaddy Custom Domain) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 759 m 566 759 l S
+0.88 0.91 0.94 RG 0.6 w 46 40 m 566 40 l S
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 46 26 Td (Haqooq Pakistan | Civic Legal Intelligence Platform | 2026-12-01) Tj ET
+0.45 0.50 0.58 rg BT /F2 8.5 Tf 525 26 Td (Page 4) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 732 Td (7. API Endpoints \(/api/v1\)) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 726 m 566 726 l S
+0.965 0.975 0.985 rg 46 702.5 520 19.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 702.5 520 19.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 709.5 Td (Health & Platform Meta) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 709.5 Td (GET /api/v1/health | GET /api/v1/db-health | GET /api/v1/info) Tj ET
+1 1 1 rg 46 671.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 671.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 690.0 Td (Global Search & AI Assistant) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 690.0 Td (GET /api/v1/search?q=... | POST /api/v1/assistant/query | POST) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 678.5 Td (/api/v1/assistant/feedback) Tj ET
+0.965 0.975 0.985 rg 46 640.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 640.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 659.0 Td (Rights & Law Library) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 659.0 Td (GET /api/v1/rights, /api/v1/rights/{slug} | GET /api/v1/laws,) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 647.5 Td (/api/v1/laws/{id}, /api/v1/laws/search) Tj ET
+1 1 1 rg 46 609.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 609.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 628.0 Td (Authorities & Complaints) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 628.0 Td (GET /api/v1/authorities, /api/v1/authorities/{slug} | POST) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 616.5 Td (/api/v1/complaints/match | POST /api/v1/complaints/prepare) Tj ET
+0.965 0.975 0.985 rg 46 578.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 578.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 597.0 Td (Admin & Coverage Matrix \(JWT\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 597.0 Td (POST /api/v1/admin/auth/login | GET /api/v1/admin/dashboard | GET) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 585.5 Td (/api/v1/admin/coverage | POST /api/v1/admin/sources & document review) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 555.5 Td (8. Deployment Architecture Options) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 549.5 m 566 549.5 l S
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 534.5 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 534.5 Td (Option 1 - Google AI Studio Direct Deploy) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 522.5 Td (Uses the built-in Deploy/Share action to host the React frontend + Express TypeScript) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 510.5 Td (backend \(server.ts\) on Google Cloud Run with a single command. All citizen modules, global) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 498.5 Td (search, Read Aloud, and AI assistant run directly without external Postgres.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 483.5 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 483.5 Td (Option 2 - Vercel Multi-Service \(vercel.json\)) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 471.5 Td (Deploys 3 coordinated services: 'app' \(Vite SPA build in dist/\), 'api' \(Express server.ts) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 459.5 Td (with service binding BACKEND_URL -> 'backend'\), and 'backend' \(Python FastAPI app.main:app\).) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 447.5 Td (Rewrites route /api/\(.*\) -> api and /\(.*\) -> app.) Tj ET
+0.02 0.59 0.41 rg BT /F2 9.5 Tf 50 432.5 Td (-) Tj ET
+0.06 0.09 0.16 rg BT /F2 9.2 Tf 61 432.5 Td (Option 3 - Local / Docker Full-Stack) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 420.5 Td (Run 'npm install && npm run dev' on Port 3000, or 'docker-compose up' to launch PostgreSQL +) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 408.5 Td (pgvector + FastAPI + Alembic migrations \(including) Tj ET
+0.22 0.27 0.35 rg BT /F1 9.0 Tf 61 396.5 Td (0002_legal_taxonomy_and_document_types.py\).) Tj ET
+0.02 0.59 0.41 rg BT /F2 12.5 Tf 46 375.5 Td (9. Connecting Your GoDaddy Custom Domain) Tj ET
+0.02 0.59 0.41 RG 1.1 w 46 369.5 m 566 369.5 l S
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 354.5 Td (Both server/config.ts and backend/app/core/config.py read CUSTOM_DOMAIN from environment) Tj ET
+0.18 0.23 0.31 rg BT /F1 9.2 Tf 46 341.5 Td (variables and automatically allow https://<domain> and https://www.<domain> in CORS headers.) Tj ET
+0.965 0.975 0.985 rg 46 305.5 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 305.5 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 324.0 Td (1. Add Domain in Vercel) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 324.0 Td (Open Vercel Project -> Settings -> Domains and add yourdomain.com and) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 312.5 Td (www.yourdomain.com.) Tj ET
+1 1 1 rg 46 263.0 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 263.0 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 293.0 Td (2. Configure GoDaddy DNS) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 293.0 Td (In GoDaddy DNS Management: create/update Type 'A' Name '@' -> Value) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 281.5 Td ('76.76.21.21' and Type 'CNAME' Name 'www' -> Value 'cname.vercel-) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 270.0 Td (dns.com'. Remove conflicting A or forwarding rules.) Tj ET
+0.965 0.975 0.985 rg 46 232.0 520 31.0 re f
+0.86 0.89 0.93 RG 0.5 w 46 232.0 520 31.0 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 250.5 Td (3. Set Env Variables & Redeploy) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 250.5 Td (In Vercel Environment Variables add CUSTOM_DOMAIN=yourdomain.com and) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 239.0 Td (APP_URL=https://yourdomain.com, then redeploy after SSL activates.) Tj ET
+1 1 1 rg 46 189.5 520 42.5 re f
+0.86 0.89 0.93 RG 0.5 w 46 189.5 520 42.5 re S
+0.06 0.09 0.16 rg BT /F2 8.7 Tf 53 219.5 Td (Alternative \(Cloud Run Direct\)) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 219.5 Td (If hosting directly on Google Cloud Run from AI Studio, attach your) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 208.0 Td (GoDaddy domain under Google Cloud Console -> Cloud Run -> Domain) Tj ET
+0.20 0.25 0.33 rg BT /F1 8.7 Tf 221 196.5 Td (Mappings.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000143 00000 n 
+0000000213 00000 n 
+0000000288 00000 n 
+0000006285 00000 n 
+0000006421 00000 n 
+0000012138 00000 n 
+0000012274 00000 n 
+0000019253 00000 n 
+0000019390 00000 n 
+0000025689 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+25827
+%%EOF

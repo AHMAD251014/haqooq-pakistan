@@ -111,7 +111,7 @@ export function ComplaintPreparationForm({
   const portalUrl = selectedAuthority?.complaintPortal || selectedAuthority?.officialWebsite;
 
   return (
-    <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-6">
+    <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-8 space-y-6 min-w-0">
       <div>
         <h2 className="font-display text-2xl font-bold text-[var(--text-main)]">
           {dict.authorities.prepareTitle}
@@ -134,7 +134,7 @@ export function ComplaintPreparationForm({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Form Fields */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-4 min-w-0">
           <div>
             <label htmlFor="prep-subject" className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
               {dict.authorities.fieldSubject}
@@ -146,7 +146,7 @@ export function ComplaintPreparationForm({
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Complaint regarding unauthorized account deduction / online harassment"
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-main)]"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
             />
           </div>
 
@@ -159,7 +159,7 @@ export function ComplaintPreparationForm({
                 id="prep-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ComplaintCategoryId)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
               >
                 {COMPLAINT_CATEGORIES.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -177,7 +177,7 @@ export function ComplaintPreparationForm({
                 id="prep-province"
                 value={formJurisdiction}
                 onChange={(e) => setFormJurisdiction(e.target.value as JurisdictionId)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
               >
                 {JURISDICTIONS.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -200,7 +200,7 @@ export function ComplaintPreparationForm({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g. Lahore, Karachi, Peshawar"
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
               />
             </div>
 
@@ -213,7 +213,7 @@ export function ComplaintPreparationForm({
                 type="date"
                 value={incidentDate}
                 onChange={(e) => setIncidentDate(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
               />
             </div>
           </div>
@@ -230,7 +230,7 @@ export function ComplaintPreparationForm({
                 value={respondentName}
                 onChange={(e) => setRespondentName(e.target.value)}
                 placeholder="Organization, branch, or official office"
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
               />
             </div>
 
@@ -245,7 +245,7 @@ export function ComplaintPreparationForm({
                 value={previousRef}
                 onChange={(e) => setPreviousRef(e.target.value)}
                 placeholder="e.g. Ticket #12345"
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-main)]"
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
               />
             </div>
           </div>
@@ -261,7 +261,7 @@ export function ComplaintPreparationForm({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Write clear dates, location, and exact sequence of events. Do not include CNIC, passwords, OTPs, or bank PINs."
-              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-main)]"
+              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--text-main)]"
             />
           </div>
 
@@ -273,15 +273,15 @@ export function ComplaintPreparationForm({
               {checklistOptions.map((doc) => (
                 <label
                   key={doc}
-                  className="flex items-start gap-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-2.5 text-xs text-[var(--text-main)] cursor-pointer"
+                  className="flex min-h-[44px] items-start gap-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-main)] p-3 text-xs text-[var(--text-main)] cursor-pointer"
                 >
                   <input
                     type="checkbox"
                     checked={checkedDocs.includes(doc)}
                     onChange={() => toggleDoc(doc)}
-                    className="accent-[var(--accent-primary)] mt-0.5"
+                    className="accent-[var(--accent-primary)] mt-0.5 shrink-0"
                   />
-                  <span>{doc}</span>
+                  <span className="min-w-0 wrap-anywhere">{doc}</span>
                 </label>
               ))}
             </div>
@@ -289,32 +289,32 @@ export function ComplaintPreparationForm({
         </div>
 
         {/* Live Draft Preview */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-main)] p-4 sm:p-5 space-y-3">
+        <div className="lg:col-span-5 space-y-4 min-w-0">
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-main)] p-4 sm:p-5 space-y-3 min-w-0">
             <h3 className="text-sm font-semibold text-[var(--text-main)]">
               {dict.authorities.draftPreviewTitle}
             </h3>
             <pre
               dir="auto"
-              className="whitespace-pre-wrap font-mono text-xs text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-surface)] rounded-lg border border-[var(--border-hairline)] p-3.5 max-h-[380px] overflow-y-auto"
+              className="max-w-full overflow-x-auto whitespace-pre-wrap wrap-anywhere font-mono text-xs text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-surface)] rounded-lg border border-[var(--border-hairline)] p-3.5 max-h-[380px] overflow-y-auto"
             >
               {formattedDraft}
             </pre>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors"
+                className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)] transition-colors whitespace-normal sm:whitespace-nowrap text-center"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{dict.authorities.copied}</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{dict.authorities.copyDraft}</span>
                   </>
                 )}
@@ -323,9 +323,9 @@ export function ComplaintPreparationForm({
               <button
                 type="button"
                 onClick={handleDownloadTxt}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-main)] hover:bg-[var(--bg-elevated)] transition-colors"
+                className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-main)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-normal sm:whitespace-nowrap text-center"
               >
-                <Download className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                <Download className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                 <span>{dict.authorities.downloadTxt}</span>
               </button>
 
@@ -335,10 +335,10 @@ export function ComplaintPreparationForm({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={dict.authorities.externalWarning}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                  className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors whitespace-normal sm:whitespace-nowrap text-center"
                 >
                   <span>{dict.authorities.visitPortal}</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
               )}
             </div>
