@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { DEFAULT_LOCALE, isValidLocale } from './i18n/config';
 import { AppSettingsProvider } from './context/AppSettingsContext';
 import { MainLayout } from './components/layout/MainLayout';
@@ -89,6 +90,7 @@ export default function App() {
         <Route path="/:locale/*" element={<LocalizedShell />} />
         <Route path="*" element={<Navigate to={`/${DEFAULT_LOCALE}`} replace />} />
       </Routes>
+      <Analytics />
     </BrowserRouter>
   );
 }
